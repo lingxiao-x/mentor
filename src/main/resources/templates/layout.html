@@ -1,98 +1,92 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" th:fragment="layout(~{::page-content}, ~{::page-title})">
-<head>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<!-- 头部片段 -->
+<head th:fragment="head">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#4f46e5">
-    <title th:replace="~{::page-title}">Mentor</title>
+    <title th:text="${pageTitle} ?: 'Mentor - 学习驾驶舱'">Mentor</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
     <link th:href="@{/css/app.css}" rel="stylesheet">
 </head>
-<body>
-    <!-- 顶部导航栏 -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
-        <div class="container-fluid">
-            <a class="navbar-brand" th:href="@{/}">
-                <i class="bi bi-book"></i> Mentor
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link" th:href="@{/}"><i class="bi bi-speedometer2"></i> 仪表盘</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" th:href="@{/notes}"><i class="bi bi-journal-text"></i> 笔记</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" th:href="@{/errors}"><i class="bi bi-bug"></i> 踩坑</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" th:href="@{/categories}"><i class="bi bi-tags"></i> 分类</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" th:href="@{/about}"><i class="bi bi-info-circle"></i> 关于</a>
-                    </li>
-                </ul>
-                <ul class="navbar-nav ms-auto d-none d-lg-flex">
-                    <li class="nav-item">
-                        <a class="nav-link" th:href="@{/notes/new}"><i class="bi bi-plus-circle"></i> 新建笔记</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" th:href="@{/errors/new}"><i class="bi bi-bug"></i> 记录踩坑</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
 
-    <!-- 主内容区域 -->
-    <div class="container-fluid main-content py-4">
-        <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
-            <i class="bi bi-check-circle"></i> <span th:text="${success}"></span>
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+<!-- 导航栏片段 -->
+<nav th:fragment="nav" class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" th:href="@{/}">
+            <i class="bi bi-book"></i> Mentor
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/}"><i class="bi bi-speedometer2"></i> 仪表盘</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/notes}"><i class="bi bi-journal-text"></i> 笔记</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/errors}"><i class="bi bi-bug"></i> 踩坑</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/categories}"><i class="bi bi-tags"></i> 分类</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/about}"><i class="bi bi-info-circle"></i> 关于</a>
+                </li>
+            </ul>
+            <ul class="navbar-nav ms-auto d-none d-lg-flex">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/notes/new}"><i class="bi bi-plus-circle"></i> 新建笔记</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/errors/new}"><i class="bi bi-bug"></i> 记录踩坑</a>
+                </li>
+            </ul>
         </div>
-        <div th:replace="~{::page-content}"></div>
     </div>
+</nav>
 
-    <!-- 页脚（桌面端） -->
-    <footer class="footer bg-light py-3 mt-auto d-none d-md-block">
-        <div class="container text-center text-muted">
-            <small>记录即成长，代码即笔记 · <a th:href="@{/about}">Mentor</a></small>
-        </div>
-    </footer>
+<!-- 页脚片段 -->
+<footer th:fragment="footer" class="footer bg-light py-3 mt-auto d-none d-md-block">
+    <div class="container text-center text-muted">
+        <small>记录即成长，代码即笔记 · <a th:href="@{/about}">Mentor</a></small>
+    </div>
+</footer>
 
-    <!-- 移动端底部导航栏 -->
-    <nav class="bottom-nav d-md-none">
-        <a th:href="@{/}" class="bottom-nav-item" data-nav="home">
-            <i class="bi bi-speedometer2"></i>
-            <span>仪表盘</span>
-        </a>
-        <a th:href="@{/notes}" class="bottom-nav-item" data-nav="notes">
-            <i class="bi bi-journal-text"></i>
-            <span>笔记</span>
-        </a>
-        <a th:href="@{/notes/new}" class="bottom-nav-item bottom-nav-center" data-nav="new">
-            <i class="bi bi-plus-circle-fill"></i>
-            <span>新建</span>
-        </a>
-        <a th:href="@{/errors}" class="bottom-nav-item" data-nav="errors">
-            <i class="bi bi-bug"></i>
-            <span>踩坑</span>
-        </a>
-        <a th:href="@{/categories}" class="bottom-nav-item" data-nav="categories">
-            <i class="bi bi-tags"></i>
-            <span>分类</span>
-        </a>
-    </nav>
+<!-- 底部导航栏片段 -->
+<nav th:fragment="bottomNav" class="bottom-nav d-md-none">
+    <a th:href="@{/}" class="bottom-nav-item" data-nav="home">
+        <i class="bi bi-speedometer2"></i>
+        <span>仪表盘</span>
+    </a>
+    <a th:href="@{/notes}" class="bottom-nav-item" data-nav="notes">
+        <i class="bi bi-journal-text"></i>
+        <span>笔记</span>
+    </a>
+    <a th:href="@{/notes/new}" class="bottom-nav-item bottom-nav-center" data-nav="new">
+        <i class="bi bi-plus-circle-fill"></i>
+        <span>新建</span>
+    </a>
+    <a th:href="@{/errors}" class="bottom-nav-item" data-nav="errors">
+        <i class="bi bi-bug"></i>
+        <span>踩坑</span>
+    </a>
+    <a th:href="@{/categories}" class="bottom-nav-item" data-nav="categories">
+        <i class="bi bi-tags"></i>
+        <span>分类</span>
+    </a>
+</nav>
 
+<!-- 脚本片段 -->
+<div th:fragment="scripts">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script th:src="@{/js/app.js}"></script>
-    <script th:inline="javascript">
-        // 自动标记当前页面的底部导航项
+    <script>
         document.addEventListener('DOMContentLoaded', function() {
             var path = window.location.pathname;
             document.querySelectorAll('.bottom-nav-item').forEach(function(item) {
@@ -105,5 +99,6 @@
             });
         });
     </script>
-</body>
+</div>
+
 </html>

@@ -3,7 +3,6 @@
 <head th:replace="layout :: head"></head>
 <body>
     <nav th:replace="layout :: nav"></nav>
-    <div th:replace="layout :: #alerts"></div>
 
     <div class="container-fluid main-content py-4">
         <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
@@ -102,6 +101,8 @@
         </nav>
     </div>
 
+    <nav th:replace="layout :: bottomNav"></nav>
     <footer th:replace="layout :: footer"></footer>
+    <div th:replace="layout :: scripts"></div>
 </body>
 </html>
