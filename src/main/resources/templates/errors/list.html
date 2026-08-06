@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout :: head"></head>
+<body>
+    <nav th:replace="layout :: nav"></nav>
+
+    <div class="container-fluid main-content py-4">
+        <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle"></i> <span th:text="${success}"></span>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1><i class="bi bi-bug"></i> 踩坑记录</h1>
+            <a th:href="@{/errors/new}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> 记录新坑
+            </a>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-3"><div class="stat-card stat-low"><div class="stat-info"><div class="stat-value" th:text="${severityStats['LOW']}">0</div><div class="stat-label">轻微</div></div></div></div>
+            <div class="col-3"><div class="stat-card stat-medium"><div class="stat-info"><div class="stat-value" th:text="${severityStats['MEDIUM']}">0</div><div class="stat-label">中等</div></div></div></div>
+            <div class="col-3"><div class="stat-card stat-high"><div class="stat-info"><div class="stat-value" th:text="${severityStats['HIGH']}">0</div><div class="stat-label">严重</div></div></div></div>
+            <div class="col-3"><div class="stat-card stat-critical"><div class="stat-info"><div class="stat-value" th:text="${severityStats['CRITICAL']}">0</div><div class="stat-label">致命</div></div></div></div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <form method="get" th:action="@{/errors}" class="row g-3 align-items-end">
+                    <div class="col-md-6">
+                        <input type="text" name="keyword" class="form-control" th:value="${keyword}" placeholder="🔍 搜索错误信息、解决方案...">
+                    </div>
+                    <div class="col-md-3">
+                        <select name="severity" class="form-select">
+                            <option value="">全部级别</option>
+                            <option th:each="level : ${severityLevels}" th:value="${level}"
+                                    th:selected="${severity == level}" th:text="${level}"></option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 d-flex gap-2">
+                        <button type="submit" class="btn btn-primary flex-fill">筛选</button>
+                        <a th:href="@{/errors}" class="btn btn-outline-secondary">重置</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <div th:if="${#lists.isEmpty(errorLogs.content)}" class="text-center text-muted py-5">
+                    <i class="bi bi-inbox" style="font-size:3rem;"></i>
+                    <p class="mt-2">暂无踩坑记录</p>
+                </div>
+                <div class="list-group list-group-flush" th:unless="${#lists.isEmpty(errorLogs.content)}">
+                    <div th:each="err : ${errorLogs.content}" class="list-group-item">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div class="flex-grow-1">
+                                <div class="d-flex align-items-center gap-2 mb-1">
+                                    <h5 class="mb-0" th:text="${err.title}"></h5>
+                                    <span class="badge" th:classappend="'bg-' + ${err.severity}" th:text="${err.severity}"></span>
+                                    <span th:if="${err.solution != null and !err.solution.isBlank()}" class="badge bg-success">✅ 已解决</span>
+                                    <span th:unless="${err.solution != null and !err.solution.isBlank()}" class="badge bg-warning text-dark">⏳ 待解决</span>
+                                </div>
+                                <div th:if="${err.errorMessage}" class="text-muted small error-message">
+                                    <i class="bi bi-exclamation-triangle"></i> <span th:text="${#strings.abbreviate(err.errorMessage, 150)}"></span>
+                                </div>
+                                <div th:if="${err.solution}" class="text-success small mt-1">
+                                    <i class="bi bi-lightbulb"></i> <span th:text="${#strings.abbreviate(err.solution, 150)}"></span>
+                                </div>
+                                <div class="text-muted small mt-1">
+                                    <span th:if="${err.note}" th:text="'📁 关联笔记: ' + ${err.note.title}"></span>
+                                    <span class="ms-2" th:text="${#temporals.format(err.createdAt, 'yyyy-MM-dd HH:mm')}"></span>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-1">
+                                <form th:if="${err.solution == null or err.solution.isBlank()}"
+                                      th:action="@{/errors/{id}/solve(id=${err.id})}" method="post">
+                                    <button type="submit" class="btn btn-sm btn-outline-success" title="标记已解决">
+                                        <i class="bi bi-check"></i>
+                                    </button>
+                                </form>
+                                <a th:href="@{/errors/{id}/edit(id=${err.id})}" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <form th:action="@{/errors/{id}/delete(id=${err.id})}" method="post">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('确定删除吗？')">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav th:if="${errorLogs.totalPages > 1}" class="mt-4">
+            <ul class="pagination justify-content-center">
+                <li class="page-item" th:disabled="${errorLogs.first}">
+                    <a class="page-link" th:href="@{/errors(page=${errorLogs.number - 1}, keyword=${keyword}, severity=${severity})}">«</a>
+                </li>
+                <li th:each="i : ${#numbers.sequence(0, errorLogs.totalPages - 1)}"
+                    th:if="${i >= errorLogs.number - 2 and i <= errorLogs.number + 2}"
+                    class="page-item" th:classappend="${i == errorLogs.number} ? 'active'">
+                    <a class="page-link" th:href="@{/errors(page=${i}, keyword=${keyword}, severity=${severity})}" th:text="${i + 1}"></a>
+                </li>
+                <li class="page-item" th:disabled="${errorLogs.last}">
+                    <a class="page-link" th:href="@{/errors(page=${errorLogs.number + 1}, keyword=${keyword}, severity=${severity})}">»</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <footer th:replace="layout :: footer"></footer>
+</body>
+</html>

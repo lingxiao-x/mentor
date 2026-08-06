@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout :: head"></head>
+<body>
+    <nav th:replace="layout :: nav"></nav>
+
+    <div class="container-fluid main-content py-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 th:text="${errorLog.id != null} ? '编辑踩坑记录' : '记录新坑'">记录新坑</h1>
+            <a th:href="@{/errors}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> 返回列表</a>
+        </div>
+
+        <form th:action="${errorLog.id != null} ? @{/errors/{id}(id=${errorLog.id})} : @{/errors}" method="post">
+            <div class="card">
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label">标题 *</label>
+                        <input type="text" name="title" class="form-control form-control-lg"
+                               th:value="${errorLog.title}" required placeholder="简洁描述这个问题">
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">严重级别</label>
+                            <select name="severity" class="form-select">
+                                <option th:each="level : ${severityLevels}" th:value="${level}"
+                                        th:selected="${errorLog.severity == level}" th:text="${level}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">关联笔记</label>
+                            <select name="noteId" class="form-select">
+                                <option value="">-- 无关联 --</option>
+                                <option th:each="note : ${allNotes}" th:value="${note.id}"
+                                        th:selected="${errorLog.note != null and errorLog.note.id == note.id}"
+                                        th:text="${note.title}"></option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">错误信息</label>
+                        <textarea name="errorMessage" class="form-control" rows="4"
+                                  placeholder="完整的错误堆栈或错误信息..."><span th:text="${errorLog.errorMessage}"></span></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">问题描述</label>
+                        <textarea name="description" class="form-control" rows="4"
+                                  placeholder="详细描述问题的场景、复现步骤..."><span th:text="${errorLog.description}"></span></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">解决方案</label>
+                        <textarea name="solution" class="form-control" rows="4"
+                                  placeholder="找到的解决方案，或填写'待解决'..."><span th:text="${errorLog.solution}"></span></textarea>
+                    </div>
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <a th:if="${errorLog.id != null}" th:href="@{/errors/{id}/delete(id=${errorLog.id})}"
+                       class="btn btn-outline-danger" onclick="return confirm('确定删除吗？')">
+                        <i class="bi bi-trash"></i> 删除
+                    </a>
+                    <div th:unless="${errorLog.id != null}"></div>
+                    <div class="d-flex gap-2">
+                        <a th:href="@{/errors}" class="btn btn-outline-secondary">取消</a>
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> 保存</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <footer th:replace="layout :: footer"></footer>
+</body>
+</html>

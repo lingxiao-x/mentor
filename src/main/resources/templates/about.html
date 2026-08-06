@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout :: head"></head>
+<body>
+    <nav th:replace="layout :: nav"></nav>
+
+    <div class="container-fluid main-content py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card mb-4">
+                    <div class="card-body text-center py-5">
+                        <div class="mb-4" style="font-size:4rem;">🚀</div>
+                        <h1 class="mb-2">Mentor</h1>
+                        <p class="lead text-muted">记录即成长，代码即笔记</p>
+                        <p class="text-muted">这不是一个"教学平台"，而是我的学习驾驶舱。</p>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header"><h5 class="mb-0">✨ 核心理念</h5></div>
+                    <div class="card-body">
+                        <p>所有代码、配置、甚至报错信息，都是我学习路径的一部分。<strong>不追求完美，只追求真实。</strong></p>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header"><h5 class="mb-0">🛠️ 技术原则</h5></div>
+                    <div class="card-body">
+                        <ul>
+                            <li><strong>极简启动：</strong>H2 嵌入式数据库，<code>git clone</code> 后 <code>mvn spring-boot:run</code> 即可运行</li>
+                            <li><strong>单一产物：</strong>打包成可执行 Jar，部署即拷贝</li>
+                            <li><strong>关注分离：</strong>前后端分离架构，面向接口编程</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header"><h5 class="mb-0">📁 数据管理</h5></div>
+                    <div class="card-body">
+                        <p>建表语句（<code>schema.sql</code>）和数据初始化（<code>data.sql</code>）版本化管理。任何时候拉取项目，都能拥有一致的初始数据。</p>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header"><h5 class="mb-0">📄 开源协议</h5></div>
+                    <div class="card-body">
+                        <p>采用 <strong>GPL v3</strong> 许可证。代码公开供参考学习，但任何基于本项目的修改版本如果对外分发，也必须开源。</p>
+                        <p>这既是对自己劳动成果的尊重，也是对开源社区"互惠互利"原则的坚持。</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header"><h5 class="mb-0">🔗 相关链接</h5></div>
+                    <div class="card-body">
+                        <div class="d-flex gap-3 flex-wrap">
+                            <a href="https://github.com/lingxiao-x/mentor" class="btn btn-outline-dark" target="_blank">
+                                <i class="bi bi-github"></i> GitHub 仓库
+                            </a>
+                            <a th:href="@{/h2-console}" class="btn btn-outline-info">
+                                <i class="bi bi-database"></i> H2 控制台
+                            </a>
+                            <a th:href="@{/api/dashboard}" class="btn btn-outline-success">
+                                <i class="bi bi-code"></i> API 文档
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="layout :: footer"></footer>
+</body>
+</html>

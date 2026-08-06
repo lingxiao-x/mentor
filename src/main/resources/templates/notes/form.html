@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout :: head"></head>
+<body>
+    <nav th:replace="layout :: nav"></nav>
+
+    <div class="container-fluid main-content py-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 th:text="${note.id != null} ? '编辑笔记' : '新建笔记'">新建笔记</h1>
+            <a th:href="@{/notes}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> 返回列表
+            </a>
+        </div>
+
+        <form th:action="${note.id != null} ? @{/notes/{id}(id=${note.id})} : @{/notes}"
+              method="post" id="noteForm">
+            <div class="card">
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label">标题 *</label>
+                        <input type="text" name="title" class="form-control form-control-lg"
+                               th:value="${note.title}" required placeholder="给笔记起一个清晰的标题">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">摘要</label>
+                        <input type="text" name="summary" class="form-control"
+                               th:value="${note.summary}" placeholder="一句话概括这篇笔记">
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">分类</label>
+                            <select name="categoryId" class="form-select">
+                                <option value="">-- 无分类 --</option>
+                                <option th:each="cat : ${categories}" th:value="${cat.id}"
+                                        th:selected="${note.category != null and note.category.id == cat.id}"
+                                        th:text="${cat.name}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">状态</label>
+                            <select name="status" class="form-select">
+                                <option value="DRAFT" th:selected="${note.status == 'DRAFT'}">📝 草稿</option>
+                                <option value="PUBLISHED" th:selected="${note.status == 'PUBLISHED'}">✅ 已发布</option>
+                                <option value="ARCHIVED" th:selected="${note.status == 'ARCHIVED'}">📦 已归档</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">难度</label>
+                            <select name="difficulty" class="form-select">
+                                <option th:each="level : ${difficultyLevels}" th:value="${level}"
+                                        th:selected="${note.difficulty == level}">
+                                    <span th:text="${level} + ' 级 ' + ${'★'.repeat(level)}"></span>
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">标签</label>
+                        <div class="tag-selector border rounded p-3">
+                            <div th:if="${#lists.isEmpty(allTags)}" class="text-muted small">暂无标签，请先在"踩坑"页面添加标签</div>
+                            <div class="row row-cols-auto g-2">
+                                <div th:each="tag : ${allTags}" class="col">
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="checkbox"
+                                               name="tagIds" th:value="${tag.id}"
+                                               th:id="'tag_' + ${tag.id}"
+                                               th:checked="${note.tags != null and note.tags.contains(tag)}">
+                                        <label class="form-check-label" th:for="'tag_' + ${tag.id}" th:text="${tag.name}"></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">内容 *</label>
+                        <textarea name="content" class="form-control" rows="15"
+                                  required placeholder="支持 Markdown 格式...">&#10;                            <span th:text="${note.content}"></span>&#10;                        </textarea>
+                        <div class="form-text">支持 Markdown 格式。内容会原样保存，在展示时渲染为 HTML。</div>
+                    </div>
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <a th:if="${note.id != null}" th:href="@{/notes/{id}/delete(id=${note.id})}"
+                       class="btn btn-outline-danger"
+                       onclick="return confirm('确定删除这篇笔记吗？')">
+                        <i class="bi bi-trash"></i> 删除
+                    </a>
+                    <div th:unless="${note.id != null}"></div>
+                    <div class="d-flex gap-2">
+                        <a th:href="@{/notes}" class="btn btn-outline-secondary">取消</a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save"></i> 保存
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <footer th:replace="layout :: footer"></footer>
+</body>
+</html>

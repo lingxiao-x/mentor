@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout :: head"></head>
+<body>
+    <nav th:replace="layout :: nav"></nav>
+
+    <div class="container-fluid main-content py-4">
+        <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle"></i> <span th:text="${success}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <h1 class="mb-4"><i class="bi bi-speedometer2"></i> 学习驾驶舱</h1>
+        <p class="text-muted mb-4">记录即成长，代码即笔记。这里是你的学习全景视图。</p>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card stat-primary">
+                    <div class="stat-icon"><i class="bi bi-journal-text"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-value" th:text="${noteCount}">0</div>
+                        <div class="stat-label">总笔记数</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card stat-success">
+                    <div class="stat-icon"><i class="bi bi-check-circle"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-value" th:text="${publishedCount}">0</div>
+                        <div class="stat-label">已发布</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card stat-warning">
+                    <div class="stat-icon"><i class="bi bi-pencil-square"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-value" th:text="${draftCount}">0</div>
+                        <div class="stat-label">草稿</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card stat-danger">
+                    <div class="stat-icon"><i class="bi bi-bug"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-value" th:text="${errorLogCount}">0</div>
+                        <div class="stat-label">踩坑记录</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="card mb-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="bi bi-clock-history"></i> 最近笔记</h5>
+                        <a th:href="@{/notes}" class="btn btn-sm btn-outline-primary">查看全部</a>
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${#lists.isEmpty(recentNotes)}" class="text-center text-muted py-4">
+                            还没有笔记，<a th:href="@{/notes/new}">创建第一篇</a>吧！
+                        </div>
+                        <div th:each="note : ${recentNotes}" class="note-item">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <a th:href="@{/notes/{id}(id=${note.id})}" class="note-title" th:text="${note.title}"></a>
+                                    <div class="text-muted small mt-1">
+                                        <span th:if="${note.category}" th:text="'📁 ' + ${note.category.name}"></span>
+                                        <span class="ms-2" th:text="${#temporals.format(note.createdAt, 'MM-dd HH:mm')}"></span>
+                                    </div>
+                                </div>
+                                <span class="badge" th:classappend="${note.status} == 'PUBLISHED' ? 'bg-success' : 'bg-secondary'"
+                                      th:text="${note.status}"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-bar-chart"></i> 分类分布</h5>
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${#lists.isEmpty(categoryStats)}" class="text-muted">暂无分类数据</div>
+                        <div th:each="stat : ${categoryStats}" class="category-stat-item mb-2">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span th:text="${stat.name}"></span>
+                                <span class="text-muted" th:text="${stat.count} + ' 篇'"></span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-primary" role="progressbar"
+                                     th:style="'width:' + ${stat.count} * 10 + '%'"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card mb-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="bi bi-bug"></i> 最近踩坑</h5>
+                        <a th:href="@{/errors}" class="btn btn-sm btn-outline-danger">查看全部</a>
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${#lists.isEmpty(recentErrors)}" class="text-center text-muted py-4">
+                            🎉 还没有踩坑记录！
+                        </div>
+                        <div th:each="err : ${recentErrors}" class="error-item">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="flex-grow-1">
+                                    <div class="fw-bold" th:text="${err.title}"></div>
+                                    <div class="text-muted small" th:text="${#strings.abbreviate(err.errorMessage, 60)}"></div>
+                                </div>
+                                <span class="badge ms-2" th:classappend="'bg-' + ${err.severity}">
+                                    <span th:text="${err.severity}"></span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-pie-chart"></i> 严重级别分布</h5>
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${#lists.isEmpty(severityStats)}" class="text-muted">暂无数据</div>
+                        <div th:each="stat : ${severityStats}" class="d-flex justify-content-between mb-2">
+                            <span th:text="${stat.severity}"></span>
+                            <span class="badge" th:classappend="'bg-' + ${stat.severity}" th:text="${stat.count}"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-lightning"></i> 快捷操作</h5>
+                    </div>
+                    <div class="card-body d-grid gap-2">
+                        <a th:href="@{/notes/new}" class="btn btn-primary">
+                            <i class="bi bi-plus-circle"></i> 新建笔记
+                        </a>
+                        <a th:href="@{/errors/new}" class="btn btn-outline-danger">
+                            <i class="bi bi-bug"></i> 记录踩坑
+                        </a>
+                        <a th:href="@{/categories}" class="btn btn-outline-secondary">
+                            <i class="bi bi-tags"></i> 管理分类
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="layout :: footer"></footer>
+</body>
+</html>

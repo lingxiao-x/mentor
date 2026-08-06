@@ -18,7 +18,12 @@ logs/
 Thumbs.db
 
 # === 敏感信息与依赖 ===
-application.properties
-application.yml
+application-local.properties
+application-local.yml
 *.jar
 *.war
+
+# === 运行时数据 ===
+data/
+*.mv.db
+*.trace.db

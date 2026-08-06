@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout :: head"></head>
+<body>
+    <nav th:replace="layout :: nav"></nav>
+
+    <div class="container-fluid main-content py-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <a th:href="@{/notes}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> 返回列表
+            </a>
+            <div class="d-flex gap-2">
+                <form th:if="${note.status == 'DRAFT'}" th:action="@{/notes/{id}/publish(id=${note.id})}" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-success"><i class="bi bi-check-circle"></i> 发布</button>
+                </form>
+                <form th:if="${note.status == 'PUBLISHED'}" th:action="@{/notes/{id}/archive(id=${note.id})}" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-outline-warning"><i class="bi bi-archive"></i> 归档</button>
+                </form>
+                <a th:href="@{/notes/{id}/edit(id=${note.id})}" class="btn btn-primary"><i class="bi bi-pencil"></i> 编辑</a>
+                <form th:action="@{/notes/{id}/delete(id=${note.id})}" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-outline-danger" onclick="return confirm('确定删除吗？')">
+                        <i class="bi bi-trash"></i> 删除
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h1 class="mb-3" th:text="${note.title}"></h1>
+                        <div class="d-flex gap-2 flex-wrap mb-3">
+                            <span th:if="${note.category}" class="badge bg-info text-dark fs-6" th:text="'📁 ' + ${note.category.name}"></span>
+                            <span class="badge fs-6" th:classappend="${note.status} == 'PUBLISHED' ? 'bg-success' : 'bg-secondary'"
+                                  th:text="${note.status}"></span>
+                            <span class="badge bg-light text-dark fs-6">难度: <span th:text="${'★'.repeat(note.difficulty)}"></span></span>
+                        </div>
+                        <div class="text-muted small mb-3">
+                            <span>创建于 <span th:text="${#temporals.format(note.createdAt, 'yyyy-MM-dd HH:mm')}"></span></span>
+                            <span th:if="${note.updatedAt}" class="ms-3">更新于 <span th:text="${#temporals.format(note.updatedAt, 'yyyy-MM-dd HH:mm')}"></span></span>
+                        </div>
+
+                        <div th:if="${note.summary}" class="alert alert-light border">
+                            <strong>摘要：</strong><span th:text="${note.summary}"></span>
+                        </div>
+
+                        <div th:if="${#lists.isEmpty(note.tags) == false}" class="mb-3">
+                            <span th:each="tag : ${note.tags}" class="badge bg-primary me-1" th:text="'#' + ${tag.name}"></span>
+                        </div>
+
+                        <hr>
+
+                        <div class="note-content" th:utext="${note.content}">
+                            <pre th:text="${note.content}"></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-bug"></i> 相关踩坑</h5>
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${#lists.isEmpty(errors)}" class="text-muted small">暂无关联踩坑记录</div>
+                        <div th:each="err : ${errors}" class="mb-2">
+                            <div class="d-flex justify-content-between">
+                                <span class="fw-bold small" th:text="${err.title}"></span>
+                                <span class="badge bg-"+${err.severity} small" th:text="${err.severity}"></span>
+                            </div>
+                            <div th:if="${err.solution}" class="small text-success">✅ 已解决</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="layout :: footer"></footer>
+</body>
+</html>
