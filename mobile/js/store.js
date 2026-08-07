@@ -10,7 +10,8 @@ const Store = {
             { id: 3, name: '数据库', color: '#3b82f6' },
             { id: 4, name: '前端', color: '#f59e0b' },
             { id: 5, name: '工具', color: '#8b5cf6' },
-            { id: 6, name: 'Python', color: '#3776ab' }
+            { id: 6, name: 'Python', color: '#3776ab' },
+            { id: 7, name: 'WPS Office', color: '#d32f2f' }
         ],
         tags: [
             { id: 1, name: '基础' },
@@ -26,7 +27,13 @@ const Store = {
             { id: 11, name: '文件操作' },
             { id: 12, name: '异常处理' },
             { id: 13, name: 'NumPy' },
-            { id: 14, name: 'Pandas' }
+            { id: 14, name: 'Pandas' },
+            { id: 15, name: 'WPS文字' },
+            { id: 16, name: 'WPS表格' },
+            { id: 17, name: 'WPS演示' },
+            { id: 18, name: '快捷键' },
+            { id: 19, name: '格式设置' },
+            { id: 20, name: '函数公式' }
         ],
         notes: [
             {
@@ -317,6 +324,157 @@ df.to_csv("output.csv", index=False)
                 tagIds: [14],
                 createdAt: Date.now() - 86400000,
                 updatedAt: Date.now() - 86400000
+            },
+            {
+                id: 1101,
+                title: 'WPS Office 入门：界面与基础操作',
+                summary: '认识 WPS Office 三大组件，掌握常用界面布局与基本操作。',
+                content: `# WPS Office 入门
+
+## 三大组件
+
+| 组件 | 对应 | 说明 |
+|------|------|------|
+| WPS 文字 | Word | 文字处理 |
+| WPS 表格 | Excel | 电子表格 |
+| WPS 演示 | PowerPoint | 幻灯片制作 |
+
+## 基本操作
+
+\`\`\`
+新建文档  Ctrl + N
+打开文档  Ctrl + O
+保存      Ctrl + S
+另存为    F12
+打印      Ctrl + P
+撤销      Ctrl + Z
+重做      Ctrl + Y
+\`\`\``,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 7,
+                tagIds: [15, 16, 17],
+                createdAt: Date.now() - 10 * 86400000,
+                updatedAt: Date.now() - 10 * 86400000
+            },
+            {
+                id: 1102,
+                title: 'WPS 文字：排版与格式设置',
+                summary: '掌握 WPS 文字的排版技巧，包括字体、段落、样式等。',
+                content: `# WPS 文字排版
+
+## 段落格式
+
+| 功能 | 快捷键 |
+|------|--------|
+| 左对齐 | Ctrl+L |
+| 居中对齐 | Ctrl+E |
+| 右对齐 | Ctrl+R |
+| 两端对齐 | Ctrl+J |
+
+## 样式使用
+
+1. 选中文字 → 开始 → 样式组
+2. 内置：标题1/2/3、正文、引用
+3. 自定义样式可修改字体、段落、编号`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 7,
+                tagIds: [15, 19],
+                createdAt: Date.now() - 9 * 86400000,
+                updatedAt: Date.now() - 9 * 86400000
+            },
+            {
+                id: 1103,
+                title: 'WPS 表格：函数与公式基础',
+                summary: '学习 WPS 表格常用函数与公式，从 SUM 到 VLOOKUP。',
+                content: `# WPS 表格函数基础
+
+## 常用函数速查
+
+| 函数 | 作用 | 示例 |
+|------|------|------|
+| SUM | 求和 | =SUM(A1:A10) |
+| AVERAGE | 平均值 | =AVERAGE(B1:B20) |
+| MAX/MIN | 最大/最小 | =MAX(C1:C100) |
+| IF | 条件判断 | =IF(A1>=60,"及格","不及格") |
+
+## 公式引用
+
+- 相对引用：A1（复制会变）
+- 绝对引用：$A$1（复制不变）`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 7,
+                tagIds: [16, 20],
+                createdAt: Date.now() - 8 * 86400000,
+                updatedAt: Date.now() - 8 * 86400000
+            },
+            {
+                id: 1104,
+                title: 'WPS 演示：快速制作专业幻灯片',
+                summary: '掌握 WPS 演示的模板、母版、动画与放映技巧。',
+                content: `# WPS 演示入门
+
+## 幻灯片核心元素
+
+- 文本框：Ctrl + T 插入
+- 图片：插入 → 图片
+- 形状：插入 → 形状
+- 图表：插入 → 图表
+
+## 放映控制
+
+\`\`\`
+开始放映    F5
+从当前页   Shift+F5
+下一页     → / 空格
+上一页     ← / Backspace
+退出放映   Esc
+\`\`\``,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 7,
+                tagIds: [17],
+                createdAt: Date.now() - 7 * 86400000,
+                updatedAt: Date.now() - 7 * 86400000
+            },
+            {
+                id: 1105,
+                title: 'WPS Office 高频快捷键与效率技巧',
+                summary: '整理 WPS 文字/表格/演示通用快捷键及提效技巧。',
+                content: `# WPS 效率快捷键
+
+## 全局通用
+
+| 功能 | 快捷键 |
+|------|--------|
+| 新建 | Ctrl+N |
+| 保存 | Ctrl+S |
+| 查找 | Ctrl+F |
+| 替换 | Ctrl+H |
+
+## 表格专属
+
+\`\`\`
+定位单元格     Ctrl+G
+求和           Alt + =
+向下填充       Ctrl+D
+日期           Ctrl+;
+切换绝对引用   F4
+\`\`\`
+
+## 效率技巧
+
+1. 格式刷统一样式
+2. F4 重复上一步
+3. 选择性粘贴（仅数值/格式）`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 7,
+                tagIds: [18],
+                createdAt: Date.now() - 6 * 86400000,
+                updatedAt: Date.now() - 6 * 86400000
             }
         ],
         errorLogs: [
@@ -349,6 +507,36 @@ df.to_csv("output.csv", index=False)
                 noteId: 1005,
                 createdAt: Date.now() - 4 * 86400000,
                 updatedAt: Date.now() - 4 * 86400000
+            },
+            {
+                id: 2101,
+                title: 'WPS 文档在 Office 中打开排版错乱',
+                errorMessage: 'WPS 编辑的 .docx 用 Microsoft Office 打开后格式错乱',
+                solution: '使用「另存为」选择 PDF 格式；复杂排版优先导出 PDF。',
+                severity: 'MEDIUM',
+                noteId: 1102,
+                createdAt: Date.now() - 5 * 86400000,
+                updatedAt: Date.now() - 5 * 86400000
+            },
+            {
+                id: 2102,
+                title: 'WPS 表格公式显示 #NAME?',
+                errorMessage: '单元格显示 #NAME? 错误',
+                solution: '检查函数拼写；英文逗号分隔参数；使用 WPS 兼容函数。',
+                severity: 'MEDIUM',
+                noteId: 1103,
+                createdAt: Date.now() - 4 * 86400000,
+                updatedAt: Date.now() - 4 * 86400000
+            },
+            {
+                id: 2103,
+                title: 'WPS 演示放映时字体变样',
+                errorMessage: '在其他电脑放映 PPT 时字体替换',
+                solution: '文件→选项→保存→勾选「将字体嵌入文件」。',
+                severity: 'LOW',
+                noteId: 1104,
+                createdAt: Date.now() - 3 * 86400000,
+                updatedAt: Date.now() - 3 * 86400000
             }
         ],
         meta: {
