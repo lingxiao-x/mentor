@@ -1,6 +1,6 @@
 const Store = {
     DB_KEY: 'mentor_data',
-    VERSION: '1.3',
+    VERSION: '1.4',
 
     defaultData: () => ({
         version: Store.VERSION,
@@ -123,7 +123,40 @@ const Store = {
             { id: 100, name: 'Docker/K8s' },
             { id: 101, name: 'Linux运维' },
             { id: 102, name: '环境搭建' },
-            { id: 103, name: '工具下载' }
+            { id: 103, name: '工具下载' },
+            // 多元化编辑工具
+            { id: 104, name: '剪映/CapCut' },
+            { id: 105, name: 'DaVinci Resolve' },
+            { id: 106, name: '视频剪辑' },
+            { id: 107, name: '音频处理' },
+            // 多元化 IDE 选择
+            { id: 108, name: 'Vim/Emacs' },
+            { id: 109, name: 'WebStorm' },
+            { id: 110, name: 'PyCharm' },
+            { id: 111, name: 'IntelliJ IDEA' },
+            { id: 112, name: 'Rider' },
+            { id: 113, name: 'Sublime Text' },
+            { id: 114, name: 'JetBrains全家桶' },
+            // 计算机基础体系
+            { id: 115, name: '计算机基础' },
+            { id: 116, name: '算法与数据结构' },
+            { id: 117, name: '计算机网络' },
+            { id: 118, name: '操作系统' },
+            { id: 119, name: '数据库原理' },
+            { id: 120, name: '设计模式' },
+            { id: 121, name: 'HTML/CSS基础' },
+            { id: 122, name: 'JavaScript基础' },
+            // 工具链与对比
+            { id: 123, name: '版本管理' },
+            { id: 124, name: '容器与虚拟化' },
+            { id: 125, name: '包管理器' },
+            { id: 126, name: '工具对比' },
+            { id: 127, name: 'C/C++语言' },
+            { id: 128, name: 'Rust语言' },
+            { id: 129, name: 'Go语言' },
+            { id: 130, name: '微信开发' },
+            { id: 131, name: '小程序开发' },
+            { id: 132, name: '鸿蒙开发' }
         ],
         notes: [
             {
@@ -3208,6 +3241,1431 @@ npx @angular/cli new my-app
                 status: 'PUBLISHED',
                 categoryId: 8,
                 tagIds: [98, 99],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1264,
+                title: '剪映 / CapCut 视频剪辑入门',
+                summary: '剪映电脑版教程：素材导入、剪辑技巧、特效、字幕、导出。',
+                content: `# 剪映 (CapCut) 视频剪辑
+
+## 下载地址
+- 电脑版: capcut.cn / 剪映官网
+- 手机版: App Store / Google Play / 各大应用市场
+
+## 基础操作
+1. 新建项目 → 设置分辨率（1080p/4K）
+2. 导入素材（支持拖拽）
+3. 将素材拖入时间轴
+4. 分割 / 裁剪 / 删除片段
+5. 添加转场 / 特效 / 滤镜
+
+## 核心功能
+- 🎬 **智能抠像**：一键去除视频背景
+- ✂️ **智能字幕**：自动语音转文字
+- 🎵 **音乐库**：免版权 BGM
+- 📸 **模板中心**：热门模板一键套用
+- 🎨 **调色**：LUT 预设 + 自定义调色
+- 🔊 **降噪**：去除背景噪音
+
+## 快捷键
+| 快捷键 | 功能 |
+|--------|------|
+| Ctrl+B | 分割 |
+| Ctrl+Z | 撤销 |
+| Space | 播放/暂停 |
+| ← / → | 逐帧 |
+| ↑ / ↓ | 轨道切换 |
+
+## 导出设置
+- 分辨率：1920×1080 或 4K
+- 帧率：30fps / 60fps
+- 码率：8-15 Mbps
+- 格式：MP4（通用）/ MOV（苹果生态）`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 2,
+                tagIds: [104, 106],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1265,
+                title: 'DaVinci Resolve 专业剪辑与调色',
+                summary: '免费专业剪辑调色软件：安装、剪辑、调色、音频、合成全流程。',
+                content: `# DaVinci Resolve
+
+## 下载
+- 官网: blackmagicdesign.com/products/davinciresolve
+- 免费版完全够用，Studio 版需购买
+
+## 相比其他软件的优势
+| 特性 | 说明 |
+|------|------|
+| 剪辑 | 类似 Premiere Pro 操作 |
+| 调色 | 业界顶级，电影级 |
+| 音频 | Fairlight 音频工作站 |
+| 合成 | Fusion 节点合成 |
+| 协作 | 多人实时协作 |
+
+## 工作流程
+1. **Media** → 导入素材
+2. **Cut** → 粗剪 / 快剪模式
+3. **Edit** → 精细剪辑
+4. **Fusion** → 视觉特效
+5. **Color** → 调色分级
+6. **Fairlight** → 音频处理
+7. **Deliver** → 导出
+
+## 调色基础
+- 一级调色：校正曝光 / 白平衡 / 对比度
+- 二级调色：局部调整 / 创意调色
+- 节点系统：串行 / 并行节点组合
+- Magic Mask：AI 自动选区
+
+## 学习资源
+- 官方培训课程（免费）
+- YouTube: Darren Mostyn、Waqas Qazi`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 2,
+                tagIds: [105, 106],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1266,
+                title: 'Vim / Emacs 高效编辑指南',
+                summary: '终端编辑器入门：Vim 模式、Emacs 快捷键、插件配置。',
+                content: `# Vim & Emacs
+
+## Vim 入门
+
+### 三种模式
+| 模式 | 进入 | 用途 |
+|------|------|------|
+| Normal | 默认 | 命令操作 |
+| Insert | i / a / o | 输入文本 |
+| Visual | v / V / Ctrl+v | 选择文本 |
+
+### 必备命令
+\`\`\`
+# 移动
+h j k l        # 左下上右
+w / b / e      # 下一个/上一个/下一个词首
+0 / ^ / $      # 行首/首字符/行尾
+gg / G         # 文件首行/末行
+:n             # 跳转第 n 行
+
+# 操作
+x / r / s      # 删除/替换/删除并进入插入
+yy / dd / ggD  # 复制行/删除行/全删
+p / P          # 粘贴后/前
+u / Ctrl+r     # 撤销/重做
+/search        # 搜索 n/N 跳转
+:%s/old/new/g  # 全局替换
+\`\`\`
+
+## Emacs 入门
+- C-x C-c 退出
+- C-s 搜索
+- C-x C-f 打开文件
+- C-x C-s 保存
+- C-x 2 分屏
+
+## 现代配置
+### Neovim (Vim 升级版)
+\`\`\`bash
+# 安装
+brew install neovim  # macOS
+sudo apt install neovim  # Ubuntu
+# 配置文件
+~/.config/nvim/init.lua
+\`\`\`
+
+### SpaceVim / Doom Emacs
+开箱即用的配置框架`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [108, 102],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1267,
+                title: 'WebStorm 配置与高效前端开发',
+                summary: 'JetBrains WebStorm 安装、配置、插件、快捷键、调试技巧。',
+                content: `# WebStorm 指南
+
+## 下载
+- jetbrains.com/webstorm
+- 免费试用 30 天 / 购买 License / 开源项目免费
+
+## 必装插件
+| 插件 | 用途 |
+|------|------|
+| Key Promoter X | 快捷键学习 |
+| GitToolBox | Git 增强 |
+| Prettier | 代码格式化 |
+| ESLint | JS 检查（内置） |
+| SonarLint | 代码质量 |
+| Chinese Language Pack | 中文界面 |
+
+## 高效配置
+- 编辑器字体：JetBrains Mono / Fira Code
+- 主题：Darcula / Material Theme
+- 启用 Emmet 缩写
+- Live Templates 自定义代码片段
+- File Watchers 自动编译
+
+## 调试技巧
+- Breakpoint + 条件
+- Evaluate Expression（Alt+F8）
+- Step Into / Step Over / Step Out
+- Debug Node.js / Chrome / Edge
+
+## 与 VS Code 对比
+| 维度 | WebStorm | VS Code |
+|------|---------|---------|
+| 智能提示 | 内置最强 AI | 需要插件 |
+| 开箱即用 | ✓ | 需要配置 |
+| 性能 | 较重 | 轻量 |
+| 免费 | 付费 | 免费 |
+| 生态 | JetBrains | 开源社区`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 7,
+                tagIds: [109, 114],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1268,
+                title: 'PyCharm / IntelliJ IDEA 对比与选择',
+                summary: 'Python 与 Java 最强 IDE：版本选择、配置、插件、高效开发。',
+                content: `# PyCharm & IntelliJ IDEA
+
+## PyCharm（Python 开发）
+### 版本选择
+- **Community**：免费，基础功能齐全
+- **Professional**：付费，支持 Web 框架 / 数据库 / 远程
+
+### 配置要点
+- Python Interpreter 配置
+- 虚拟环境 / Conda 环境
+- 代码格式化（Black / isort）
+- 测试框架（pytest）
+- Jupyter Notebook 集成
+
+### 必装插件
+- Key Promoter X
+- Rainbow Brackets
+- GitToolBox
+- .ignore
+
+## IntelliJ IDEA（Java 开发）
+### 版本选择
+- Community：免费，Java 基础
+- Ultimate：付费，Spring / 数据库 / JS 全栈
+
+### 配置要点
+- JDK 版本配置
+- Maven / Gradle 配置
+- 代码检查（Inspection）
+- 数据库工具（内置）
+- HTTP Client（内置 REST 调试）
+
+## JetBrains Toolbox
+统一管理所有 JetBrains IDE 的安装与更新：
+toolbox.jetbrains.com`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 1,
+                tagIds: [110, 111, 114],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1269,
+                title: 'JetBrains 全家桶 IDE 对比',
+                summary: 'WebStorm / PyCharm / IntelliJ / Rider / CLion 等全方位对比。',
+                content: `# JetBrains IDE 全景图
+
+| IDE | 主打语言 | 适用场景 |
+|-----|---------|---------|
+| IntelliJ IDEA | Java/Kotlin | JVM 生态首选 |
+| PyCharm | Python | Python 开发 |
+| WebStorm | JS/TS | 前端开发 |
+| CLion | C/C++ | C/C++ 开发 |
+| GoLand | Go | Go 语言开发 |
+| RustRover | Rust | Rust 开发 |
+| RubyMine | Ruby | Ruby 开发 |
+| PhpStorm | PHP | PHP 开发 |
+| DataGrip | SQL | 数据库管理 |
+| Rider | C#/Unity | .NET / Unity 开发 |
+| Android Studio | Kotlin/Java | Android 开发（基于 IntelliJ） |
+| AppCode | Swift/Obj-C | iOS/macOS 开发 |
+
+## 通用优势
+- 智能代码补全（AI Assistant）
+- 内置 VCS / 数据库 / 终端
+- 统一快捷键与界面
+- 强大的重构与导航
+
+## 购买方式
+- 个人订阅：$149-$289/年
+- 开源免费：申请开源项目 License
+- 学生/教师免费：edu 邮箱即可`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [114],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1270,
+                title: 'Sublime Text / Notepad++ 轻量编辑器',
+                summary: '轻量级文本编辑器：Sublime Text 配置、Notepad++ 使用场景。',
+                content: `# 轻量编辑器
+
+## Sublime Text
+### 下载
+- sublimetext.com（付费，可无限试用）
+
+### 核心特性
+- Goto Anything（Ctrl+P）快速跳转
+- 多选编辑（Ctrl+D / Ctrl+Click）
+- 命令面板（Ctrl+Shift+P）
+- 无干扰模式
+
+### 必备插件
+- Package Control（包管理器）
+- Emmet（HTML/CSS 缩写）
+- Python 3（Python 支持）
+- GitGutter（Git 差异）
+- BracketHighlighter
+
+### 配置
+\`\`\`json
+{
+    "font_size": 14,
+    "tab_size": 4,
+    "translate_tabs_to_spaces": true,
+    "highlight_line": true,
+    "spell_check": false
+}
+\`\`\`
+
+## Notepad++
+- Windows 免费首选
+- 支持多语言语法高亮
+- 插件丰富
+- 启动极快
+
+## 对比
+| 维度 | Sublime | Notepad++ | VS Code |
+|------|---------|-----------|---------|
+| 启动 | 极快 | 极快 | 中等 |
+| 内存 | ~50MB | ~30MB | ~300MB |
+| 免费 | 付费 | 免费 | 免费 |
+| 扩展 | Package Control | Plugin Manager | Marketplace |
+| 跨平台 | ✓ | 仅 Windows | ✓ |`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [113, 108],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1271,
+                title: '计算机基础：CPU/内存/硬盘/输入输出',
+                summary: '从零理解计算机硬件组成与工作原理。',
+                content: `# 计算机硬件基础
+
+## 核心组件
+
+### CPU（中央处理器）
+- 指令执行核心
+- 主频（GHz）= 每秒运算次数
+- 核心数 / 线程数 = 并行处理能力
+- 缓存（L1/L2/L3）= 加速数据访问
+
+### 内存（RAM）
+- 临时存储，断电丢失
+- DDR4 / DDR5 代际
+- 容量：8GB/16GB/32GB 起步
+- 速度影响多任务能力
+
+### 存储
+| 类型 | 速度 | 容量 | 用途 |
+|------|------|------|------|
+| HDD（机械盘） | 5400-7200 RPM | 4-16TB | 大容量存储 |
+| SATA SSD | 550 MB/s | 2-4TB | 主流选择 |
+| NVMe SSD | 3500-7000 MB/s | 1-4TB | 高性能 |
+| 缓存/闪存 | 极快 | 小容量 | CPU/SSD 内部 |
+
+### 输入输出设备
+- 输入：键盘、鼠标、扫描仪、麦克风、摄像头
+- 输出：显示器、打印机、音箱
+- 输入输出：网卡、USB
+
+## 数据流
+\`\`\`
+输入 → CPU 处理 → 内存存储 → 硬盘持久化 → 输出
+\`\`\`
+
+## 选购建议
+- 办公：i5/R5 + 16GB + 512GB SSD
+- 开发：i7/R7 + 32GB + 1TB NVMe
+- 游戏：i7/R7 + 32GB + 1TB NVMe + 独立显卡`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 1,
+                tagIds: [115],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1272,
+                title: '算法与数据结构入门',
+                summary: '从零开始学算法：时间复杂度、常用数据结构、经典算法。',
+                content: `# 算法与数据结构
+
+## 复杂度分析
+
+### 时间复杂度
+| 复杂度 | 常见算法 | 说明 |
+|--------|---------|------|
+| O(1) | 数组随机访问 | 常数时间 |
+| O(log n) | 二分查找 | 对数 |
+| O(n) | 线性遍历 | 线性 |
+| O(n log n) | 快排/归并 | 线性对数 |
+| O(n²) | 冒泡/双重循环 | 平方 |
+| O(2ⁿ) | 递归无记忆 | 指数 |
+
+## 常用数据结构
+
+### 线性结构
+| 结构 | 特点 | 适用场景 |
+|------|------|---------|
+| 数组 | 随机访问快，插入慢 | 频繁读取 |
+| 链表 | 插入快，访问慢 | 频繁增删 |
+| 栈 | LIFO | 函数调用、括号匹配 |
+| 队列 | FIFO | BFS、任务调度 |
+| 哈希表 | O(1) 查找 | 键值映射 |
+
+### 树形结构
+- 二叉搜索树：中序遍历有序
+- 平衡树（AVL/红黑树）：O(log n) 增删查
+- 堆：优先队列
+- Trie 树：前缀匹配
+
+## 经典算法分类
+- **排序**：快排、归并、堆排、计数排序
+- **搜索**：BFS/DFS、二分查找、哈希查找
+- **动态规划**：背包、最长子序列、编辑距离
+- **贪心**：区间调度、 Huffman 编码
+- **图算法**：Dijkstra、A*、最小生成树
+
+## 学习路线
+1. 先掌握基础数据结构 + 复杂度分析
+2. 刷 LeetCode 简单题（200+ 道）
+3. 学习经典算法思想
+4. 系统设计 + 大厂真题`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 1,
+                tagIds: [116],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1273,
+                title: '计算机网络基础：TCP/IP 协议',
+                summary: '网络分层、IP、TCP/UDP、HTTP/HTTPS、DNS 基础。',
+                content: `# 计算机网络
+
+## OSI 七层模型
+| 层次 | 协议 | 说明 |
+|------|------|------|
+| 应用层 | HTTP/FTP/DNS | 应用间通信 |
+| 表示层 | SSL/TLS | 数据格式转换/加密 |
+| 会话层 | RPC | 会话管理 |
+| 传输层 | TCP/UDP | 端到端传输 |
+| 网络层 | IP/ICMP | 路由寻址 |
+| 数据链路层 | Ethernet/ARP | 物理帧传输 |
+| 物理层 | 电缆/光纤 | 物理介质 |
+
+## TCP 三次握手
+\`\`\`
+客户端 → SYN → 服务器
+服务器 → SYN+ACK → 客户端
+客户端 → ACK → 服务器
+→ 连接建立，开始数据传输
+\`\`\`
+
+## TCP vs UDP
+| 维度 | TCP | UDP |
+|------|-----|-----|
+| 可靠性 | 可靠传输 | 不可靠 |
+| 速度 | 较慢 | 较快 |
+| 连接 | 面向连接 | 无连接 |
+| 适用 | 文件/网页/邮件 | 视频/语音/DNS |
+
+## HTTP/HTTPS
+- HTTP：明文传输，端口 80
+- HTTPS：加密传输（TLS），端口 443
+- HTTP 2：多路复用、头部压缩
+- HTTP 3：基于 QUIC（UDP）
+
+## DNS 解析流程
+1. 本地缓存 → 浏览器缓存 → 操作系统缓存
+2. 根域名服务器 → 顶级域名 → 权威服务器
+3. 返回 IP 地址
+
+## 常用命令
+\`\`\`bash
+ping google.com       # 测试连通性
+traceroute google.com # 路由跟踪
+nslookup google.com   # DNS 查询
+netstat -ano          # 网络连接查看
+\`\`\``,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 5,
+                tagIds: [117],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1274,
+                title: '操作系统基础：进程/线程/内存管理',
+                summary: 'OS 核心概念：进程、线程、调度、内存管理、文件系统。',
+                content: `# 操作系统基础
+
+## 进程 vs 线程
+| 维度 | 进程 | 线程 |
+|------|------|------|
+| 定义 | 资源分配单位 | CPU 调度单位 |
+| 地址空间 | 独立 | 共享进程 |
+| 开销 | 较大 | 较小 |
+| 通信 | IPC（管道/消息队列） | 共享内存 |
+
+## 进程状态
+\`\`\`
+创建 → 就绪 → 运行 → 阻塞 ↔ 就绪 → 终止
+\`\`\`
+
+## 线程同步
+- **Mutex（互斥锁）**：同一时刻只允许一个线程访问
+- **Semaphore（信号量）**：控制并发数量
+- **Condition Variable**：条件等待/通知
+- **Read-Write Lock**：读多写少场景优化
+
+## 内存管理
+- **虚拟内存**：地址空间隔离
+- **分页**：固定大小的内存块（Page）
+- **分段**：可变大小的逻辑段
+- **页面置换算法**：FIFO/LRU/LFU
+
+## 文件系统
+- FAT32 / NTFS（Windows）
+- ext4 / XFS（Linux）
+- APFS / HFS+（macOS）
+
+## 常用命令
+\`\`\`bash
+# Linux
+ps aux | grep python    # 查看进程
+top / htop              # 实时监控
+free -h                 # 内存使用
+df -h                   # 磁盘空间
+lsof -i :8080           # 端口占用
+
+# Windows
+tasklist / taskkill     # 进程管理
+taskmgr                 # 任务管理器
+resmon                  # 资源监视器
+\`\`\``,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 1,
+                tagIds: [118],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1275,
+                title: '设计模式 23 种经典模式速查',
+                summary: '创建型、结构型、行为型三大类 23 种 GoF 设计模式。',
+                content: `# 23 种设计模式
+
+## 创建型（5 种）
+| 模式 | 说明 | 适用场景 |
+|------|------|---------|
+| 单例 | 唯一实例 | 配置中心、日志 |
+| 工厂方法 | 子类决定创建 | 日志框架 |
+| 抽象工厂 | 创建产品族 | 跨平台 UI |
+| 建造者 | 分步骤构建 | 复杂对象 |
+| 原型 | 克隆对象 | 缓存复制 |
+
+## 结构型（7 种）
+| 模式 | 说明 |
+|------|------|
+| 适配器 | 接口转换兼容 |
+| 桥接 | 分离抽象与实现 |
+| 组合 | 树形结构 |
+| 装饰 | 动态添加功能 |
+| 外观 | 简化复杂子系统 |
+| 享元 | 共享对象减少开销 |
+| 代理 | 间接访问控制 |
+
+## 行为型（11 种）
+| 模式 | 说明 |
+|------|------|
+| 责任链 | 请求传递 |
+| 命令 | 请求封装为对象 |
+| 解释器 | 语言解析 |
+| 迭代器 | 集合遍历 |
+| 中介者 | 对象通信协调 |
+| 备忘录 | 状态保存恢复 |
+| 观察者 | 发布订阅 |
+| 状态 | 状态切换行为 |
+| 策略 | 算法可切换 |
+| 模板方法 | 固定步骤可扩展 |
+| 访问者 | 数据结构与操作分离 |
+
+## 代码示例（策略模式）
+\`\`\`python
+class PaymentStrategy(ABC):
+    @abstractmethod
+    def pay(self, amount): pass
+
+class Alipay(PaymentStrategy):
+    def pay(self, amount): print(f"支付宝支付 {amount}")
+
+class WeChatPay(PaymentStrategy):
+    def pay(self, amount): print(f"微信支付 {amount}")
+
+class Order:
+    def __init__(self, strategy: PaymentStrategy):
+        self.strategy = strategy
+    def checkout(self, amount):
+        self.strategy.pay(amount)
+\`\`\``,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 1,
+                tagIds: [120],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1276,
+                title: 'HTML/CSS/JavaScript 基础入门',
+                summary: 'Web 前端三件套基础语法与核心概念。',
+                content: `# Web 前端基础
+
+## HTML 核心标签
+\`\`\`html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>页面标题</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>页头</header>
+    <nav>导航</nav>
+    <main>
+        <section>
+            <article>文章</article>
+            <aside>侧边栏</aside>
+        </section>
+    </main>
+    <footer>页脚</footer>
+    <script src="app.js"></script>
+</body>
+</html>
+\`\`\`
+
+## CSS 核心概念
+- **选择器**：标签 / 类 / ID / 伪类 / 属性
+- **盒模型**：margin / border / padding / content
+- **布局**：Flexbox / Grid（现代）/ Float（传统）
+- **响应式**：Media Query / rem / vw / %
+- **动画**：transition / @keyframes
+
+## JavaScript 核心
+\`\`\`javascript
+// 变量声明
+let name = 'world';        // 可变
+const PI = 3.14;           // 常量
+
+// 函数
+function greet(name) {
+    return \`Hello, \${name}!\`;
+}
+
+// 箭头函数
+const add = (a, b) => a + b;
+
+// 异步
+async function fetchData() {
+    const res = await fetch('/api/data');
+    return res.json();
+}
+
+// DOM 操作
+document.querySelector('#app').innerHTML = '<h1>Hello</h1>';
+\`\`\`
+
+## 学习路线
+1. HTML/CSS 基础 → 能写静态页面
+2. JavaScript 基础 → 能做简单交互
+3. ES6+ → 现代语法
+4. 框架（Vue/React）→ 组件化开发
+5. 工程化 → Webpack/Vite + Git`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 7,
+                tagIds: [121, 122],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1277,
+                title: 'C/C++ 编程入门与工具链',
+                summary: 'C/C++ 语言特点、编译器选择、调试工具、学习路线。',
+                content: `# C/C++ 开发
+
+## 编译器选择
+| 编译器 | 平台 | 说明 |
+|--------|------|------|
+| GCC | Linux/macOS | 默认编译器 |
+| Clang | 跨平台 | LLVM 生态 |
+| MSVC | Windows | Visual Studio 内置 |
+| MinGW | Windows | GCC 的 Windows 移植 |
+
+## 安装
+### Windows
+- Visual Studio 2022（含 C++ 桌面开发）
+- MinGW-w64：winlibs.com
+- MSYS2：msys2.org
+
+### Linux
+\`\`\`bash
+sudo apt install build-essential gdb
+# build-essential = gcc + g++ + make
+\`\`\`
+
+### macOS
+\`\`\`bash
+xcode-select --install
+# 或
+brew install gcc
+\`\`\`
+
+## 第一个 C 程序
+\`\`\`c
+#include <stdio.h>
+
+int main() {
+    printf("Hello, World!\\n");
+    return 0;
+}
+\`\`\`
+
+## 编译与调试
+\`\`\`bash
+# 编译
+gcc -o hello hello.c
+# 运行
+./hello
+# 调试
+gdb ./hello
+# 编译 C++
+g++ -o hello hello.cpp -std=c++20
+\`\`\`
+
+## IDE 选择
+- **CLion**：JetBrains 出品，最强 C++ IDE
+- **Visual Studio**：Windows 首选
+- **VS Code + C/C++ 插件**：轻量跨平台
+- **Code::Blocks**：开源免费
+
+## 学习资源
+- 《C Primer Plus》
+- 《C++ Primer》
+- LeetCode 刷题
+- GitHub 开源项目`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 1,
+                tagIds: [127],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1278,
+                title: 'Rust / Go 语言环境搭建',
+                summary: 'Rust 和 Go 的安装、工具链、IDE 选择、快速入门。',
+                content: `# Rust & Go 开发
+
+## Rust 安装
+\`\`\`bash
+# 官方安装器（推荐）
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+# 或 Windows：rustup.rs 下载安装
+
+# 验证
+rustc --version
+cargo --version
+
+# 第一个项目
+cargo new hello_rust
+cd hello_rust && cargo run
+\`\`\`
+
+## Rust 特点
+- 内存安全（所有权系统 + 借用检查）
+- 零成本抽象
+- 并发安全（无数据竞争）
+- 无 GC，高性能
+
+## Go 安装
+\`\`\`bash
+# 下载
+curl -LO https://go.dev/dl/go1.22.linux-amd64.tar.gz
+# 解压到 /usr/local
+sudo tar -C /usr/local -xzf go1.22.linux-amd64.tar.gz
+# 添加到 PATH
+export PATH=$PATH:/usr/local/go/bin
+# 或用版本管理器
+curl -sL goinstall.dev/gvm | bash
+\`\`\`
+
+## Go 特点
+- 静态类型，编译型
+- 原生并发（goroutine + channel）
+- 简单语法，易于学习
+- 内置格式化工具 gofmt
+
+## IDE 选择
+| 语言 | 推荐 IDE |
+|------|---------|
+| Rust | rust-analyzer + VS Code / CLion |
+| Go | GoLand / VS Code + gopls |
+
+## 学习资源
+- Rust Book（doc.rust-lang.org）
+- Go 官方教程（go.dev/tour）
+- LeetCode 刷题`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 1,
+                tagIds: [128, 129],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1279,
+                title: '微信小程序 / 原生开发入门',
+                summary: '微信开发者工具、原生开发、组件使用、接口调用。',
+                content: `# 微信小程序开发
+
+## 工具下载
+- 微信开发者工具：developers.weixin.qq.com/miniprogram/dev/devtools/download.html
+- VS Code + 微信插件：备选方案
+
+## 核心概念
+| 概念 | 说明 |
+|------|------|
+| 页面 | 每个页面由 .wxml + .wxss + .js + .json 组成 |
+| 组件 | 可复用的 UI 模块 |
+| 云开发 | 免服务器，使用微信云数据库 |
+| 订阅消息 | 消息推送通知 |
+
+## 基础结构
+\`\`\`
+miniprogram/
+├── app.js          # 小程序入口
+├── app.json        # 全局配置
+├── app.wxss        # 全局样式
+├── pages/
+│   ├── index/
+│   │   ├── index.js
+│   │   ├── index.json
+│   │   ├── index.wxml
+│   │   └── index.wxss
+│   └── logs/
+└── utils/
+\`\`\`
+
+## WXML (模板)
+\`\`\`xml
+<view class="container">
+    <text>{{message}}</text>
+    <button bindtap="handleClick">点击</button>
+</view>
+\`\`\`
+
+## JS 逻辑
+\`\`\`javascript
+Page({
+    data: { message: 'Hello' },
+    handleClick() {
+        this.setData({ message: 'Clicked!' });
+    }
+});
+\`\`\`
+
+## 跨平台替代
+| 框架 | 说明 |
+|------|------|
+| uni-app | Vue 语法，多端输出 |
+| Taro | React/Vue 语法 |
+| mpvue | Vue 语法（已停更） |
+| mpx | 增强 Vue |`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 7,
+                tagIds: [130, 131],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1280,
+                title: '鸿蒙开发 / HarmonyOS 入门',
+                summary: 'HarmonyOS、ArkTS、ArkUI、DevEco Studio 基础入门。',
+                content: `# 鸿蒙开发
+
+## 开发环境
+### 下载 DevEco Studio
+- developer.huawei.com/consumer/cn/deveco-studio
+
+### 配置步骤
+1. 安装 DevEco Studio
+2. 下载 HarmonyOS SDK
+3. 配置签名（发布应用必须）
+4. 安装鸿蒙模拟器
+
+## 核心技术
+| 技术 | 说明 |
+|------|------|
+| ArkTS | 基于 TypeScript 的声明式 UI 框架 |
+| ArkUI | 跨平台 UI 组件库 |
+| ArkData | 数据管理框架 |
+| ArkAuth | 统一身份认证 |
+| ArkConnect | 分布式能力 |
+
+## ArkTS 示例
+\`\`\`typescript
+@Entry
+@Component
+struct HelloWorld {
+    build() {
+        Column() {
+            Text('Hello HarmonyOS!')
+                .fontSize(30)
+                .fontWeight(FontWeight.Bold)
+            Button('点击我')
+                .onClick(() => {
+                    promptAction.showToast({ message: '欢迎！' });
+                })
+        }
+        .width('100%')
+        .height('100%')
+        .justifyContent(FlexAlign.Center)
+    }
+}
+\`\`\`
+
+## 学习资源
+- 华为开发者联盟（developer.huawei.com）
+- HarmonyOS 官方文档
+- 华为视频课程（免费）
+
+## 对比其他平台
+| 维度 | HarmonyOS | Android | iOS |
+|------|-----------|---------|-----|
+| 开发语言 | ArkTS | Kotlin/Java | Swift/Obj-C |
+| 声明式 UI | ArkUI | Jetpack Compose | SwiftUI |
+| 分布式 | ✓ 原生支持 | 有限 | 有限 |
+| 市场 | 国内为主 | 全球 | 苹果生态 |`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 3,
+                tagIds: [132],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1281,
+                title: '数据库原理与 SQL 入门',
+                summary: '关系型数据库基础、SQL 语法、ER 模型、范式理论。',
+                content: `# 数据库原理
+
+## 关系型数据库基础
+- **表（Table）**：数据的存储单元
+- **行（Row）**：一条记录
+- **列（Column）**：一个字段
+- **主键（PK）**：唯一标识
+- **外键（FK）**：表间关联
+
+## ER 模型
+- **实体**：矩形
+- **属性**：椭圆
+- **联系**：菱形（1:1 / 1:N / M:N）
+
+## 三大范式
+| 范式 | 要求 |
+|------|------|
+| 1NF | 属性原子性，无重复列 |
+| 2NF | 消除非主属性对主键的部分函数依赖 |
+| 3NF | 消除非主属性对主键的传递函数依赖 |
+
+## SQL 基础语法
+\`\`\`sql
+-- 查询
+SELECT name, age FROM users WHERE age > 18 ORDER BY age DESC;
+
+-- 连接
+SELECT u.name, o.total
+FROM users u
+JOIN orders o ON u.id = o.user_id
+WHERE o.total > 100;
+
+-- 聚合
+SELECT category, AVG(price) as avg_price
+FROM products
+GROUP BY category
+HAVING AVG(price) > 50;
+
+-- 子查询
+SELECT name FROM users
+WHERE id IN (SELECT user_id FROM orders WHERE total > 100);
+
+-- 增删改
+INSERT INTO users (name, age) VALUES ('张三', 25);
+UPDATE users SET age = 26 WHERE name = '张三';
+DELETE FROM users WHERE name = '张三';
+\`\`\`
+
+## 常用数据库对比
+| 数据库 | 类型 | 适用场景 |
+|--------|------|---------|
+| MySQL | 关系型 | 通用 Web 应用 |
+| PostgreSQL | 关系型 | 复杂查询 / GIS |
+| Oracle | 关系型 | 企业级 |
+| MongoDB | 文档型 | 灵活结构 |
+| Redis | 键值型 | 缓存 / 会话 |`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 1,
+                tagIds: [119],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1282,
+                title: '包管理器全面对比',
+                summary: 'npm/pnpm/yarn/pip/conda/apt/homebrew/choco 全对比。',
+                content: `# 包管理器对比
+
+## 按语言 / 平台分类
+
+| 管理器 | 生态 | 包数量 | 说明 |
+|--------|------|--------|------|
+| npm | JavaScript | 200万+ | Node.js 官方 |
+| pnpm | JavaScript | 同 npm | 硬链接，磁盘高效 |
+| yarn | JavaScript | 同 npm | Facebook 出品 |
+| bun | JavaScript | 同 npm | 极快运行时 |
+| pip | Python | 50万+ | Python 标准 |
+| conda | Python/R | 多语言 | 数据科学 |
+| gem | Ruby | 20万+ | RubyGems |
+| cargo | Rust | 15万+ | Rust 官方 |
+| go mod | Go | 10万+ | Go 官方 |
+
+## 按操作系统分类
+| 管理器 | 系统 | 说明 |
+|--------|------|------|
+| apt / yum / dnf | Linux | Debian/RHEL 系 |
+| pacman / yay | Linux | Arch 系 |
+| brew | macOS/Linux | Homebrew |
+| choco / winget | Windows | Chocolatey / winget |
+| scoop | Windows | Scoop |
+
+## npm / pnpm / yarn 深度对比
+| 维度 | npm | pnpm | yarn | bun |
+|------|-----|------|------|-----|
+| 安装速度 | 中 | 快 | 快 | 极快 |
+| 磁盘占用 | 高 | 低（硬链接） | 中 | 低 |
+| Monorepo | workspaces | workspaces | workspaces | workspaces |
+| 版本锁定 | package-lock.json | pnpm-lock.yaml | yarn.lock | bun.lockb |
+| 严格隔离 | ❌ | ✅ | ❌ | ✅ |
+
+## 推荐
+- 个人项目：pnpm（省空间，安全）
+- 团队项目：根据已有选择统一
+- 新项目：直接 pnpm 或 bun
+- Python 数据科学：conda + pip 组合`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [125, 126],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1283,
+                title: '容器与虚拟化技术对比',
+                summary: 'Docker / Podman / K8s / VMware / VirtualBox 全面对比。',
+                content: `# 容器与虚拟化
+
+## 核心概念
+| 技术 | 说明 |
+|------|------|
+| 容器 | 轻量级进程隔离，共享内核 |
+| 虚拟机 | 完整 OS 隔离，独立内核 |
+| Hypervisor | 虚拟机监控器 |
+| Namespace | Linux 命名空间（PID/NET/MNT 等） |
+| Cgroup | 资源控制（CPU/内存） |
+
+## 容器对比
+| 容器运行时 | 特点 |
+|-----------|------|
+| Docker | 最流行，生态完善 |
+| Podman | 无守护进程，rootless |
+| containerd | CNCF 毕业，K8s 默认 |
+| cri-o | Kubernetes 原生 |
+| nerdctl | Docker 兼容（containerd 后端） |
+
+## Podman vs Docker
+| 维度 | Podman | Docker |
+|------|--------|--------|
+| 守护进程 | 无 | dockerd |
+| rootless | 默认支持 | 需要配置 |
+| 命令兼容 | 大部分 docker 命令 | 原生 |
+| 镜像 | OCI/Docker | OCI/Docker |
+| Kubernetes | 原生兼容 | 需 containerd |
+
+## Kubernetes 架构
+\`\`\`
+Master 节点:
+  API Server + Controller + Scheduler + etcd
+
+Worker 节点:
+  Kubelet + Kube Proxy + Container Runtime
+
+核心概念:
+  Pod / Service / Deployment / ConfigMap / Secret
+  Ingress / Namespace / Label / Annotation
+\`\`\`
+
+## 虚拟化对比
+| Hypervisor | 平台 | 特点 |
+|-----------|------|------|
+| VMware | 全平台 | 最成熟 |
+| VirtualBox | 全平台 | 免费开源 |
+| Hyper-V | Windows | 原生 |
+| KVM | Linux | 内核级 |
+| Xen | Linux | 云场景 |
+| QEMU | 全平台 | 模拟器 |
+
+## 云原生工具链
+- Helm：K8s 包管理
+- ArgoCD：GitOps 部署
+- Prometheus：监控
+- Grafana：可视化
+- Istio：Service Mesh`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [124, 100],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1284,
+                title: 'Git 之外的版本管理工具',
+                summary: 'Mercurial / SVN / Fossil / Darcs 等版本控制系统。',
+                content: `# 其他版本管理工具
+
+## Git 虽好，但不是唯一选择
+
+## 对比表
+| 工具 | 类型 | 特点 | 适用场景 |
+|------|------|------|---------|
+| Git | 分布式 | 最流行，速度快 | 几乎所有新项目 |
+| Mercurial | 分布式 | 简单易学 | 部分企业 |
+| SVN | 集中式 | 易学，权限好 | 企业内部 |
+| Fossil | 分布式 | 单文件，自包含 | 小型项目 |
+| Darcs | 分布式 | 基于补丁 | 学术研究 |
+| Bazaar | 分布式 | Canonical 出品 | 已停止维护 |
+| Plastic SCM | 分布式 | 图形化，游戏行业 | 游戏开发 |
+| Perforce | 集中式 | 大规模二进制 | 游戏/影视 |
+
+## SVN（Subversion）
+\`\`\`bash
+# 创建仓库
+svnadmin create /path/to/repo
+
+# 检出
+svn checkout svn://server/repo
+
+# 日常操作
+svn add file.txt
+svn commit -m "message"
+svn update
+svn log
+svn diff
+svn merge
+\`\`\`
+
+## Mercurial
+\`\`\`bash
+# 初始化
+hg init
+hg add .
+hg commit -m "init"
+hg log
+hg push
+hg pull
+hg update
+\`\`\`
+
+## 版本控制选择建议
+- 新项目 → Git（事实标准）
+- 大型二进制项目 → Perforce
+- 企业内部 + 权限 → SVN
+- 单机小项目 → Fossil
+- 游戏开发 → Plastic SCM`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [123, 98],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1285,
+                title: '一站式本地开发环境：Dev Container / Nix / asdf',
+                summary: '一键可复现开发环境：Dev Container、Nix、asdf、mise 等。',
+                content: `# 一键环境搭建
+
+## Dev Container（VS Code）
+### .devcontainer/devcontainer.json
+\`\`\`json
+{
+    "name": "My Project",
+    "image": "python:3.12",
+    "features": {
+        "ghcr.io/devcontainers/features/git:1": {},
+        "ghcr.io/devcontainers/features/node:1": {
+            "version": "20"
+        }
+    },
+    "postCreateCommand": "pip install -r requirements.txt"
+}
+\`\`\`
+
+## Nix / NixOS
+### 声明式环境
+\`\`\`nix
+{ pkgs }: {
+  devShells.default = pkgs.mkShell {
+    buildInputs = with pkgs; [
+      python312
+      nodejs_20
+      git
+      docker
+    ];
+  };
+}
+\`\`\`
+\`\`\`bash
+# 进入环境
+nix develop
+\`\`\`
+
+## asdf / mise
+### 多语言版本管理
+\`\`\`bash
+# 安装 asdf
+git clone https://github.com/asdf-vm/asdf.git ~/.asdf
+
+# 添加插件
+asdf plugin add nodejs
+asdf plugin add python
+asdf plugin add golang
+
+# 安装版本
+asdf install nodejs latest
+asdf install python 3.12.0
+asdf install golang 1.22.0
+
+# 设为全局 / 项目版本
+asdf global nodejs latest
+asdf local python 3.12.0  # 当前目录
+\`\`\`
+
+## mise（asdf 替代品）
+\`\`\`bash
+# 更快的 asdf 替代品
+mise install python@3.12
+mise use python@3.12  # 当前目录
+\`\`\`
+
+## 对比
+| 工具 | 语言 | 特点 |
+|------|------|------|
+| asdf | Shell | 多语言，慢 |
+| mise | Rust | 快，兼容 asdf 配置 |
+| Nix | Nix | 声明式，可复现 |
+| Dev Container | Docker | 容器化，VS Code 原生 |
+| pyenv + nvm + ... | 各语言 | 手动组合 |`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [102, 126],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1286,
+                title: '多元化工具选择指南：不只是 VS Code',
+                summary: '根据不同场景推荐最佳工具，每人都有自己的"顺心"选择。',
+                content: `# 工具选择哲学
+
+> 没有最好的工具，只有最适合你的工具
+
+## 场景化推荐
+
+### 写代码
+| 场景 | 推荐 |
+|------|------|
+| Python 入门 | Thonny → PyCharm |
+| Python 进阶 | VS Code / PyCharm Professional |
+| Java 开发 | IntelliJ IDEA |
+| C/C++ | CLion / Visual Studio |
+| 前端 | WebStorm / VS Code |
+| 数据科学 | Jupyter + PyCharm |
+| 系统编程 | Vim / Emacs / CLion |
+| 游戏开发 | Rider (Unity) / VS (Unreal) |
+
+### 编辑文本
+| 场景 | 推荐 |
+|------|------|
+| 快速编辑 | Sublime Text / Notepad++ |
+| 代码编辑 | VS Code / JetBrains 系列 |
+| 富文本 | Typora / Obsidian / Notion |
+| Markdown | Typora / VS Code + 插件 |
+
+### 终端
+| 场景 | 推荐 |
+|------|------|
+| Windows | Windows Terminal / Cmder |
+| macOS | iTerm2 / Warp |
+| Linux | Alacritty / Kitty / 内置 |
+| 跨平台 | Tabby / Terminator |
+
+### 文件管理
+| 场景 | 推荐 |
+|------|------|
+| Windows | Explorer / Total Commander |
+| macOS | Finder / ForkLift |
+| Linux | Nautilus / Dolphin / ranger |
+| 跨平台 | Double Commander |
+
+### 笔记
+| 场景 | 推荐 |
+|------|------|
+| 本地优先 | Obsidian / Logseq |
+| 云同步 | Notion / 飞书文档 |
+| 代码笔记 | VS Code / Boostnote |
+| 思维导图 | XMind / MindMaster / FreeMind |
+
+## 试试不同的工具
+不要被"主流"束缚。花半天试用竞品：
+- 试试 Neovim，感受终端的力量
+- 试试 Zed，感受 Rust 的速度
+- 试试 Obsidian，感受本地知识管理
+- 试试 Raycast，感受 macOS 的效率
+
+工具的本质是让你**更专注于创造**，而不是被工具本身分心。`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [126, 113, 108, 109],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1287,
+                title: '音频处理工具全览：Audacity → Audition → Logic',
+                summary: '从免费到专业的音频编辑工具选择。',
+                content: `# 音频处理工具
+
+## 入门级
+| 工具 | 价格 | 平台 | 特点 |
+|------|------|------|------|
+| Audacity | 免费 | 全平台 | 开源，功能强大 |
+| GarageBand | 免费 | macOS/iOS | 苹果生态入门 |
+| LMMS | 免费 | 全平台 | 开源 DAW |
+
+## 中级
+| 工具 | 价格 | 平台 |
+|------|------|------|
+| Adobe Audition | 订阅 | 全平台 |
+| Audacity | 免费 | 全平台 |
+| Reaper | 个人$60 | 全平台 |
+
+## 专业级（DAW）
+| 工具 | 价格 | 平台 | 适用 |
+|------|------|------|------|
+| Logic Pro | $199 | macOS | 苹果专业制作 |
+| Pro Tools | $999+ | 全平台 | 行业标准 |
+| Ableton Live | $799 | 全平台 | 电子音乐 |
+| Cubase | $999+ | 全平台 | 音乐制作 |
+| FL Studio | $199+ | Windows | HIP-HOP/EDM |
+| Studio One | $399 | 全平台 | PreSonus |
+
+## 常用操作
+### Audacity 基础
+\`\`\`bash
+# 下载
+# audacityteam.org
+
+# 基础操作
+# 1. 录音：点击红色圆点
+# 2. 剪辑：选择区域 → Ctrl+X / Ctrl+V
+# 3. 效果：效果菜单 → 降噪 / 变调 / 变速
+# 4. 导出：文件 → 导出 → MP3/WAV
+\`\`\`
+
+## 语音编辑工具
+- Voicemod：实时变声
+- Voiceter Pro：变声器
+- MorphVOX：变声
+- Adobe Audition：专业降噪
+- Descript：AI 驱动语音编辑
+
+## 学习建议
+1. 先用 Audacity 掌握基础概念
+2. 根据需要选择进阶工具
+3. 若需要音乐制作 → Logic Pro / Ableton
+4. 若需要语音处理 → Adobe Audition + Descript`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 2,
+                tagIds: [107, 106],
                 createdAt: Date.now() - 1 * 86400000,
                 updatedAt: Date.now() - 1 * 86400000
             }

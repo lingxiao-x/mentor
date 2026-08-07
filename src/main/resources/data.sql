@@ -55,7 +55,15 @@ INSERT INTO tags (name) VALUES
 -- Web前端子分类
 ('Vue'), ('React'), ('Angular'), ('Next.js'),
 -- 开发工具子分类
-('Git/GitHub'), ('IDE配置'), ('Docker/K8s'), ('Linux运维'), ('环境搭建'), ('工具下载');
+('Git/GitHub'), ('IDE配置'), ('Docker/K8s'), ('Linux运维'), ('环境搭建'), ('工具下载'),
+-- 多元化编辑工具
+('剪映/CapCut'), ('DaVinci Resolve'), ('视频剪辑'), ('音频处理'),
+-- 多元化 IDE
+('Vim/Emacs'), ('WebStorm'), ('PyCharm'), ('IntelliJ IDEA'), ('Rider'), ('Sublime Text'), ('JetBrains全家桶'),
+-- 计算机基础体系
+('计算机基础'), ('算法与数据结构'), ('计算机网络'), ('操作系统'), ('数据库原理'), ('设计模式'), ('HTML/CSS基础'), ('JavaScript基础'),
+-- 工具链与对比
+('版本管理'), ('容器与虚拟化'), ('包管理器'), ('工具对比'), ('C/C++语言'), ('Rust语言'), ('Go语言'), ('微信开发'), ('小程序开发'), ('鸿蒙开发');
 
 -- 初始分类
 
@@ -671,4 +679,125 @@ INSERT INTO error_logs (title, error_message, description, solution, severity, n
 ('版本控制与团队协作工具',
  'Git/GitHub/GitLab、Code Review、CI/CD、项目管理。',
  '# 协作工具\n\n## 代码托管\nGitHub / GitLab / Gitee / Bitbucket\n\n## CI/CD\nGitHub Actions / GitLab CI / Jenkins\n\n## 项目管理\nJira / Linear / 禅道\n\n## 文档协作\nNotion / Confluence / 飞书',
- 1, 'PUBLISHED', 8);
+ 1, 'PUBLISHED', 8),
+
+-- ===== 多元化工具与基础教学 =====
+('剪映 / CapCut 视频剪辑入门',
+ '剪映电脑版教程：素材导入、剪辑技巧、特效、字幕、导出。',
+ '# 剪映 (CapCut) 视频剪辑\n\n## 下载地址\n- 电脑版: capcut.cn\n- 手机版: App Store / Google Play\n\n## 核心功能\n- 智能抠像 / 智能字幕 / 音乐库 / 模板中心\n- 调色 / 降噪\n\n## 快捷键\nCtrl+B 分割 | Space 播放 | ← → 逐帧',
+ 1, 'PUBLISHED', 2),
+
+('DaVinci Resolve 专业剪辑与调色',
+ '免费专业剪辑调色软件：剪辑、调色、音频、合成全流程。',
+ '# DaVinci Resolve\n\n## 下载: blackmagicdesign.com\n\n## 工作流程\nMedia → Cut → Edit → Fusion → Color → Fairlight → Deliver\n\n## 优势\n剪辑 + 调色 + 音频 + 合成 一体化',
+ 2, 'PUBLISHED', 2),
+
+('Vim / Emacs 高效编辑指南',
+ '终端编辑器入门：Vim 模式、Emacs 快捷键、插件配置。',
+ '# Vim & Emacs\n\n## Vim 三种模式\nNormal / Insert / Visual\n\n## 必备命令\nh j k l 移动 | yy/dd 复制删除 | p 粘贴 | u 撤销\n\n## Neovim 现代配置',
+ 2, 'PUBLISHED', 8),
+
+('WebStorm 配置与高效前端开发',
+ 'JetBrains WebStorm 安装、配置、插件、快捷键。',
+ '# WebStorm\n\n## 必装插件\nKey Promoter X / GitToolBox / Prettier / SonarLint\n\n## 与 VS Code 对比\n智能提示强 vs 轻量',
+ 1, 'PUBLISHED', 7),
+
+('PyCharm / IntelliJ IDEA 对比与选择',
+ 'Python 与 Java 最强 IDE：版本选择、配置、插件。',
+ '# PyCharm & IntelliJ IDEA\n\n## Community vs Professional\n## 配置要点\nInterpreter / Maven / Gradle / 数据库',
+ 1, 'PUBLISHED', 1),
+
+('JetBrains 全家桶 IDE 对比',
+ 'WebStorm / PyCharm / IntelliJ / Rider / CLion 等对比。',
+ '# JetBrains IDE 全景图\n\nIntelliJ IDEA | PyCharm | WebStorm | CLion | GoLand | RustRover | Rider | DataGrip\n\n个人订阅 $149-$289/年',
+ 1, 'PUBLISHED', 8),
+
+('Sublime Text / Notepad++ 轻量编辑器',
+ '轻量级文本编辑器：Sublime Text 配置、Notepad++ 使用。',
+ '# 轻量编辑器\n\n## Sublime Text\nPackage Control / Emmet / GitGutter\n\n## Notepad++\nWindows 免费首选\n\n## 对比\n启动快 / 内存低 / 免费',
+ 1, 'PUBLISHED', 8),
+
+('计算机基础：CPU/内存/硬盘',
+ '从零理解计算机硬件组成与工作原理。',
+ '# 计算机硬件基础\n\n## CPU\n主频 GHz / 核心数 / 缓存 L1-L3\n\n## 存储\nHDD → SATA SSD → NVMe SSD\n\n## 选购建议\n办公 i5+16GB+512GB\n开发 i7+32GB+1TB NVMe',
+ 1, 'PUBLISHED', 1),
+
+('算法与数据结构入门',
+ '从零开始学算法：复杂度、数据结构、经典算法。',
+ '# 算法与数据结构\n\n## 时间复杂度\nO(1) < O(log n) < O(n) < O(n log n) < O(n²)\n\n## 数据结构\n数组/链表/栈/队列/哈希表/树/堆\n\n## 学习路线\nLeetCode 200+ 简单题',
+ 2, 'PUBLISHED', 1),
+
+('计算机网络基础：TCP/IP',
+ '网络分层、TCP/UDP、HTTP/HTTPS、DNS。',
+ '# 计算机网络\n\n## OSI 七层模型\n应用层 → 表示层 → 会话层 → 传输层 → 网络层 → 数据链路层 → 物理层\n\n## TCP 三次握手\nSYN → SYN+ACK → ACK\n\n## 常用命令\nping / traceroute / nslookup',
+ 2, 'PUBLISHED', 5),
+
+('操作系统基础：进程/线程',
+ 'OS 核心概念：进程、线程、调度、内存管理。',
+ '# 操作系统基础\n\n## 进程 vs 线程\n资源分配单位 vs CPU 调度单位\n\n## 线程同步\nMutex / Semaphore / Condition Variable\n\n## 常用命令\nps / top / htop / free / df',
+ 2, 'PUBLISHED', 1),
+
+('设计模式 23 种经典模式速查',
+ '创建型、结构型、行为型三大类 GoF 设计模式。',
+ '# 23 种设计模式\n\n## 创建型(5)\n单例/工厂方法/抽象工厂/建造者/原型\n\n## 结构型(7)\n适配器/桥接/组合/装饰/外观/享元/代理\n\n## 行为型(11)\n责任链/命令/解释器/迭代器/中介者/备忘录/观察者/状态/策略/模板方法/访问者',
+ 2, 'PUBLISHED', 1),
+
+('HTML/CSS/JavaScript 基础入门',
+ 'Web 前端三件套基础语法与核心概念。',
+ '# Web 前端基础\n\n## HTML 核心标签\nheader/nav/main/section/article/aside/footer\n\n## CSS\n选择器/盒模型/Flexbox/Grid/响应式\n\n## JS\n变量/函数/异步/DOM操作',
+ 1, 'PUBLISHED', 7),
+
+('C/C++ 编程入门与工具链',
+ 'C/C++ 语言特点、编译器选择、IDE 选择。',
+ '# C/C++ 开发\n\n## 编译器\nGCC / Clang / MSVC / MinGW\n\n## 安装\nWindows: Visual Studio / MinGW\nLinux: build-essential\nmacOS: xcode-select --install\n\n## IDE\nCLion / Visual Studio / VS Code',
+ 1, 'PUBLISHED', 1),
+
+('Rust / Go 语言环境搭建',
+ 'Rust 和 Go 的安装、工具链、快速入门。',
+ '# Rust & Go\n\n## Rust\nrustup.rs 安装\ncargo new / cargo run\n\n## Go\ngo.dev/dl 下载\ngoroutine + channel 并发\n\n## IDE\nrust-analyzer / GoLand',
+ 1, 'PUBLISHED', 1),
+
+('微信小程序 / 原生开发入门',
+ '微信开发者工具、原生开发、组件使用。',
+ '# 微信小程序开发\n\n## 工具\ndevelopers.weixin.qq.com\n\n## 文件结构\n.wxml + .wxss + .js + .json\n\n## 跨平台\nuni-app / Taro / mpx',
+ 1, 'PUBLISHED', 7),
+
+('鸿蒙开发 / HarmonyOS 入门',
+ 'HarmonyOS、ArkTS、ArkUI、DevEco Studio。',
+ '# 鸿蒙开发\n\n## DevEco Studio\ndeveloper.huawei.com\n\n## 核心技术\nArkTS / ArkUI / ArkData\n\n## 对比\nvs Android / iOS',
+ 2, 'PUBLISHED', 3),
+
+('数据库原理与 SQL 入门',
+ '关系型数据库基础、SQL、ER 模型、范式。',
+ '# 数据库原理\n\n## 三大范式\n1NF / 2NF / 3NF\n\n## SQL\nSELECT / JOIN / GROUP BY / HAVING\n\n## 数据库对比\nMySQL / PostgreSQL / MongoDB / Redis',
+ 1, 'PUBLISHED', 1),
+
+('包管理器全面对比',
+ 'npm/pnpm/yarn/pip/conda/apt/homebrew 全对比。',
+ '# 包管理器对比\n\n## JS 生态\nnpm / pnpm / yarn / bun\n\n## Python\npip / conda\n\n## 系统\napt / brew / choco / winget\n\n## 推荐\npnpm / bun',
+ 1, 'PUBLISHED', 8),
+
+('容器与虚拟化技术对比',
+ 'Docker/Podman/K8s/VMware/VirtualBox 对比。',
+ '# 容器与虚拟化\n\n## 容器\nDocker / Podman / containerd\n\n## Podman vs Docker\n无守护进程 / rootless\n\n## K8s\nPod / Service / Deployment\n\n## 虚拟化\nVMware / VirtualBox / KVM',
+ 2, 'PUBLISHED', 8),
+
+('Git 之外的版本管理工具',
+ 'Mercurial/SVN/Fossil/Perforce 等。',
+ '# 其他版本管理\n\n## 对比\nGit / Mercurial / SVN / Perforce / Plastic SCM\n\n## SVN\n集中式，适合企业\n\n## Perforce\n大规模二进制\n\n## 选择\n新项目 Git，游戏 Plastic SCM',
+ 1, 'PUBLISHED', 8),
+
+('一站式本地开发环境',
+ 'Dev Container / Nix / asdf / mise。',
+ '# 一键环境\n\n## Dev Container\n.devcontainer/devcontainer.json\n\n## Nix\n声明式，可复现\n\n## asdf / mise\n多语言版本管理\n\n## 对比\nDev Container / Nix / asdf',
+ 2, 'PUBLISHED', 8),
+
+('多元化工具选择指南',
+ '根据场景推荐最佳工具，每人都有自己的顺心选择。',
+ '# 工具选择哲学\n\n> 没有最好的工具，只有最适合你的工具\n\n## 场景化推荐\nPython→Thonny/PyCharm\nJava→IntelliJ IDEA\n前端→WebStorm/VS Code\n系统编程→Vim/Emacs',
+ 1, 'PUBLISHED', 8),
+
+('音频处理工具全览',
+ 'Audacity/Audition/Logic Pro/Ableton 对比。',
+ '# 音频处理工具\n\n## 入门\nAudacity(免费) / GarageBand\n\n## 专业 DAW\nLogic Pro / Pro Tools / Ableton Live / Cubase\n\n## 语音工具\nAdobe Audition / Descript / MorphVOX',
+ 1, 'PUBLISHED', 2);
