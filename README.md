@@ -175,6 +175,42 @@ mentor/
 #### 应急响应
 - 网络安全应急响应与处置
 
+### 进阶与高级教学
+
+#### WPS Office 进阶
+- WPS 文字 VBA 自动化编程
+- WPS 表格 Power Query 数据处理
+- WPS 演示高级动画与交互
+
+#### WPS Office 高级
+- WPS VBA 高级：对话框、API 与事件
+- Python + WPS 自动化：COM 接口编程
+
+#### Python 进阶
+- Python 装饰器与元编程
+- Python 并发编程：多线程/多进程/协程
+- Python 类型系统与 Type Hints
+
+#### Python 高级
+- Python 设计模式实战
+- Python 性能优化与 Profiling
+
+#### 网络安全进阶
+- Web 渗透测试实战（OWASP Top 10 + Burp Suite）
+- 逆向工程入门（x64dbg/IDA/Ghidra）
+
+#### 网络安全高级
+- 恶意代码分析基础
+- 高级密码学应用（国密/PKI）
+- 数字取证与证据分析
+
+#### Java 进阶
+- Spring Boot 高级特性（AOP/事务/缓存/安全）
+
+#### Java 高级
+- JVM 性能调优实战
+- 微服务架构设计
+
 ---
 
 ## 🛠️ 技术栈

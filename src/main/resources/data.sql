@@ -40,7 +40,10 @@ INSERT INTO tags (name) VALUES
 ('高级函数'),
 -- 网络安全
 ('网络安全'), ('隐私保护'), ('加密'), ('法律法规'),
-('社会工程学'), ('安全防护'), ('应急响应');
+('社会工程学'), ('安全防护'), ('应急响应'),
+-- 进阶与高级
+('WPS进阶'), ('WPS高级'), ('Python进阶'), ('Python高级'),
+('安全进阶'), ('安全高级'), ('Java进阶'), ('Java高级');
 
 -- 初始分类
 
@@ -250,7 +253,26 @@ INSERT INTO note_tags (note_id, tag_id) VALUES
 (48, 40), (48, 61),
 (49, 40), (49, 62),
 (50, 40), (50, 63),
-(51, 40), (51, 64);
+(51, 40), (51, 64),
+-- 进阶与高级教学笔记标签
+(52, 65), (52, 16),
+(53, 65), (53, 16),
+(54, 65), (54, 17),
+(55, 66), (55, 65),
+(56, 66), (56, 67),
+(57, 67), (57, 10),
+(58, 67), (58, 9),
+(59, 67), (59, 10),
+(60, 68), (60, 10),
+(61, 68), (61, 8),
+(62, 69), (62, 34),
+(63, 69), (63, 35),
+(64, 70), (64, 34),
+(65, 70), (65, 35),
+(66, 70), (66, 38),
+(67, 71), (67, 2),
+(68, 72), (68, 1),
+(69, 72), (69, 2);
 
 -- 初始踩坑记录
 INSERT INTO error_logs (title, error_message, description, solution, severity, note_id) VALUES
@@ -462,4 +484,103 @@ INSERT INTO error_logs (title, error_message, description, solution, severity, n
 ('计算机四级：Linux 应用与开发工程师（科目 46）',
  '四级 Linux 工程师考试要点：内核机制、驱动开发、性能调优、嵌入式 Linux。',
  '# 四级 Linux 应用与开发工程师\n\n## 考试结构（90 分钟）\n\n- 选择题 40 分\n- 应用题 60 分\n\n## 核心知识\n\n### Linux 内核基础\n- 进程/线程/调度器\n- 内存管理（页/段/虚拟内存）\n- 文件系统（ext4/btrfs/zfs）\n- 中断与异常\n\n### 内核编程\n```c\n// 字符设备驱动\n#include <linux/module.h>\n#include <linux/fs.h>\n\nstatic int my_open(struct inode *inode, struct file *filp) {\n    printk(\"Device opened\\n\");\n    return 0;\n}\n\nstatic ssize_t my_read(struct file *filp, char __user *buf, size_t count, loff_t *offset) {\n    // 实现 read 操作\n    return count;\n}\n\nstatic const struct file_operations my_fops = {\n    .open = my_open,\n    .read = my_read,\n};\n\nmodule_init(my_init);\nmodule_exit(my_exit);\nMODULE_LICENSE(\"GPL\");\n```\n\n### 性能调优\n- CPU 调度与亲和性\n- 内存分配器（SLAB/SLUB）\n- IO 调度（CFQ/Deadline/NOOP）\n- perf / strace / vmstat 工具\n\n### 嵌入式 Linux\n- Buildroot / Yocto 构建系统\n- U-Boot / GRUB 引导\n- Device Tree 配置\n- 根文件系统制作',
- 3, 'PUBLISHED', 9);
+ 3, 'PUBLISHED', 9),
+
+-- ===== 进阶与高级教学 =====
+-- WPS 进阶
+('WPS 文字 VBA 自动化编程',
+ 'WPS VBA 编程入门：宏录制、对象模型、常用代码模板。',
+ '# WPS 文字 VBA 自动化\n\n## VBA 基础\n- 宏的概念与录制\n- 编辑器打开：Alt+F11\n- 常用对象：Document/Range/Selection\n\n## 常用代码模板\n\n```vba\nSub BatchReplace()\n    Selection.Find.ClearFormatting\n    Selection.Find.Replacement.ClearFormatting\n    With Selection.Find\n        .Text = "查找内容"\n        .Replacement.Text = "替换内容"\n        .Forward = True\n        .Wrap = wdFindContinue\n    End With\n    Selection.Find.Execute Replace:=wdReplaceAll\nEnd Sub\n```\n\n## 进阶技巧\n- 动态数组处理表格\n- 邮件合并 VBA 自动化\n- 与 Excel 数据联动',
+ 2, 'PUBLISHED', 7),
+
+('WPS 表格 Power Query 数据处理',
+ 'Power Query 数据清洗、合并、透视，告别手动处理大数据。',
+ '# Power Query 数据处理\n\n## 核心功能\n- 获取数据源：Excel/CSV/数据库/网页\n- 数据清洗：删除重复、拆分列、合并列、透视\n- 数据合并：追加查询、合并查询\n- 参数化：创建参数动态引用\n\n## 实战案例\n1. 多表合并到一张表\n2. 批量合并 Excel 文件\n3. 动态数据透视报表\n4. 条件列与自定义列',
+ 2, 'PUBLISHED', 7),
+
+('WPS 演示高级动画与交互',
+ '高级动画设计、触发器、宏动作、演示交互控制。',
+ '# WPS 演示高级动画\n\n## 动画层次\n- 进入/强调/退出/路径\n- 动画刷复制动画\n- 计时：与上一动画同时/之后\n\n## 触发器交互\n- 点击触发动画\n- 书签跳转\n- 超链接动作\n\n## 实战案例\n1. 产品发布会动画流程\n2. 交互式菜单导航\n3. 数据图表分步动画\n4. 课件触发器控制',
+ 2, 'PUBLISHED', 7),
+
+-- WPS 高级
+('WPS VBA 高级：对话框、API 与事件',
+ 'VBA 高级编程：用户窗体、API 调用、事件响应、错误处理。',
+ '# WPS VBA 高级编程\n\n## 用户窗体\n- 创建自定义对话框\n- 常用控件：文本框/列表框/命令按钮\n- 模式与非模式显示\n\n## API 调用\n```vba\n#Declare PtrSafe Function GetVolumeInformation Lib "kernel32" _\n    (ByVal lpRootPathName As String, _\n     ByVal lpVolumeNameBuffer As String, _\n     ByVal nVolumeNameSize As Long, _\n     lpVolumeSerialNumber As LongPtr, _\n     lpMaximumComponentLength As Long, _\n     lpFileSystemFlags As Long, _\n     ByVal lpFileSystemNameBuffer As String, _\n     ByVal nFileSystemNameSize As Long) As Long\n```\n\n## 事件编程与错误处理\n- Document_New/Document_Open\n- On Error GoTo 语句\n- 全局错误处理器',
+ 3, 'PUBLISHED', 7),
+
+('Python + WPS 自动化：COM 接口编程',
+ '用 Python 驱动 WPS：pywin32 COM 接口，批量办公自动化。',
+ '# Python + WPS COM 自动化\n\n## 环境准备\n```bash\npip install pywin32\n```\n\n## 连接 WPS 应用\n```python\nimport win32com.client\n\nwps = win32com.client.Dispatch("Kwps.Application")\ndoc = wps.Documents.Open("文件.docx")\net = win32com.client.Dispatch("Ket.Application")\nwb = et.Workbooks.Open("文件.xlsx")\nwpp = win32com.client.Dispatch("Kwpp.Application")\npres = wpp.Presentations.Open("文件.pptx")\n```\n\n## 实战案例\n1. 批量合并 Word 文档\n2. 自动生成 Excel 报表\n3. 批量转换 PPT 为 PDF\n4. 邮件合并自动化',
+ 3, 'PUBLISHED', 7),
+
+-- Python 进阶
+('Python 装饰器与元编程',
+ '装饰器原理、高阶函数、闭包、元类与 metaclass。',
+ '# Python 装饰器与元编程\n\n## 装饰器基础\n```python\nimport functools, time\ndef timer(func):\n    @functools.wraps(func)\n    def wrapper(*args, **kwargs):\n        start = time.time()\n        result = func(*args, **kwargs)\n        print(f"{func.__name__} 耗时: {time.time()-start:.2f}s")\n        return result\n    return wrapper\n\n@timer\ndef slow_function():\n    time.sleep(1)\n```\n\n## 装饰器叠加与参数\n```python\ndef repeat(n):\n    def decorator(func):\n        @functools.wraps(func)\n        def wrapper(*args, **kwargs):\n            for _ in range(n): result = func(*args, **kwargs)\n            return result\n        return wrapper\n    return decorator\n```\n\n## 元编程\n- property/descriptor 协议\n- __init_subclass__\n- metaclass 元类',
+ 2, 'PUBLISHED', 6),
+
+('Python 并发编程：多线程/多进程/协程',
+ 'GIL 机制、threading/multiprocessing/asyncio 全面解析。',
+ '# Python 并发编程\n\n## GIL 全局解释器锁\n- CPython GIL 工作原理\n- IO 密集 vs CPU 密集\n\n## 多线程\n```python\nimport concurrent.futures\nwith concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:\n    results = list(executor.map(task, ["A","B","C"]))\n```\n\n## 多进程\n```python\nimport multiprocessing\nwith multiprocessing.Pool(processes=4) as pool:\n    print(pool.map(worker, [1,2,3,4]))\n```\n\n## 协程 asyncio\n```python\nimport asyncio\nasync def main():\n    results = await asyncio.gather(fetch1(), fetch2())\nasyncio.run(main())\n```\n\n## 选型指南\n- IO 密集 → 协程/多线程\n- CPU 密集 → 多进程',
+ 2, 'PUBLISHED', 6),
+
+('Python 类型系统与 Type Hints',
+ '类型注解、Protocol、Generic、TypedDict、mypy 静态检查。',
+ '# Python 类型系统\n\n## 基础类型注解\n```python\nfrom typing import List, Dict, Optional\ndef find_user(users: List[Dict[str, str]], user_id: int) -> Optional[Dict[str, str]]:\n    for user in users:\n        if user.get("id") == str(user_id): return user\n    return None\n```\n\n## 高级类型\n- Generic：泛型类/函数\n- Protocol：结构化接口\n- TypedDict：类型化字典\n- Literal/Union/Optional\n\n## mypy 静态检查\n```bash\npip install mypy\nmypy --strict script.py\n```',
+ 2, 'PUBLISHED', 6),
+
+-- Python 高级
+('Python 设计模式实战',
+ '23 种设计模式在 Python 中的实现与应用场景。',
+ '# Python 设计模式\n\n## 创建型模式\n- 单例 / 工厂 / 建造者 / 原型\n\n## 结构型模式\n- 适配器 / 装饰器 / 代理 / 组合\n\n## 行为型模式\n- 策略 / 观察者 / 命令 / 状态\n\n## 实战：策略模式\n```python\nfrom abc import ABC, abstractmethod\nclass PaymentStrategy(ABC):\n    @abstractmethod\n    def pay(self, amount): pass\n\nclass Alipay(PaymentStrategy):\n    def pay(self, amount): print(f"支付宝支付: {amount}元")\n\nclass Order:\n    def __init__(self, strategy: PaymentStrategy):\n        self.strategy = strategy\n    def checkout(self, amount): self.strategy.pay(amount)\n```',
+ 3, 'PUBLISHED', 6),
+
+('Python 性能优化与 Profiling',
+ '性能分析工具、优化策略、内存管理、profiling 实战。',
+ '# Python 性能优化\n\n## 性能分析\n```bash\npython -m cProfile -s cumulative script.py\nkernprof -l -v script.py\npython -m memory_profiler script.py\n```\n\n## 优化策略\n- 算法优化：时间复杂度分析\n- 数据结构选择：set/dict vs list\n- 生成器与迭代器节省内存\n- 缓存：lru_cache/Redis\n\n## 常见陷阱\n- GIL 全局解释器锁\n- 可变默认参数\n- 循环引用与内存泄漏',
+ 3, 'PUBLISHED', 6),
+
+-- 安全进阶
+('Web 渗透测试实战',
+ '渗透测试方法论、OWASP Top 10、Burp Suite 实战。',
+ '# Web 渗透测试实战\n\n## 方法论\n- PTES 渗透测试执行标准\n- OWASP Testing Guide\n- 信息收集 → 漏洞扫描 → 漏洞利用 → 后渗透\n\n## 信息收集与扫描\n- 被动：whois/dns/Shodan\n- 主动：Nmap/dirsearch\n- 扫描：Burp Suite/ZAP/Nuclei\n\n## OWASP Top 10\n1. 注入 2. 访问控制失效 3. 敏感数据暴露\n4. XXE 5. 安全配置错误 6. XSS\n7. 反序列化 8. 组件漏洞 9. API 安全\n\n⚠️ 仅用于授权测试',
+ 2, 'PUBLISHED', 8),
+
+('逆向工程入门：x64dbg/IDA',
+ '逆向分析基础：汇编、反汇编工具、脱壳、代码还原。',
+ '# 逆向工程入门\n\n## 基础知识\n- x86/x64 汇编基础\n- PE 文件结构\n- 常见保护机制\n\n## 常用工具\n- x64dbg：动态调试\n- IDA Pro：反汇编\n- Ghidra：免费逆向平台\n\n## 实战步骤\n1. 识别文件类型与保护\n2. 脱壳处理\n3. 定位关键函数\n4. 分析算法逻辑\n\n⚠️ 仅供学习研究',
+ 3, 'PUBLISHED', 8),
+
+-- 安全高级
+('恶意代码分析基础',
+ '静态分析、动态分析、沙箱分析、可疑行为识别。',
+ '# 恶意代码分析基础\n\n## 分析方法\n- 静态分析：文件结构/字符串/API\n- 动态分析：受控环境观察行为\n- 沙箱分析：Cuckoo Sandbox\n\n## 静态分析步骤\n1. 文件类型识别\n2. PE 结构查看\n3. 字符串与资源分析\n4. 导入表分析\n\n## 可疑行为\n- 异常网络连接/修改注册表\n- 创建计划任务/自我复制\n- 加密压缩文件/注入进程\n\n⚠️ 仅在隔离环境中分析',
+ 3, 'PUBLISHED', 8),
+
+('高级密码学应用',
+ '对称加密、非对称加密、哈希、国密算法、PKI 体系。',
+ '# 高级密码学应用\n\n## 加密算法\n- 对称：AES/DES/SM4\n- 非对称：RSA/ECC/SM2\n- 哈希：SHA-256/SM3\n\n## 实战代码\n```python\nfrom cryptography.fernet import Fernet\nkey = Fernet.generate_key()\ncipher = Fernet(key)\nencrypted = cipher.encrypt(b"Hello")\n```\n\n## PKI 体系\n- CA 证书颁发\n- X.509 数字证书\n- CRL/OCSP\n\n## 国密标准\n- SM2/SM3/SM4\n- 国密 SSL 协议',
+ 3, 'PUBLISHED', 8),
+
+('数字取证与证据分析',
+ '磁盘取证、内存取证、日志分析、证据保全链。',
+ '# 数字取证与证据分析\n\n## 取证流程\n1. 证据保全（hash 校验）\n2. 证据镜像（磁盘/内存）\n3. 数据分析（文件恢复/日志）\n4. 证据分析（关联/时间线）\n5. 报告生成\n\n## 常用工具\n- FTK Imager：磁盘镜像\n- Autopsy：取证分析\n- Volatility：内存取证\n\n## 法律要求\n- 证据保全链\n- SHA-256 完整性校验\n- 取证日志记录',
+ 3, 'PUBLISHED', 8),
+
+-- Java 进阶
+('Spring Boot 高级特性',
+ 'AOP、事务管理、缓存、消息队列、安全认证。',
+ '# Spring Boot 高级特性\n\n## AOP 面向切面\n```java\n@Aspect\n@Component\npublic class LoggingAspect {\n    @Before("execution(* com.example.service.*.*(..))")\n    public void logBefore(JoinPoint jp) {\n        log.info("方法调用: {}", jp.getSignature());\n    }\n}\n```\n\n## 事务管理\n- @Transactional 传播与隔离\n- 编程式事务\n\n## 缓存与消息\n- Spring Cache + Redis\n- RabbitMQ/Kafka\n\n## 安全\n- Spring Security + JWT\n- OAuth2/RBAC',
+ 2, 'PUBLISHED', 2),
+
+-- Java 高级
+('JVM 性能调优实战',
+ 'JVM 内存模型、GC 调优、性能监控工具、故障排查。',
+ '# JVM 性能调优\n\n## 内存模型\n- 堆（新生代/老年代）\n- 方法区/元空间\n- 虚拟机栈/本地方法栈\n\n## GC 调优\n- 回收器：Serial/Parallel/CMS/G1/ZGC\n```bash\n-Xms512m -Xmx2g\n-XX:+PrintGCDetails -XX:+PrintGCDateStamps\n```\n\n## 监控工具\n- JVisualVM/JConsole\n- Arthas/SkyWalking\n\n## 常见问题\n- OOM 内存溢出\n- 内存泄漏定位\n- CPU 飙高排查',
+ 3, 'PUBLISHED', 2),
+
+('微服务架构设计',
+ '服务拆分、注册发现、配置中心、网关、链路追踪。',
+ '# 微服务架构设计\n\n## 核心组件\n- 注册发现：Nacos/Eureka\n- 配置中心：Nacos/Apollo\n- API 网关：Spring Cloud Gateway\n- 服务调用：OpenFeign/gRPC\n- 链路追踪：SkyWalking/Zipkin\n\n## 服务拆分\n- 单一职责/限界上下文\n- 服务自治/数据隔离\n\n## 分布式问题\n- 事务：Seata/TCC/Saga\n- 锁：Redis/Zookeeper\n- 限流：Sentinel/Hystrix\n\n## 部署\n- Docker + Kubernetes\n- Service Mesh (Istio)',
+ 3, 'PUBLISHED', 2);

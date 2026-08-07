@@ -1,6 +1,6 @@
 const Store = {
     DB_KEY: 'mentor_data',
-    VERSION: '1.1',
+    VERSION: '1.2',
 
     defaultData: () => ({
         version: Store.VERSION,
@@ -78,7 +78,15 @@ const Store = {
             { id: 61, name: '四级数据库工程师' },
             { id: 62, name: '四级信息安全工程师' },
             { id: 63, name: '四级嵌入式工程师' },
-            { id: 64, name: '四级Linux工程师' }
+            { id: 64, name: '四级Linux工程师' },
+            { id: 65, name: 'WPS进阶' },
+            { id: 66, name: 'WPS高级' },
+            { id: 67, name: 'Python进阶' },
+            { id: 68, name: 'Python高级' },
+            { id: 69, name: '安全进阶' },
+            { id: 70, name: '安全高级' },
+            { id: 71, name: 'Java进阶' },
+            { id: 72, name: 'Java高级' }
         ],
         notes: [
             {
@@ -1526,6 +1534,807 @@ End Function
                 tagIds: [40, 64],
                 createdAt: Date.now() - 28 * 86400000,
                 updatedAt: Date.now() - 28 * 86400000
+            },
+            {
+                id: 1231,
+                title: 'WPS 文字 VBA 自动化编程',
+                summary: 'WPS VBA 编程入门：宏录制、对象模型、常用代码模板。',
+                content: `# WPS 文字 VBA 自动化
+
+## VBA 基础
+- 宏的概念与录制
+- 编辑器打开：Alt+F11
+- 常用对象：Document/Range/Selection
+
+## 常用代码模板
+
+\`\`\`vba
+' 批量替换文字
+Sub BatchReplace()
+    Selection.Find.ClearFormatting
+    Selection.Find.Replacement.ClearFormatting
+    With Selection.Find
+        .Text = "查找内容"
+        .Replacement.Text = "替换内容"
+        .Forward = True
+        .Wrap = wdFindContinue
+    End With
+    Selection.Find.Execute Replace:=wdReplaceAll
+End Sub
+
+' 统计字数
+Sub WordCount()
+    MsgBox "当前文档字数: " & ActiveDocument.Words.Count
+End Sub
+\`\`\`
+
+## 进阶技巧
+- 动态数组处理表格
+- 邮件合并 VBA 自动化
+- 与 Excel 数据联动`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 7,
+                tagIds: [65, 23],
+                createdAt: Date.now() - 25 * 86400000,
+                updatedAt: Date.now() - 25 * 86400000
+            },
+            {
+                id: 1232,
+                title: 'WPS 表格 Power Query 数据处理',
+                summary: 'Power Query 数据清洗、合并、透视，告别手动处理大数据。',
+                content: `# Power Query 数据处理
+
+## 核心功能
+- 获取数据源：Excel/CSV/数据库/网页
+- 数据清洗：删除重复、拆分列、合并列、透视
+- 数据合并：追加查询、合并查询
+- 参数化：创建参数动态引用
+
+## 实战案例
+1. 多表合并到一张表
+2. 批量合并 Excel 文件
+3. 动态数据透视报表
+4. 条件列与自定义列
+
+## M 语言基础
+\`\`\`powerquery
+let
+    源 = Excel.Workbook(File.Contents("文件路径.xlsx"), null, true),
+    Sheet1_Sheet = 源{[Item="Sheet1",Kind="Sheet"]}[Data],
+    提升的表头 = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true])
+in
+    提升的表头
+\`\`\``,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 7,
+                tagIds: [65, 16],
+                createdAt: Date.now() - 24 * 86400000,
+                updatedAt: Date.now() - 24 * 86400000
+            },
+            {
+                id: 1233,
+                title: 'WPS 演示高级动画与交互',
+                summary: '高级动画设计、触发器、宏动作、演示交互控制。',
+                content: `# WPS 演示高级动画
+
+## 动画层次
+- 进入/强调/退出/路径
+- 动画刷复制动画
+- 计时：与上一动画同时/之后
+
+## 触发器交互
+- 点击触发动画
+- 书签跳转
+- 超链接动作
+
+## 实战案例
+1. 产品发布会动画流程
+2. 交互式菜单导航
+3. 数据图表分步动画
+4. 课件触发器控制`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 7,
+                tagIds: [65, 17],
+                createdAt: Date.now() - 23 * 86400000,
+                updatedAt: Date.now() - 23 * 86400000
+            },
+            {
+                id: 1234,
+                title: 'WPS VBA 高级：对话框、API 与事件',
+                summary: 'VBA 高级编程：用户窗体、API 调用、事件响应、错误处理。',
+                content: `# WPS VBA 高级编程
+
+## 用户窗体
+- 创建自定义对话框
+- 常用控件：文本框/列表框/命令按钮
+- 模式与非模式显示
+
+## API 调用
+\`\`\`vba
+#Declare PtrSafe Function GetVolumeInformation Lib "kernel32" _
+    (ByVal lpRootPathName As String, _
+     ByVal lpVolumeNameBuffer As String, _
+     ByVal nVolumeNameSize As Long, _
+     lpVolumeSerialNumber As LongPtr, _
+     lpMaximumComponentLength As Long, _
+     lpFileSystemFlags As Long, _
+     ByVal lpFileSystemNameBuffer As String, _
+     ByVal nFileSystemNameSize As Long) As Long
+\`\`\`
+
+## 事件编程
+- Document_New/Document_Open
+- Document_ContentControlOnEnter
+- Application-level 事件
+
+## 错误处理
+- On Error GoTo 语句
+- Err 对象使用
+- 全局错误处理器`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 7,
+                tagIds: [66, 65],
+                createdAt: Date.now() - 22 * 86400000,
+                updatedAt: Date.now() - 22 * 86400000
+            },
+            {
+                id: 1235,
+                title: 'Python + WPS 自动化：COM 接口编程',
+                summary: '用 Python 驱动 WPS：pywin32 COM 接口，批量办公自动化。',
+                content: `# Python + WPS COM 自动化
+
+## 环境准备
+\`\`\`bash
+pip install pywin32
+\`\`\`
+
+## 连接 WPS 应用
+\`\`\`python
+import win32com.client
+
+# 连接 WPS 文字
+wps = win32com.client.Dispatch("Kwps.Application")
+doc = wps.Documents.Open("文件.docx")
+
+# 连接 WPS 表格
+et = win32com.client.Dispatch("Ket.Application")
+wb = et.Workbooks.Open("文件.xlsx")
+
+# 连接 WPS 演示
+wpp = win32com.client.Dispatch("Kwpp.Application")
+pres = wpp.Presentations.Open("文件.pptx")
+\`\`\`
+
+## 实战案例
+1. 批量合并 Word 文档
+2. 自动生成 Excel 报表
+3. 批量转换 PPT 为 PDF
+4. 邮件合并自动化
+
+## 异常处理
+- COM 超时处理
+- 文档锁定检测
+- 进程清理`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 7,
+                tagIds: [66, 67],
+                createdAt: Date.now() - 21 * 86400000,
+                updatedAt: Date.now() - 21 * 86400000
+            },
+            {
+                id: 1236,
+                title: 'Python 装饰器与元编程',
+                summary: '装饰器原理、高阶函数、闭包、元类与 metaclass。',
+                content: `# Python 装饰器与元编程
+
+## 装饰器基础
+\`\`\`python
+import functools
+import time
+
+def timer(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        start = time.time()
+        result = func(*args, **kwargs)
+        print(f"{func.__name__} 耗时: {time.time()-start:.2f}s")
+        return result
+    return wrapper
+
+@timer
+def slow_function():
+    time.sleep(1)
+
+slow_function()
+\`\`\`
+
+## 装饰器叠加与参数
+\`\`\`python
+def repeat(n):
+    def decorator(func):
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):
+            for _ in range(n):
+                result = func(*args, **kwargs)
+            return result
+        return wrapper
+    return decorator
+
+@repeat(3)
+def greet(name):
+    print(f"Hello, {name}!")
+\`\`\`
+
+## 元编程
+- property/descriptor 协议
+- __init_subclass__
+- metaclass 元类
+- 装饰类 dataclass 原理`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 6,
+                tagIds: [67, 10],
+                createdAt: Date.now() - 20 * 86400000,
+                updatedAt: Date.now() - 20 * 86400000
+            },
+            {
+                id: 1237,
+                title: 'Python 并发编程：多线程/多进程/协程',
+                summary: 'GIL 机制、threading/multiprocessing/asyncio 全面解析。',
+                content: `# Python 并发编程
+
+## GIL 全局解释器锁
+- CPython GIL 的工作原理
+- 何时不受 GIL 限制（IO、C 扩展）
+- 如何绕过 GIL
+
+## 多线程
+\`\`\`python
+import threading
+import concurrent.futures
+
+def task(name):
+    return f"Hello {name}"
+
+with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
+    results = list(executor.map(task, ["A","B","C"]))
+\`\`\`
+
+## 多进程
+\`\`\`python
+import multiprocessing
+
+def worker(x):
+    return x * x
+
+if __name__ == "__main__":
+    with multiprocessing.Pool(processes=4) as pool:
+        print(pool.map(worker, [1,2,3,4]))
+\`\`\`
+
+## 协程 asyncio
+\`\`\`python
+import asyncio
+
+async def fetch_data():
+    await asyncio.sleep(1)
+    return "data"
+
+async def main():
+    results = await asyncio.gather(fetch_data(), fetch_data())
+
+asyncio.run(main())
+\`\`\`
+
+## 选型指南
+- IO 密集 → 协程/多线程
+- CPU 密集 → 多进程`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 6,
+                tagIds: [67, 9],
+                createdAt: Date.now() - 19 * 86400000,
+                updatedAt: Date.now() - 19 * 86400000
+            },
+            {
+                id: 1238,
+                title: 'Python 设计模式实战',
+                summary: '23 种设计模式在 Python 中的实现与应用场景。',
+                content: `# Python 设计模式
+
+## 创建型模式
+- **单例**：模块级变量或 __new__ 控制
+- **工厂**：根据类型创建对象
+- **建造者**：分步骤创建复杂对象
+- **原型**：深拷贝快速创建
+
+## 结构型模式
+- **适配器**：接口转换
+- **装饰器**：动态添加功能
+- **代理**：控制对象访问
+- **组合**：树形结构
+
+## 行为型模式
+- **策略**：算法族可互换
+- **观察者**：事件订阅
+- **命令**：请求封装
+- **状态**：状态机
+
+## 实战案例
+\`\`\`python
+# 策略模式示例
+from abc import ABC, abstractmethod
+
+class PaymentStrategy(ABC):
+    @abstractmethod
+    def pay(self, amount): pass
+
+class Alipay(PaymentStrategy):
+    def pay(self, amount):
+        print(f"支付宝支付: {amount}元")
+
+class WeChatPay(PaymentStrategy):
+    def pay(self, amount):
+        print(f"微信支付: {amount}元")
+
+class Order:
+    def __init__(self, strategy: PaymentStrategy):
+        self.strategy = strategy
+    def checkout(self, amount):
+        self.strategy.pay(amount)
+\`\`\``,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 6,
+                tagIds: [68, 10],
+                createdAt: Date.now() - 18 * 86400000,
+                updatedAt: Date.now() - 18 * 86400000
+            },
+            {
+                id: 1239,
+                title: 'Python 性能优化与 Profiling',
+                summary: '性能分析工具、优化策略、内存管理、profiling 实战。',
+                content: `# Python 性能优化
+
+## 性能分析
+\`\`\`bash
+# cProfile 性能分析
+python -m cProfile -s cumulative script.py
+
+# line_profiler 逐行分析
+pip install line_profiler
+kernprof -l -v script.py
+
+# memory_profiler 内存分析
+pip install memory_profiler
+python -m memory_profiler script.py
+\`\`\`
+
+## 优化策略
+- 算法优化：时间复杂度分析
+- 数据结构选择：set/dict vs list
+- 生成器与迭代器节省内存
+- 批量操作代替循环
+- 缓存：lru_cache/Redis
+
+## 常见陷阱
+- 全局解释器锁 GIL
+- 可变默认参数
+- 循环引用与内存泄漏
+- O(n²) 操作优化`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 6,
+                tagIds: [68, 8],
+                createdAt: Date.now() - 17 * 86400000,
+                updatedAt: Date.now() - 17 * 86400000
+            },
+            {
+                id: 1240,
+                title: 'Python 类型系统与 Type Hints',
+                summary: '类型注解、Protocol、Generic、TypedDict、mypy 静态检查。',
+                content: `# Python 类型系统
+
+## 基础类型注解
+\`\`\`python
+def greet(name: str, times: int = 1) -> str:
+    return (f"Hello, {name}! ") * times
+
+from typing import List, Dict, Optional
+
+def find_user(users: List[Dict[str, str]], user_id: int) -> Optional[Dict[str, str]]:
+    for user in users:
+        if user.get("id") == str(user_id):
+            return user
+    return None
+\`\`\`
+
+## 高级类型
+- **Generic**：泛型类/函数
+- **Protocol**：结构化接口
+- **TypedDict**：类型化字典
+- **Literal**：字面量类型
+- **Union/Optional**：联合类型
+
+## mypy 静态检查
+\`\`\`bash
+pip install mypy
+mypy --strict script.py
+\`\`\`
+
+## 第三方库
+- pydantic：数据校验
+- dataclasses：类型安全的数据类`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 6,
+                tagIds: [67, 10],
+                createdAt: Date.now() - 16 * 86400000,
+                updatedAt: Date.now() - 16 * 86400000
+            },
+            {
+                id: 1241,
+                title: 'Web 渗透测试实战',
+                summary: '渗透测试方法论、OWASP Top 10、Burp Suite 实战。',
+                content: `# Web 渗透测试实战
+
+## 方法论
+- PTES 渗透测试执行标准
+- OWASP Testing Guide
+- 信息收集 → 漏洞扫描 → 漏洞利用 → 后渗透
+
+## 信息收集
+- 被动：whois/dns/搜索引擎/Shodan
+- 主动：端口扫描（Nmap）、目录扫描（dirsearch）
+
+## 漏洞扫描
+- Burp Suite 扫描
+- OWASP ZAP
+- Nuclei 模板扫描
+
+## OWASP Top 10
+1. 注入（SQL/LDAP/命令注入）
+2. 失效的访问控制
+3. 敏感数据暴露
+4. XXE 漏洞
+5. 访问控制失效（认证/授权）
+6. 安全配置错误
+7. 跨站脚本 XSS
+8. 反序列化漏洞
+9. 组件漏洞
+10. API 安全
+
+## 实战流程
+1. Burp Suite 配置与代理
+2. 主动扫描与被动扫描
+3. SQL 注入手工测试
+4. XSS 反射型/存储型/DOM 型
+5. CSRF Token 攻击
+6. 文件上传漏洞
+
+⚠️ 仅用于授权测试，切勿用于非法用途`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [69, 32],
+                createdAt: Date.now() - 15 * 86400000,
+                updatedAt: Date.now() - 15 * 86400000
+            },
+            {
+                id: 1242,
+                title: '逆向工程入门：x64dbg/IDA',
+                summary: '逆向分析基础：汇编、反汇编工具、脱壳、代码还原。',
+                content: `# 逆向工程入门
+
+## 基础知识
+- x86/x64 汇编基础
+- PE 文件结构
+- 常见保护机制：加壳/加密/反调试
+
+## 常用工具
+- **x64dbg**：动态调试
+- **IDA Pro**：反汇编
+- **Ghidra**：免费逆向平台
+- **PE-bear**：PE 查看器
+- **OllyDbg**：经典调试器
+
+## 实战步骤
+1. 识别文件类型与保护
+2. 脱壳（若有壳保护）
+3. 定位关键函数
+4. 分析算法逻辑
+5. 编写 KeyGen 或补丁
+
+## 重要寄存器
+- EIP/RIP：指令指针
+- EBP/RBP：基址指针
+- ESP/RSP：栈指针
+- EAX/RAX：累加器/返回值
+- ECX/RCX：计数寄存器
+
+⚠️ 仅供学习研究，遵守法律法规`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [69, 34],
+                createdAt: Date.now() - 14 * 86400000,
+                updatedAt: Date.now() - 14 * 86400000
+            },
+            {
+                id: 1243,
+                title: '恶意代码分析基础',
+                summary: '静态分析、动态分析、沙箱分析、可疑行为识别。',
+                content: `# 恶意代码分析基础
+
+## 分析方法
+- **静态分析**：不运行代码，分析文件结构、字符串、API 调用
+- **动态分析**：在受控环境中运行，观察行为
+- **沙箱分析**：自动化分析平台（Cuckoo Sandbox）
+
+## 静态分析步骤
+1. 文件类型识别
+2. PE 结构查看
+3. 字符串与资源分析
+4. 导入表分析（关键 API）
+5. 反汇编查看
+
+## 动态分析步骤
+1. 搭建分析环境（虚拟机）
+2. 配置监控工具
+3. 运行样本并观察
+4. 记录行为特征
+5. 提取 IOC
+
+## 可疑行为特征
+- 异常网络连接
+- 修改注册表
+- 创建计划任务
+- 自我复制
+- 加密/压缩文件
+- 注入其他进程
+
+⚠️ 仅在隔离环境中分析，严禁在生产系统运行`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [70, 32],
+                createdAt: Date.now() - 13 * 86400000,
+                updatedAt: Date.now() - 13 * 86400000
+            },
+            {
+                id: 1244,
+                title: '高级密码学应用',
+                summary: '对称加密、非对称加密、哈希、国密算法、PKI 体系。',
+                content: `# 高级密码学应用
+
+## 加密算法分类
+
+### 对称加密
+- **AES**：标准加密算法
+- **DES/3DES**：历史算法
+- **SM4**：国密对称加密
+
+### 非对称加密
+- **RSA**：公钥加密/签名
+- **ECC**：椭圆曲线加密
+- **SM2**：国密非对称加密
+
+### 哈希算法
+- **SHA-256/SHA-3**
+- **MD5**（已不安全）
+- **SM3**：国密哈希
+
+## 实战应用
+\`\`\`python
+from cryptography.fernet import Fernet
+
+# 对称加密
+key = Fernet.generate_key()
+cipher = Fernet(key)
+encrypted = cipher.encrypt(b"Hello World")
+decrypted = cipher.decrypt(encrypted)
+
+# RSA 加密
+from cryptography.hazmat.primitives.asymmetric import rsa, padding
+from cryptography.hazmat.primitives import hashes
+
+private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+public_key = private_key.public_key()
+\`\`\`
+
+## PKI 体系
+- 证书颁发机构 CA
+- 数字证书 X.509
+- 证书吊销列表 CRL
+- 在线证书状态协议 OCSP
+
+## 国密标准
+- SM2/SM3/SM4 算法
+- 国密 SSL 协议
+- 国密硬件加密机`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [70, 34],
+                createdAt: Date.now() - 12 * 86400000,
+                updatedAt: Date.now() - 12 * 86400000
+            },
+            {
+                id: 1245,
+                title: '数字取证与证据分析',
+                summary: '磁盘取证、内存取证、日志分析、证据保全链。',
+                content: `# 数字取证与证据分析
+
+## 取证流程
+1. 证据保全（hash 校验）
+2. 证据镜像（磁盘/内存镜像）
+3. 数据分析（文件恢复/日志分析）
+4. 证据分析（关联分析/时间线）
+5. 报告生成
+
+## 常用工具
+- **FTK Imager**：磁盘镜像
+- **Autopsy**：取证分析
+- **Volatility**：内存取证
+- **EnCase**：商业取证平台
+
+## 关键技术
+- 文件系统恢复（NTFS/FAT32/EXT）
+- 已删除文件恢复
+- 注册表分析
+- 网络日志分析
+- 内存 dump 分析
+
+## 法律要求
+- 证据保全链（Chain of Custody）
+- 完整性校验（SHA-256）
+- 取证日志记录
+- 专家证言准备`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [70, 38],
+                createdAt: Date.now() - 11 * 86400000,
+                updatedAt: Date.now() - 11 * 86400000
+            },
+            {
+                id: 1246,
+                title: 'Spring Boot 高级特性',
+                summary: 'AOP、事务管理、缓存、消息队列、安全认证。',
+                content: `# Spring Boot 高级特性
+
+## AOP 面向切面
+\`\`\`java
+@Aspect
+@Component
+public class LoggingAspect {
+    @Before("execution(* com.example.service.*.*(..))")
+    public void logBefore(JoinPoint joinPoint) {
+        log.info("方法调用: {}", joinPoint.getSignature());
+    }
+}
+\`\`\`
+
+## 事务管理
+- @Transactional 传播行为
+- 事务隔离级别
+- 编程式事务
+
+## 缓存
+- Spring Cache + Redis
+- @Cacheable/@CacheEvict
+- 多级缓存
+
+## 消息队列
+- RabbitMQ/Kafka 集成
+- 异步消息处理
+- 死信队列
+
+## 安全认证
+- Spring Security + JWT
+- OAuth2 登录
+- RBAC 权限控制`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 2,
+                tagIds: [71, 2],
+                createdAt: Date.now() - 10 * 86400000,
+                updatedAt: Date.now() - 10 * 86400000
+            },
+            {
+                id: 1247,
+                title: 'JVM 性能调优实战',
+                summary: 'JVM 内存模型、GC 调优、性能监控工具、故障排查。',
+                content: `# JVM 性能调优
+
+## 内存模型
+- 堆内存（新生代/老年代）
+- 方法区/元空间
+- 虚拟机栈/本地方法栈
+- 程序计数器
+
+## GC 调优
+- 垃圾回收器：Serial/Parallel/CMS/G1/ZGC
+- GC 日志分析
+- 对象分配与晋升
+
+\`\`\`bash
+# GC 日志参数
+-XX:+PrintGCDetails
+-XX:+PrintGCDateStamps
+-Xlog:gc*:file=gc.log
+
+# 常用内存参数
+-Xms512m -Xmx2g
+-XX:NewRatio=2
+-XX:SurvivorRatio=8
+\`\`\`
+
+## 监控工具
+- JVisualVM
+- JConsole
+- Arthas（阿里开源）
+- SkyWalking
+
+## 常见问题
+- OOM 内存溢出
+- 内存泄漏定位
+- CPU 飙高排查
+- 死锁检测`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 2,
+                tagIds: [72, 1],
+                createdAt: Date.now() - 9 * 86400000,
+                updatedAt: Date.now() - 9 * 86400000
+            },
+            {
+                id: 1248,
+                title: '微服务架构设计',
+                summary: '服务拆分、注册发现、配置中心、网关、链路追踪。',
+                content: `# 微服务架构设计
+
+## 核心组件
+- **服务注册发现**：Nacos/Eureka/Consul
+- **配置中心**：Nacos/Apollo/Spring Cloud Config
+- **API 网关**：Spring Cloud Gateway/Kong
+- **服务调用**：OpenFeign/gRPC
+- **链路追踪**：SkyWalking/Zipkin/Jaeger
+
+## 服务拆分原则
+- 单一职责
+- 限界上下文（DDD）
+- 服务自治
+- 数据隔离
+
+## 分布式问题
+- 分布式事务：Seata/TCC/Saga
+- 分布式锁：Redis/Zookeeper
+- 分布式 ID：雪花算法/Snowflake
+- 限流降级：Sentinel/Hystrix
+
+## 实战架构
+\`\`\`
+用户服务 → 订单服务 → 支付服务
+    ↓            ↓            ↓
+  商品服务    库存服务    通知服务
+\`\`\`
+
+## 部署方案
+- Docker + Kubernetes
+- Service Mesh（Istio）
+- Serverless 架构`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 2,
+                tagIds: [72, 2],
+                createdAt: Date.now() - 8 * 86400000,
+                updatedAt: Date.now() - 8 * 86400000
             }
         ],
         errorLogs: [
