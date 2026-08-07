@@ -8,15 +8,9 @@
 
 ### 移动端（推荐，零安装）
 
-直接用浏览器打开：
+👉 **[点击在线体验](https://lingxiao-x.github.io/mentor/mobile/)** 👈
 
-```
-https://lingxiao-x.github.io/mentor/mobile/
-```
-
-- 数据保存在浏览器本地
-- 支持 JSON 导入导出，跨设备迁移
-- 添加到手机主屏幕即可离线使用
+直接在浏览器打开，数据保存在本地，支持 JSON 导入导出。
 
 ### 桌面端（完整功能）
 
