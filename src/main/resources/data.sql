@@ -1,13 +1,13 @@
 -- 初始分类
 INSERT INTO categories (name, description, color, sort_order) VALUES
-('Java', 'Java 语言学习与实践', '#ef4444', 1),
-('Spring Boot', 'Spring Boot 框架学习', '#22c55e', 2),
-('数据库', '数据库原理与实践', '#3b82f6', 3),
-('前端', 'HTML/CSS/JS 前端技术', '#f59e0b', 4),
-('工具', '开发工具与环境配置', '#8b5cf6', 5),
-('WPS Office', 'WPS 办公软件使用技巧', '#d32f2f', 7),
-('网络安全素质教育', '网络安全意识、法律法规与等级考试', '#0ea5e9', 6),
-('其他', '其他学习记录', '#6b7280', 8);
+('编程开发', '编程语言与软件开发', '#ef4444', 1),
+('数字媒体', '平面设计、视频、3D、UI/UX', '#f59e0b', 2),
+('移动应用开发', 'Android/iOS/跨平台开发', '#10b981', 3),
+('大数据与AI', '大数据、机器学习、深度学习', '#8b5cf6', 4),
+('网络安全', '渗透测试、安全攻防、逆向工程', '#0ea5e9', 5),
+('办公效率', 'WPS Office、办公软件、生产力工具', '#d32f2f', 6),
+('Web前端', 'HTML/CSS/JS、框架、工程化', '#22c55e', 7),
+('开发工具', '环境配置、版本控制、IDE、DevOps', '#64748b', 8);
 
 -- 初始标签
 INSERT INTO tags (name) VALUES
@@ -43,7 +43,19 @@ INSERT INTO tags (name) VALUES
 ('社会工程学'), ('安全防护'), ('应急响应'),
 -- 进阶与高级
 ('WPS进阶'), ('WPS高级'), ('Python进阶'), ('Python高级'),
-('安全进阶'), ('安全高级'), ('Java进阶'), ('Java高级');
+('安全进阶'), ('安全高级'), ('Java进阶'), ('Java高级'),
+-- 编程子分类
+('Python语言'), ('Java语言'), ('C/C++'), ('Go语言'), ('Rust语言'),
+-- 数字媒体子分类
+('Photoshop'), ('Illustrator'), ('Premiere'), ('After Effects'), ('3D建模'), ('UI/UX设计'),
+-- 移动应用子分类
+('Android开发'), ('iOS开发'), ('Flutter'), ('React Native'), ('微信小程序'),
+-- 大数据AI子分类
+('大数据'), ('机器学习'), ('深度学习'), ('数据分析'), ('LLM'),
+-- Web前端子分类
+('Vue'), ('React'), ('Angular'), ('Next.js'),
+-- 开发工具子分类
+('Git/GitHub'), ('IDE配置'), ('Docker/K8s'), ('Linux运维'), ('环境搭建'), ('工具下载');
 
 -- 初始分类
 
@@ -583,4 +595,80 @@ INSERT INTO error_logs (title, error_message, description, solution, severity, n
 ('微服务架构设计',
  '服务拆分、注册发现、配置中心、网关、链路追踪。',
  '# 微服务架构设计\n\n## 核心组件\n- 注册发现：Nacos/Eureka\n- 配置中心：Nacos/Apollo\n- API 网关：Spring Cloud Gateway\n- 服务调用：OpenFeign/gRPC\n- 链路追踪：SkyWalking/Zipkin\n\n## 服务拆分\n- 单一职责/限界上下文\n- 服务自治/数据隔离\n\n## 分布式问题\n- 事务：Seata/TCC/Saga\n- 锁：Redis/Zookeeper\n- 限流：Sentinel/Hystrix\n\n## 部署\n- Docker + Kubernetes\n- Service Mesh (Istio)',
- 3, 'PUBLISHED', 2);
+ 3, 'PUBLISHED', 2),
+
+-- ===== 环境配置与工具下载 =====
+('Windows 开发环境一键配置',
+ 'Windows 开发环境搭建：WSL2、Git、VS Code、Python、Java 全套配置。',
+ '# Windows 开发环境配置\n\n## 必装工具清单\n| 工具 | 下载地址 | 说明 |\n|------|---------|------|\n| Git | git-scm.com | 版本控制 |\n| VS Code | code.visualstudio.com | 推荐 IDE |\n| Python | python.org | 编程语言 |\n| Java 17 | adoptopenjdk.net | LTS 版本 |\n| Node.js | nodejs.org | JS 运行时 |\n\n## WSL2 安装\n```powershell\nwsl --install\nwsl --set-default-version 2\n```\n\n## winget 命令行\n```powershell\nwinget install Git.Git Microsoft.VisualStudioCode Python.Python.3.17 EclipseAdoptium.Temurin.17.JDK\n```',
+ 1, 'PUBLISHED', 8),
+
+('macOS 开发环境配置',
+ 'Mac 开发环境：Homebrew、Xcode CLI、Python、Java、Docker。',
+ '# macOS 开发环境配置\n\n## Homebrew 安装\n```bash\n/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"\n```\n\n## 必装工具\n```bash\nxcode-select --install\nbrew install python@3.12\nbrew install openjdk@17\nbrew install node\nbrew install --cask visual-studio-code docker iterm2\n```',
+ 1, 'PUBLISHED', 8),
+
+('Linux 开发环境配置（Ubuntu/CentOS）',
+ 'Linux 下开发环境全配置：apt/yum、编译工具链、常用服务。',
+ '# Linux 开发环境配置\n\n## Ubuntu/Debian\n```bash\nsudo apt update && sudo apt upgrade\nsudo apt install -y build-essential git curl wget vim\nsudo apt install -y python3 python3-pip python3-venv\nsudo apt install -y openjdk-17-jdk\ncurl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash\ncurl -fsSL https://get.docker.com | sudo sh\n```',
+ 1, 'PUBLISHED', 8),
+
+('VS Code 配置与必备插件',
+ 'VS Code 最佳配置：主题、字体、插件、快捷键、调试配置。',
+ '# VS Code 配置指南\n\n## 必装插件\n- ESLint / Prettier / GitLens\n- Python / Java Extension Pack\n- Docker / Remote SSH / Chinese Language Pack\n\n## settings.json\n```json\n{\n    "editor.fontSize": 14,\n    "editor.tabSize": 4,\n    "editor.formatOnSave": true,\n    "workbench.colorTheme": "Dracula"\n}\n```',
+ 1, 'PUBLISHED', 8),
+
+('Git 从入门到精通',
+ 'Git 完整教程：基础命令、分支管理、远程协作、高级技巧。',
+ '# Git 完整教程\n\n## 基础配置\n```bash\ngit config --global user.name "YourName"\ngit config --global user.email "you@example.com"\n```\n\n## 核心命令\n```bash\ngit init / git clone <url>\ngit add <file> / git commit -m "message"\ngit branch <name> / git checkout <branch>\ngit merge <branch> / git rebase <branch>\ngit push -u origin main / git pull origin main\ngit reset --soft HEAD^ / git reset --hard HEAD^\n```',
+ 1, 'PUBLISHED', 8),
+
+('Python 开发环境与工具下载',
+ 'Python 安装、pip/conda/poetry、虚拟环境、IDE 选择。',
+ '# Python 环境与工具\n\n## 安装版本\n- Python 3.12 (python.org)\n- Anaconda (anaconda.com)\n\n## 包管理\n```bash\npip install package\npip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple\nconda create -n myenv python=3.12\n```\n\n## IDE\nVS Code / PyCharm / Jupyter Notebook',
+ 1, 'PUBLISHED', 8),
+
+('Java 开发环境与工具下载',
+ 'JDK 安装、Maven/Gradle、IDE 选择、Spring Boot 脚手架。',
+ '# Java 环境与工具\n\n## JDK 版本\n- JDK 17 (LTS) - adoptopenjdk.net\n- JDK 21 (LTS)\n\n## 构建工具\n```bash\nmvn archetype:generate -DgroupId=com.example -DartifactId=demo\ngradle init --type java-application\n```\n\n## IDE\nIntelliJ IDEA / Eclipse / VS Code',
+ 1, 'PUBLISHED', 8),
+
+('Docker 容器化部署入门',
+ 'Docker 安装、镜像管理、容器操作、Docker Compose。',
+ '# Docker 入门\n\n## 核心命令\n```bash\ndocker pull nginx:latest\ndocker run -d -p 8080:80 nginx\ndocker ps / docker stop <id>\ndocker exec -it <container> bash\n```\n\n## Docker Compose\n```yaml\nservices:\n  web:\n    build: .\n    ports: ["8080:8080"]\n  db:\n    image: mysql:8.0\n```',
+ 1, 'PUBLISHED', 8),
+
+('数据库工具下载与配置',
+ 'MySQL/PostgreSQL/MongoDB/Redis 安装与客户端推荐。',
+ '# 数据库工具\n\n## 关系型\n| 数据库 | 下载 | 客户端 |\n|--------|------|--------|\n| MySQL 8.0 | dev.mysql.com | Navicat / DBeaver |\n| PostgreSQL 16 | postgresql.org | DBeaver / pgAdmin |\n\n## 非关系型\n| 数据库 | 下载 |\n|--------|------|\n| MongoDB 7.0 | mongodb.com |\n| Redis 7.2 | redis.io |\n\n## 通用客户端\nDBeaver / Navicat Premium / DataGrip',
+ 1, 'PUBLISHED', 8),
+
+('网络安全工具下载合集',
+ '渗透测试、逆向、取证、密码学常用工具下载地址汇总。',
+ '# 安全工具下载合集\n\n## 渗透测试\n| 工具 | 下载 |\n|------|------|\n| Kali Linux | kali.org |\n| Burp Suite | portswigger.net |\n| Metasploit | metasploit.com |\n| Nmap | nmap.org |\n| sqlmap | sqlmap.org |\n\n## 逆向工程\nIDA Pro / Ghidra / x64dbg / JD-GUI\n\n## 取证分析\nAutopsy / Volatility / FTK Imager\n\n⚠️ 仅用于授权安全测试',
+ 2, 'PUBLISHED', 8),
+
+('数字媒体工具下载（PS/PR/AE/3D）',
+ 'Adobe 全家桶、DaVinci Resolve、Blender、Figma 下载。',
+ '# 数字媒体工具\n\n## Adobe 全家桶\n| 软件 | 下载 |\n|------|------|\n| Photoshop | adobe.com/photoshop |\n| Illustrator | adobe.com/illustrator |\n| Premiere Pro | adobe.com/premiere |\n| After Effects | adobe.com/after-effects |\n\n## 免费替代\nGIMP / Inkscape / DaVinci Resolve / Blender\n\n## UI/UX\nFigma / Sketch / Adobe XD / MasterGo',
+ 1, 'PUBLISHED', 8),
+
+('移动开发工具下载（Android/iOS/Flutter）',
+ 'Android Studio、Xcode、Flutter、React Native 环境搭建。',
+ '# 移动开发工具\n\n## Android\n- Android Studio (developer.android.com)\n- JDK 17 (adoptopenjdk.net)\n\n## iOS（仅限 macOS）\n- Xcode (App Store)\n- CocoaPods\n\n## Flutter\n```bash\ngit clone https://github.com/flutter/flutter.git\nflutter doctor\n```\n\n## React Native\n```bash\nnpx create-expo-app MyApp\n```',
+ 1, 'PUBLISHED', 8),
+
+('大数据与 AI 工具下载',
+ 'Hadoop/Spark、Jupyter、PyTorch、TensorFlow、LLM 工具链。',
+ '# 大数据与 AI 工具\n\n## 大数据框架\nHadoop / Spark / Flink / Kafka / Hive\n\n## 深度学习\nPyTorch / TensorFlow / JAX / Keras\n\n## GPU\n```bash\nnvidia-smi\npip install torch --index-url https://download.pytorch.org/whl/cu121\n```\n\n## 大语言模型\nOllama / LM Studio / vLLM / LangChain',
+ 2, 'PUBLISHED', 8),
+
+('Web 前端开发工具下载',
+ 'VS Code/WebStorm、Node.js、Vue/React 脚手架。',
+ '# Web 前端开发工具\n\n## IDE\nVS Code / WebStorm / Sublime Text\n\n## Node.js\n```bash\nnvm install 20\nnpm install -g pnpm yarn\n```\n\n## 框架脚手架\n```bash\nnpm create vite@latest my-app -- --template vue-ts\nnpx create-next-app@latest my-app\nnpx nuxi init my-nuxt-app\n```',
+ 1, 'PUBLISHED', 8),
+
+('版本控制与团队协作工具',
+ 'Git/GitHub/GitLab、Code Review、CI/CD、项目管理。',
+ '# 协作工具\n\n## 代码托管\nGitHub / GitLab / Gitee / Bitbucket\n\n## CI/CD\nGitHub Actions / GitLab CI / Jenkins\n\n## 项目管理\nJira / Linear / 禅道\n\n## 文档协作\nNotion / Confluence / 飞书',
+ 1, 'PUBLISHED', 8);

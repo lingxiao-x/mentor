@@ -1,18 +1,18 @@
 const Store = {
     DB_KEY: 'mentor_data',
-    VERSION: '1.2',
+    VERSION: '1.3',
 
     defaultData: () => ({
         version: Store.VERSION,
         categories: [
-            { id: 1, name: 'Java 基础', color: '#ef4444' },
-            { id: 2, name: 'Spring Boot', color: '#22c55e' },
-            { id: 3, name: '数据库', color: '#3b82f6' },
-            { id: 4, name: '前端', color: '#f59e0b' },
-            { id: 5, name: '工具', color: '#8b5cf6' },
-            { id: 6, name: 'Python', color: '#3776ab' },
-            { id: 7, name: 'WPS Office', color: '#d32f2f' },
-            { id: 8, name: '网络安全素质教育', color: '#0ea5e9' }
+            { id: 1, name: '编程开发', color: '#ef4444' },
+            { id: 2, name: '数字媒体', color: '#f59e0b' },
+            { id: 3, name: '移动应用开发', color: '#10b981' },
+            { id: 4, name: '大数据与AI', color: '#8b5cf6' },
+            { id: 5, name: '网络安全', color: '#0ea5e9' },
+            { id: 6, name: '办公效率', color: '#d32f2f' },
+            { id: 7, name: 'Web前端', color: '#22c55e' },
+            { id: 8, name: '开发工具', color: '#64748b' }
         ],
         tags: [
             { id: 1, name: '基础' },
@@ -86,7 +86,44 @@ const Store = {
             { id: 69, name: '安全进阶' },
             { id: 70, name: '安全高级' },
             { id: 71, name: 'Java进阶' },
-            { id: 72, name: 'Java高级' }
+            { id: 72, name: 'Java高级' },
+            // 编程子分类
+            { id: 73, name: 'Python语言' },
+            { id: 74, name: 'Java语言' },
+            { id: 75, name: 'C/C++' },
+            { id: 76, name: 'Go语言' },
+            { id: 77, name: 'Rust语言' },
+            // 数字媒体子分类
+            { id: 78, name: 'Photoshop' },
+            { id: 79, name: 'Illustrator' },
+            { id: 80, name: 'Premiere' },
+            { id: 81, name: 'After Effects' },
+            { id: 82, name: '3D建模' },
+            { id: 83, name: 'UI/UX设计' },
+            // 移动应用子分类
+            { id: 84, name: 'Android开发' },
+            { id: 85, name: 'iOS开发' },
+            { id: 86, name: 'Flutter' },
+            { id: 87, name: 'React Native' },
+            { id: 88, name: '微信小程序' },
+            // 大数据子分类
+            { id: 89, name: 'Hadoop/Spark' },
+            { id: 90, name: '数据分析' },
+            { id: 91, name: '机器学习' },
+            { id: 92, name: '深度学习' },
+            { id: 93, name: '大语言模型' },
+            // Web前端子分类
+            { id: 94, name: 'Vue.js' },
+            { id: 95, name: 'React' },
+            { id: 96, name: 'TypeScript' },
+            { id: 97, name: 'Node.js' },
+            // 开发工具子分类
+            { id: 98, name: 'Git/GitHub' },
+            { id: 99, name: 'IDE配置' },
+            { id: 100, name: 'Docker/K8s' },
+            { id: 101, name: 'Linux运维' },
+            { id: 102, name: '环境搭建' },
+            { id: 103, name: '工具下载' }
         ],
         notes: [
             {
@@ -133,7 +170,7 @@ venv\\Scripts\\activate    # Windows
 \`\`\``,
                 difficulty: 1,
                 status: 'PUBLISHED',
-                categoryId: 6,
+                categoryId: 1,
                 tagIds: [7],
                 createdAt: Date.now() - 7 * 86400000,
                 updatedAt: Date.now() - 7 * 86400000
@@ -184,7 +221,7 @@ print(student["name"])
 \`\`\``,
                 difficulty: 2,
                 status: 'PUBLISHED',
-                categoryId: 6,
+                categoryId: 1,
                 tagIds: [7, 8],
                 createdAt: Date.now() - 6 * 86400000,
                 updatedAt: Date.now() - 6 * 86400000
@@ -226,7 +263,7 @@ def timer(func):
 \`\`\``,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 6,
+                categoryId: 1,
                 tagIds: [9],
                 createdAt: Date.now() - 5 * 86400000,
                 updatedAt: Date.now() - 5 * 86400000
@@ -262,7 +299,7 @@ for animal in [Dog("Rex"), Cat("Luna")]:
 \`\`\``,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 6,
+                categoryId: 1,
                 tagIds: [10],
                 createdAt: Date.now() - 4 * 86400000,
                 updatedAt: Date.now() - 4 * 86400000
@@ -300,7 +337,7 @@ finally:
 \`\`\``,
                 difficulty: 2,
                 status: 'PUBLISHED',
-                categoryId: 6,
+                categoryId: 1,
                 tagIds: [11, 12],
                 createdAt: Date.now() - 3 * 86400000,
                 updatedAt: Date.now() - 3 * 86400000
@@ -334,7 +371,7 @@ matrix + vector  # 自动扩展运算
 \`\`\``,
                 difficulty: 2,
                 status: 'DRAFT',
-                categoryId: 6,
+                categoryId: 1,
                 tagIds: [13],
                 createdAt: Date.now() - 2 * 86400000,
                 updatedAt: Date.now() - 2 * 86400000
@@ -373,7 +410,7 @@ df.to_csv("output.csv", index=False)
 \`\`\``,
                 difficulty: 3,
                 status: 'DRAFT',
-                categoryId: 6,
+                categoryId: 1,
                 tagIds: [14],
                 createdAt: Date.now() - 86400000,
                 updatedAt: Date.now() - 86400000
@@ -405,7 +442,7 @@ df.to_csv("output.csv", index=False)
 \`\`\``,
                 difficulty: 1,
                 status: 'PUBLISHED',
-                categoryId: 7,
+                categoryId: 6,
                 tagIds: [15, 16, 17],
                 createdAt: Date.now() - 10 * 86400000,
                 updatedAt: Date.now() - 10 * 86400000
@@ -432,7 +469,7 @@ df.to_csv("output.csv", index=False)
 3. 自定义样式可修改字体、段落、编号`,
                 difficulty: 2,
                 status: 'PUBLISHED',
-                categoryId: 7,
+                categoryId: 6,
                 tagIds: [15, 19],
                 createdAt: Date.now() - 9 * 86400000,
                 updatedAt: Date.now() - 9 * 86400000
@@ -458,7 +495,7 @@ df.to_csv("output.csv", index=False)
 - 绝对引用：$A$1（复制不变）`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 7,
+                categoryId: 6,
                 tagIds: [16, 20],
                 createdAt: Date.now() - 8 * 86400000,
                 updatedAt: Date.now() - 8 * 86400000
@@ -487,7 +524,7 @@ df.to_csv("output.csv", index=False)
 \`\`\``,
                 difficulty: 2,
                 status: 'PUBLISHED',
-                categoryId: 7,
+                categoryId: 6,
                 tagIds: [17],
                 createdAt: Date.now() - 7 * 86400000,
                 updatedAt: Date.now() - 7 * 86400000
@@ -524,7 +561,7 @@ df.to_csv("output.csv", index=False)
 3. 选择性粘贴（仅数值/格式）`,
                 difficulty: 1,
                 status: 'PUBLISHED',
-                categoryId: 7,
+                categoryId: 6,
                 tagIds: [18],
                 createdAt: Date.now() - 6 * 86400000,
                 updatedAt: Date.now() - 6 * 86400000
@@ -552,7 +589,7 @@ df.to_csv("output.csv", index=False)
 - **演示**：模板应用、母版修改、动画顺序`,
                 difficulty: 2,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [21, 15, 16, 17],
                 createdAt: Date.now() - 20 * 86400000,
                 updatedAt: Date.now() - 20 * 86400000
@@ -580,7 +617,7 @@ df.to_csv("output.csv", index=False)
 - 宏与安全：录制、VBA、信息安全法规`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [22, 25, 16, 28],
                 createdAt: Date.now() - 19 * 86400000,
                 updatedAt: Date.now() - 19 * 86400000
@@ -611,7 +648,7 @@ df.to_csv("output.csv", index=False)
 - 引用 → 交叉引用 → 引用标题/图表/书签`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 7,
+                categoryId: 6,
                 tagIds: [23, 15],
                 createdAt: Date.now() - 18 * 86400000,
                 updatedAt: Date.now() - 18 * 86400000
@@ -635,7 +672,7 @@ df.to_csv("output.csv", index=False)
 4. 插入合并域 → 预览 → 完成并合并`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 7,
+                categoryId: 6,
                 tagIds: [24, 15],
                 createdAt: Date.now() - 17 * 86400000,
                 updatedAt: Date.now() - 17 * 86400000
@@ -662,7 +699,7 @@ df.to_csv("output.csv", index=False)
 - **组合字段**：手动分组区间统计`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 7,
+                categoryId: 6,
                 tagIds: [25, 16],
                 createdAt: Date.now() - 16 * 86400000,
                 updatedAt: Date.now() - 16 * 86400000
@@ -685,7 +722,7 @@ df.to_csv("output.csv", index=False)
 - 自定义公式：复杂规则`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 7,
+                categoryId: 6,
                 tagIds: [26, 16],
                 createdAt: Date.now() - 15 * 86400000,
                 updatedAt: Date.now() - 15 * 86400000
@@ -715,7 +752,7 @@ df.to_csv("output.csv", index=False)
 - SWITCH：多条件映射`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 7,
+                categoryId: 6,
                 tagIds: [31, 16],
                 createdAt: Date.now() - 14 * 86400000,
                 updatedAt: Date.now() - 14 * 86400000
@@ -756,7 +793,7 @@ End Function
 \`\`\``,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 7,
+                categoryId: 6,
                 tagIds: [27],
                 createdAt: Date.now() - 13 * 86400000,
                 updatedAt: Date.now() - 13 * 86400000
@@ -787,7 +824,7 @@ End Function
 | 仅查看 | 只读 |`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 7,
+                categoryId: 6,
                 tagIds: [29, 30],
                 createdAt: Date.now() - 12 * 86400000,
                 updatedAt: Date.now() - 12 * 86400000
@@ -826,7 +863,7 @@ End Function
 \`\`\``,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 7,
+                categoryId: 6,
                 tagIds: [28, 31],
                 createdAt: Date.now() - 11 * 86400000,
                 updatedAt: Date.now() - 11 * 86400000
@@ -852,7 +889,7 @@ End Function
 - 数据分类分级：一般/重要/核心数据`,
                 difficulty: 2,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [32, 35],
                 createdAt: Date.now() - 30 * 86400000,
                 updatedAt: Date.now() - 30 * 86400000
@@ -878,7 +915,7 @@ End Function
 - 定期检查隐私设置`,
                 difficulty: 2,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [33, 35],
                 createdAt: Date.now() - 29 * 86400000,
                 updatedAt: Date.now() - 29 * 86400000
@@ -906,7 +943,7 @@ End Function
 5. 官方渠道核实`,
                 difficulty: 2,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [36, 32],
                 createdAt: Date.now() - 28 * 86400000,
                 updatedAt: Date.now() - 28 * 86400000
@@ -938,7 +975,7 @@ End Function
 \`\`\``,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [34, 37],
                 createdAt: Date.now() - 27 * 86400000,
                 updatedAt: Date.now() - 27 * 86400000
@@ -970,7 +1007,7 @@ End Function
 - KeePass（本地存储）`,
                 difficulty: 2,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [32, 37],
                 createdAt: Date.now() - 26 * 86400000,
                 updatedAt: Date.now() - 26 * 86400000
@@ -997,7 +1034,7 @@ End Function
 - 应急响应：事件分级、取证、恢复`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [21, 22, 32],
                 createdAt: Date.now() - 25 * 86400000,
                 updatedAt: Date.now() - 25 * 86400000
@@ -1035,7 +1072,7 @@ End Function
 \`\`\``,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [34, 37],
                 createdAt: Date.now() - 24 * 86400000,
                 updatedAt: Date.now() - 24 * 86400000
@@ -1064,7 +1101,7 @@ End Function
 - 3 份副本、2 种介质、1 份异地`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [38, 37],
                 createdAt: Date.now() - 23 * 86400000,
                 updatedAt: Date.now() - 23 * 86400000
@@ -1093,7 +1130,7 @@ End Function
 - 信息安全工程师/嵌入式工程师/Linux 工程师`,
                 difficulty: 2,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [21, 22, 39, 40],
                 createdAt: Date.now() - 50 * 86400000,
                 updatedAt: Date.now() - 50 * 86400000
@@ -1114,7 +1151,7 @@ End Function
 - 网络安全基础`,
                 difficulty: 2,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [21, 41],
                 createdAt: Date.now() - 48 * 86400000,
                 updatedAt: Date.now() - 48 * 86400000
@@ -1139,7 +1176,7 @@ End Function
 - 数据透视表、图表`,
                 difficulty: 2,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [21, 42],
                 createdAt: Date.now() - 47 * 86400000,
                 updatedAt: Date.now() - 47 * 86400000
@@ -1161,7 +1198,7 @@ End Function
 - 文字特效、图像合成`,
                 difficulty: 2,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [21, 43],
                 createdAt: Date.now() - 46 * 86400000,
                 updatedAt: Date.now() - 46 * 86400000
@@ -1185,7 +1222,7 @@ End Function
 4. AI 生成内容版权`,
                 difficulty: 2,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [21, 44],
                 createdAt: Date.now() - 45 * 86400000,
                 updatedAt: Date.now() - 45 * 86400000
@@ -1208,7 +1245,7 @@ End Function
 - 链表操作、字符串处理`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [22, 45],
                 createdAt: Date.now() - 44 * 86400000,
                 updatedAt: Date.now() - 44 * 86400000
@@ -1228,7 +1265,7 @@ End Function
 - 异常处理、IO 流`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [22, 46],
                 createdAt: Date.now() - 43 * 86400000,
                 updatedAt: Date.now() - 43 * 86400000
@@ -1253,7 +1290,7 @@ End Function
 - 数据排序与筛选`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [22, 49],
                 createdAt: Date.now() - 42 * 86400000,
                 updatedAt: Date.now() - 42 * 86400000
@@ -1275,7 +1312,7 @@ End Function
 - jQuery/Bootstrap`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [22, 47, 48],
                 createdAt: Date.now() - 41 * 86400000,
                 updatedAt: Date.now() - 41 * 86400000
@@ -1298,7 +1335,7 @@ End Function
 - 主键/外键/索引`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [22, 50, 51, 52],
                 createdAt: Date.now() - 40 * 86400000,
                 updatedAt: Date.now() - 40 * 86400000
@@ -1323,7 +1360,7 @@ End Function
 - 宏录制与编辑`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [22, 53],
                 createdAt: Date.now() - 39 * 86400000,
                 updatedAt: Date.now() - 39 * 86400000
@@ -1345,7 +1382,7 @@ End Function
 - 图层管理、块操作`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [22, 54],
                 createdAt: Date.now() - 38 * 86400000,
                 updatedAt: Date.now() - 38 * 86400000
@@ -1366,7 +1403,7 @@ End Function
 - 防火墙、VPN、IDS/IPS`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [39, 55],
                 createdAt: Date.now() - 37 * 86400000,
                 updatedAt: Date.now() - 37 * 86400000
@@ -1384,7 +1421,7 @@ End Function
 - 事务与锁机制`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [39, 56],
                 createdAt: Date.now() - 36 * 86400000,
                 updatedAt: Date.now() - 36 * 86400000
@@ -1403,7 +1440,7 @@ End Function
 - 法律法规：网安法/密码法`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [39, 57],
                 createdAt: Date.now() - 35 * 86400000,
                 updatedAt: Date.now() - 35 * 86400000
@@ -1421,7 +1458,7 @@ End Function
 - 开发工具链：Keil/GCC/OpenOCD`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [39, 58],
                 createdAt: Date.now() - 34 * 86400000,
                 updatedAt: Date.now() - 34 * 86400000
@@ -1439,7 +1476,7 @@ End Function
 - C 语言文件操作与系统调用`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [39, 59],
                 createdAt: Date.now() - 33 * 86400000,
                 updatedAt: Date.now() - 33 * 86400000
@@ -1457,7 +1494,7 @@ End Function
 - VPN/防火墙/IPS`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [40, 60],
                 createdAt: Date.now() - 32 * 86400000,
                 updatedAt: Date.now() - 32 * 86400000
@@ -1475,7 +1512,7 @@ End Function
 - 分布式：CAP/一致性/分库分表`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [40, 61],
                 createdAt: Date.now() - 31 * 86400000,
                 updatedAt: Date.now() - 31 * 86400000
@@ -1494,7 +1531,7 @@ End Function
 - 应急响应与取证`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [40, 62],
                 createdAt: Date.now() - 30 * 86400000,
                 updatedAt: Date.now() - 30 * 86400000
@@ -1512,7 +1549,7 @@ End Function
 - 系统优化：中断/内存/低功耗`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [40, 63],
                 createdAt: Date.now() - 29 * 86400000,
                 updatedAt: Date.now() - 29 * 86400000
@@ -1530,7 +1567,7 @@ End Function
 - 嵌入式 Linux：Buildroot/Yocto/U-Boot`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [40, 64],
                 createdAt: Date.now() - 28 * 86400000,
                 updatedAt: Date.now() - 28 * 86400000
@@ -1574,7 +1611,7 @@ End Sub
 - 与 Excel 数据联动`,
                 difficulty: 2,
                 status: 'PUBLISHED',
-                categoryId: 7,
+                categoryId: 6,
                 tagIds: [65, 23],
                 createdAt: Date.now() - 25 * 86400000,
                 updatedAt: Date.now() - 25 * 86400000
@@ -1608,7 +1645,7 @@ in
 \`\`\``,
                 difficulty: 2,
                 status: 'PUBLISHED',
-                categoryId: 7,
+                categoryId: 6,
                 tagIds: [65, 16],
                 createdAt: Date.now() - 24 * 86400000,
                 updatedAt: Date.now() - 24 * 86400000
@@ -1636,7 +1673,7 @@ in
 4. 课件触发器控制`,
                 difficulty: 2,
                 status: 'PUBLISHED',
-                categoryId: 7,
+                categoryId: 6,
                 tagIds: [65, 17],
                 createdAt: Date.now() - 23 * 86400000,
                 updatedAt: Date.now() - 23 * 86400000
@@ -1676,7 +1713,7 @@ in
 - 全局错误处理器`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 7,
+                categoryId: 6,
                 tagIds: [66, 65],
                 createdAt: Date.now() - 22 * 86400000,
                 updatedAt: Date.now() - 22 * 86400000
@@ -1721,7 +1758,7 @@ pres = wpp.Presentations.Open("文件.pptx")
 - 进程清理`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 7,
+                categoryId: 6,
                 tagIds: [66, 67],
                 createdAt: Date.now() - 21 * 86400000,
                 updatedAt: Date.now() - 21 * 86400000
@@ -1777,7 +1814,7 @@ def greet(name):
 - 装饰类 dataclass 原理`,
                 difficulty: 2,
                 status: 'PUBLISHED',
-                categoryId: 6,
+                categoryId: 1,
                 tagIds: [67, 10],
                 createdAt: Date.now() - 20 * 86400000,
                 updatedAt: Date.now() - 20 * 86400000
@@ -1836,7 +1873,7 @@ asyncio.run(main())
 - CPU 密集 → 多进程`,
                 difficulty: 2,
                 status: 'PUBLISHED',
-                categoryId: 6,
+                categoryId: 1,
                 tagIds: [67, 9],
                 createdAt: Date.now() - 19 * 86400000,
                 updatedAt: Date.now() - 19 * 86400000
@@ -1890,7 +1927,7 @@ class Order:
 \`\`\``,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 6,
+                categoryId: 1,
                 tagIds: [68, 10],
                 createdAt: Date.now() - 18 * 86400000,
                 updatedAt: Date.now() - 18 * 86400000
@@ -1929,7 +1966,7 @@ python -m memory_profiler script.py
 - O(n²) 操作优化`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 6,
+                categoryId: 1,
                 tagIds: [68, 8],
                 createdAt: Date.now() - 17 * 86400000,
                 updatedAt: Date.now() - 17 * 86400000
@@ -1972,7 +2009,7 @@ mypy --strict script.py
 - dataclasses：类型安全的数据类`,
                 difficulty: 2,
                 status: 'PUBLISHED',
-                categoryId: 6,
+                categoryId: 1,
                 tagIds: [67, 10],
                 createdAt: Date.now() - 16 * 86400000,
                 updatedAt: Date.now() - 16 * 86400000
@@ -2020,7 +2057,7 @@ mypy --strict script.py
 ⚠️ 仅用于授权测试，切勿用于非法用途`,
                 difficulty: 2,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [69, 32],
                 createdAt: Date.now() - 15 * 86400000,
                 updatedAt: Date.now() - 15 * 86400000
@@ -2060,7 +2097,7 @@ mypy --strict script.py
 ⚠️ 仅供学习研究，遵守法律法规`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [69, 34],
                 createdAt: Date.now() - 14 * 86400000,
                 updatedAt: Date.now() - 14 * 86400000
@@ -2101,7 +2138,7 @@ mypy --strict script.py
 ⚠️ 仅在隔离环境中分析，严禁在生产系统运行`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [70, 32],
                 createdAt: Date.now() - 13 * 86400000,
                 updatedAt: Date.now() - 13 * 86400000
@@ -2159,7 +2196,7 @@ public_key = private_key.public_key()
 - 国密硬件加密机`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [70, 34],
                 createdAt: Date.now() - 12 * 86400000,
                 updatedAt: Date.now() - 12 * 86400000
@@ -2197,7 +2234,7 @@ public_key = private_key.public_key()
 - 专家证言准备`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 8,
+                categoryId: 5,
                 tagIds: [70, 38],
                 createdAt: Date.now() - 11 * 86400000,
                 updatedAt: Date.now() - 11 * 86400000
@@ -2241,7 +2278,7 @@ public class LoggingAspect {
 - RBAC 权限控制`,
                 difficulty: 2,
                 status: 'PUBLISHED',
-                categoryId: 2,
+                categoryId: 1,
                 tagIds: [71, 2],
                 createdAt: Date.now() - 10 * 86400000,
                 updatedAt: Date.now() - 10 * 86400000
@@ -2288,7 +2325,7 @@ public class LoggingAspect {
 - 死锁检测`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 2,
+                categoryId: 1,
                 tagIds: [72, 1],
                 createdAt: Date.now() - 9 * 86400000,
                 updatedAt: Date.now() - 9 * 86400000
@@ -2331,10 +2368,848 @@ public class LoggingAspect {
 - Serverless 架构`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 2,
+                categoryId: 1,
                 tagIds: [72, 2],
                 createdAt: Date.now() - 8 * 86400000,
                 updatedAt: Date.now() - 8 * 86400000
+            },
+            {
+                id: 1249,
+                title: 'Windows 开发环境一键配置',
+                summary: 'Windows 开发环境搭建：WSL2、Git、VS Code、Python、Java 全套配置。',
+                content: `# Windows 开发环境配置
+
+## 必装工具清单
+| 工具 | 下载地址 | 说明 |
+|------|---------|------|
+| Git | git-scm.com | 版本控制 |
+| VS Code | code.visualstudio.com | 推荐 IDE |
+| Python | python.org | 编程语言 |
+| Java 17 | adoptopenjdk.net | LTS 版本 |
+| Node.js | nodejs.org | JS 运行时 |
+
+## WSL2 安装
+\`\`\`powershell
+wsl --install
+wsl --set-default-version 2
+# 重启后安装 Ubuntu
+\`\`\`
+
+## Chocolatey 包管理
+\`\`\`powershell
+# 管理员权限运行
+Set-ExecutionPolicy Bypass
+# 安装 Chocolatey
+Invoke-Expression ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
+# 批量安装
+choco install git vscode python jdk17 nodejs -y
+\`\`\`
+
+## winget 命令行
+\`\`\`powershell
+winget install Git.Git Microsoft.VisualStudioCode Python.Python.3.17 EclipseAdoptium.Temurin.17.JDK
+\`\`\`
+
+## 环境变量检查
+\`\`\`cmd
+git --version
+python --version
+java -version
+node --version
+\`\`\``,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [102, 103],
+                createdAt: Date.now() - 5 * 86400000,
+                updatedAt: Date.now() - 5 * 86400000
+            },
+            {
+                id: 1250,
+                title: 'macOS 开发环境配置',
+                summary: 'Mac 开发环境：Homebrew、Xcode CLI、Python、Java、Docker。',
+                content: `# macOS 开发环境配置
+
+## Homebrew 安装
+\`\`\`bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+\`\`\`
+
+## 必装工具
+\`\`\`bash
+# 命令行工具
+xcode-select --install
+
+# Git（自带，检查版本）
+git --version
+
+# Python
+brew install python@3.12
+
+# Java 17
+brew install openjdk@17
+sudo ln -sfn $(brew --prefix)/opt/openjdk@17/libexec/openjdk.jdk /Library/Java/JavaVirtualMachines/openjdk-17.jdk
+
+# Node.js
+brew install node
+
+# VS Code
+brew install --cask visual-studio-code
+
+# Docker Desktop
+brew install --cask docker
+
+# iTerm2 + Oh My Zsh
+brew install --cask iterm2
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+\`\`\`
+
+## 常用插件
+- zsh-autosuggestions
+- zsh-syntax-highlighting
+- git 插件`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [102, 103],
+                createdAt: Date.now() - 5 * 86400000,
+                updatedAt: Date.now() - 5 * 86400000
+            },
+            {
+                id: 1251,
+                title: 'Linux 开发环境配置（Ubuntu/CentOS）',
+                summary: 'Linux 下开发环境全配置：apt/yum、编译工具链、常用服务。',
+                content: `# Linux 开发环境配置
+
+## Ubuntu/Debian
+\`\`\`bash
+# 更新系统
+sudo apt update && sudo apt upgrade
+
+# 基础开发工具
+sudo apt install -y build-essential git curl wget vim
+
+# Python
+sudo apt install -y python3 python3-pip python3-venv
+
+# Java 17
+sudo apt install -y openjdk-17-jdk
+
+# Node.js (nvm)
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
+source ~/.bashrc
+nvm install 20
+
+# Docker
+curl -fsSL https://get.docker.com | sudo sh
+sudo usermod -aG docker $USER
+
+# MySQL / PostgreSQL
+sudo apt install -y mysql-server postgresql
+
+# Redis
+sudo apt install -y redis-server
+\`\`\`
+
+## CentOS/RHEL
+\`\`\`bash
+sudo dnf groupinstall "Development Tools"
+sudo dnf install -y git python3 java-17-openjdk nodejs npm
+\`\`\`
+
+## 一键脚本
+可使用 devbox、conda、asdf 等版本管理工具`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [102, 101],
+                createdAt: Date.now() - 4 * 86400000,
+                updatedAt: Date.now() - 4 * 86400000
+            },
+            {
+                id: 1252,
+                title: 'VS Code 配置与必备插件',
+                summary: 'VS Code 最佳配置：主题、字体、插件、快捷键、调试配置。',
+                content: `# VS Code 配置指南
+
+## 必装插件
+| 插件 | 用途 |
+|------|------|
+| ESLint | JS/TS 代码检查 |
+| Prettier | 代码格式化 |
+| GitLens | Git 增强 |
+| Python | Python 开发 |
+| Java Extension Pack | Java 开发 |
+| Spring Boot Extension | Spring 开发 |
+| Docker | Docker 支持 |
+| Remote SSH | 远程开发 |
+| Chinese Language Pack | 中文界面 |
+
+## settings.json 推荐
+\`\`\`json
+{
+    "editor.fontSize": 14,
+    "editor.tabSize": 4,
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "workbench.colorTheme": "Dracula",
+    "files.autoSave": "afterDelay",
+    "files.exclude": {
+        "**/node_modules": true,
+        "**/.git": true
+    }
+}
+\`\`\`
+
+## 快捷键
+- Ctrl+Shift+P：命令面板
+- Ctrl+P：快速打开文件
+- Ctrl+D：选中相同内容
+- Ctrl+\`：集成终端
+- Alt+↑/↓：移动行`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [99, 102],
+                createdAt: Date.now() - 4 * 86400000,
+                updatedAt: Date.now() - 4 * 86400000
+            },
+            {
+                id: 1253,
+                title: 'Git 从入门到精通',
+                summary: 'Git 完整教程：基础命令、分支管理、远程协作、高级技巧。',
+                content: `# Git 完整教程
+
+## 基础配置
+\`\`\`bash
+git config --global user.name "YourName"
+git config --global user.email "you@example.com"
+git config --global init.defaultBranch main
+\`\`\`
+
+## 核心命令
+\`\`\`bash
+# 基础
+git init / git clone <url>
+git add <file> / git commit -m "message"
+git status / git log / git diff
+
+# 分支
+git branch <name> / git checkout <branch>
+git merge <branch> / git rebase <branch>
+git branch -d <name>  # 删除分支
+
+# 远程
+git remote add origin <url>
+git push -u origin main / git pull origin main
+
+# 撤销
+git reset --soft HEAD^   # 撤销 commit，保留暂存
+git reset --hard HEAD^   # 完全撤销
+git checkout -- <file>    # 丢弃文件修改
+git stash / git stash pop # 临时保存
+\`\`\`
+
+## 协作流程
+1. Fork 仓库 → Clone → 创建分支
+2. 开发 → Push → Pull Request
+3. Code Review → Merge → 部署
+
+## 高级技巧
+- .gitignore 配置
+- .gitattributes 换行符
+- 子模块 submodule
+- Cherry-pick 拣选提交
+- Bisect 二分查找 Bug`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [98, 102],
+                createdAt: Date.now() - 3 * 86400000,
+                updatedAt: Date.now() - 3 * 86400000
+            },
+            {
+                id: 1254,
+                title: 'Python 开发环境与工具下载',
+                summary: 'Python 安装、pip/conda/poetry、虚拟环境、IDE 选择。',
+                content: `# Python 环境与工具
+
+## 安装
+| 版本 | 下载 | 说明 |
+|------|------|------|
+| Python 3.12 | python.org | 最新稳定版 |
+| Python 3.11 | python.org | 兼容性好 |
+| Anaconda | anaconda.com | 数据科学发行版 |
+
+## 包管理器
+\`\`\`bash
+# pip（标准）
+pip install package
+pip list / pip freeze > requirements.txt
+pip install -r requirements.txt
+
+# conda（Anaconda）
+conda create -n myenv python=3.12
+conda activate myenv
+conda install numpy pandas
+
+# poetry（现代）
+pip install poetry
+poetry init / poetry add requests
+poetry install / poetry run python app.py
+\`\`\`
+
+## 虚拟环境
+\`\`\`bash
+python -m venv venv
+source venv/bin/activate  # Linux/Mac
+venv\\Scripts\\activate   # Windows
+deactivate
+\`\`\`
+
+## IDE 选择
+- **VS Code**：最推荐，轻量高效
+- **PyCharm**：专业 Python IDE（付费/社区版）
+- **Jupyter Notebook**：数据分析/ML
+- **Thonny**：初学者友好
+
+## 必备包
+- 科学计算：numpy, scipy
+- 数据处理：pandas
+- 机器学习：scikit-learn
+- 深度学习：torch, tensorflow
+- 可视化：matplotlib, seaborn, plotly
+- Web：flask, django, fastapi
+- 爬虫：requests, beautifulsoup4, selenium`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [73, 102, 103],
+                createdAt: Date.now() - 3 * 86400000,
+                updatedAt: Date.now() - 3 * 86400000
+            },
+            {
+                id: 1255,
+                title: 'Java 开发环境与工具下载',
+                summary: 'JDK 安装、Maven/Gradle、IDE 选择、Spring Boot 脚手架。',
+                content: `# Java 环境与工具
+
+## JDK 版本选择
+| 版本 | 类型 | 说明 |
+|------|------|------|
+| JDK 8 | LTS | 企业级兼容 |
+| JDK 11 | LTS | 旧项目 |
+| JDK 17 | LTS | 当前推荐 |
+| JDK 21 | LTS | 最新特性 |
+
+## 下载地址
+- Oracle JDK: oracle.com/java/technologies
+- OpenJDK: adoptopenjdk.net（Eclipse Temurin）
+- GraalVM: graalvm.org（高性能）
+
+## 构建工具
+\`\`\`bash
+# Maven
+mvn archetype:generate -DgroupId=com.example -DartifactId=demo
+mvn clean package / mvn spring-boot:run
+
+# Gradle
+gradle init --type java-application
+gradle build / gradle bootRun
+\`\`\`
+
+## IDE 选择
+- **IntelliJ IDEA**：最强大的 Java IDE
+- **Eclipse**：经典开源 IDE
+- **VS Code**：轻量方案
+
+## Spring Initializr
+start.spring.io 快速生成项目骨架
+
+## 常用工具
+- JVisualVM：性能监控
+- Arthas：阿里开源诊断
+- SkyWalking：链路追踪
+- JMeter：压力测试`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [74, 102, 103],
+                createdAt: Date.now() - 3 * 86400000,
+                updatedAt: Date.now() - 3 * 86400000
+            },
+            {
+                id: 1256,
+                title: 'Docker 容器化部署入门',
+                summary: 'Docker 安装、镜像管理、容器操作、Docker Compose、Dockerfile。',
+                content: `# Docker 入门
+
+## 安装
+| 系统 | 方式 |
+|------|------|
+| Windows | Docker Desktop |
+| macOS | Docker Desktop |
+| Ubuntu | curl -fsSL https://get.docker.com \\| sh |
+| CentOS | yum install docker-ce |
+
+## 核心命令
+\`\`\`bash
+# 镜像
+docker pull nginx:latest
+docker images / docker rmi <image>
+
+# 容器
+docker run -d -p 8080:80 nginx
+docker ps / docker stop <id> / docker rm <id>
+
+# 进入容器
+docker exec -it <container> bash
+
+# 日志
+docker logs -f <container>
+
+# 资源限制
+docker run -m 512m --cpus=2 nginx
+\`\`\`
+
+## Dockerfile 示例
+\`\`\`dockerfile
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+EXPOSE 8000
+CMD ["python", "app.py"]
+\`\`\`
+
+## Docker Compose
+\`\`\`yaml
+services:
+  web:
+    build: .
+    ports: ["8080:8080"]
+    depends_on: [db]
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: example
+    volumes: [mysql-data:/var/lib/mysql]
+\`\`\``,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [100, 102],
+                createdAt: Date.now() - 2 * 86400000,
+                updatedAt: Date.now() - 2 * 86400000
+            },
+            {
+                id: 1257,
+                title: '数据库工具下载与配置',
+                summary: 'MySQL/PostgreSQL/MongoDB/Redis 安装与客户端工具推荐。',
+                content: `# 数据库工具
+
+## 关系型数据库
+| 数据库 | 下载 | 客户端推荐 |
+|--------|------|-----------|
+| MySQL 8.0 | dev.mysql.com | Navicat / DBeaver |
+| PostgreSQL 16 | postgresql.org | DBeaver / pgAdmin |
+| Oracle 23c | oracle.com | SQL Developer |
+| SQL Server 2022 | microsoft.com | SSMS / Azure Data Studio |
+
+## 非关系型数据库
+| 数据库 | 下载 | 客户端 |
+|--------|------|--------|
+| MongoDB 7.0 | mongodb.com | Compass / Studio 3T |
+| Redis 7.2 | redis.io | RedisInsight / Medis |
+| Elasticsearch 8.12 | elastic.co | Kibana / ElasticHead |
+| Neo4j 5.16 | neo4j.com | Neo4j Browser |
+
+## 通用客户端
+- **DBeaver**：免费通用数据库工具
+- **Navicat Premium**：商业首选
+- **DataGrip**：JetBrains 出品
+- **HeidiSQL**：轻量级免费
+
+## 本地快速启动
+\`\`\`bash
+# MySQL via Docker
+docker run -d --name mysql -e MYSQL_ROOT_PASSWORD=root -p 3306:3306 mysql:8.0
+
+# PostgreSQL via Docker
+docker run -d --name pg -e POSTGRES_PASSWORD=postgres -p 5432:5432 postgres:16
+
+# Redis via Docker
+docker run -d --name redis -p 6379:6379 redis:7.2
+\`\`\``,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [102, 103],
+                createdAt: Date.now() - 2 * 86400000,
+                updatedAt: Date.now() - 2 * 86400000
+            },
+            {
+                id: 1258,
+                title: '网络安全工具下载合集',
+                summary: '渗透测试、逆向、取证、密码学常用工具下载地址汇总。',
+                content: `# 安全工具下载合集
+
+## 渗透测试
+| 工具 | 下载 | 说明 |
+|------|------|------|
+| Kali Linux | kali.org | 渗透测试专用系统 |
+| Parrot OS | parrotsec.org | 轻量渗透系统 |
+| Burp Suite | portswigger.net | Web 渗透首选 |
+| Metasploit | metasploit.com | 漏洞利用框架 |
+| Nmap | nmap.org | 端口扫描 |
+| sqlmap | sqlmap.org | SQL 注入 |
+| Hydra | github.com/vanhauser-thc/thc-hydra | 密码爆破 |
+| dirsearch | github.com/maurosoria/dirsearch | 目录扫描 |
+
+## 逆向工程
+| 工具 | 下载 |
+|------|------|
+| IDA Pro | hex-rays.com |
+| Ghidra | ghidra-sre.org（免费） |
+| x64dbg | x64dbg.com |
+| OllyDbg | ollydbg.de |
+| JD-GUI | java-decompiler.com |
+
+## 恶意代码分析
+| 工具 | 下载 |
+|------|------|
+| Cuckoo Sandbox | cuckoosandbox.org |
+| ANY.RUN | any.run |
+| Hybrid Analysis | hybrid-analysis.com |
+| VirusTotal | virustotal.com |
+
+## 密码学
+| 工具 | 下载 |
+|------|------|
+| CyberChef | cyberchef.org |
+| Wireshark | wireshark.org |
+| OpenSSL | openssl.org |
+| GnuPG | gnupg.org |
+
+## 取证分析
+| 工具 | 下载 |
+|------|------|
+| Autopsy | sleuthkit.org/autopsy |
+| Volatility | volatilityfoundation.io |
+| FTK Imager | accessdata.com |
+
+⚠️ 仅用于授权安全测试，遵守法律法规`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [69, 70, 103],
+                createdAt: Date.now() - 2 * 86400000,
+                updatedAt: Date.now() - 2 * 86400000
+            },
+            {
+                id: 1259,
+                title: '数字媒体工具下载（PS/PR/AE/3D）',
+                summary: 'Adobe 全家桶、DaVinci Resolve、Blender、Figma 下载地址。',
+                content: `# 数字媒体工具
+
+## Adobe 全家桶（订阅制）
+| 软件 | 功能 | 下载 |
+|------|------|------|
+| Photoshop | 图像处理 | adobe.com/photoshop |
+| Illustrator | 矢量设计 | adobe.com/illustrator |
+| Premiere Pro | 视频剪辑 | adobe.com/premiere |
+| After Effects | 动效合成 | adobe.com/after-effects |
+| Audition | 音频编辑 | adobe.com/audition |
+| Lightroom | 照片管理 | adobe.com/lightroom |
+| Animate | 2D 动画 | adobe.com/animate |
+
+## 免费替代
+| Adobe 软件 | 免费替代 |
+|-----------|---------|
+| Photoshop | GIMP (gimp.org) |
+| Illustrator | Inkscape (inkscape.org) |
+| Premiere | DaVinci Resolve (blackmagicdesign.com) |
+| After Effects | Natron (natron.fr) |
+| Lightroom | Darktable (darktable.org) |
+
+## 3D 建模
+| 工具 | 说明 |
+|------|------|
+| Blender | 免费全能 3D（blender.org）|
+| Autodesk Maya | 业界标准（需购买） |
+| 3ds Max | 游戏/建筑可视化 |
+| Cinema 4D | 动态设计友好 |
+| ZBrush | 数字雕刻 |
+| Houdini | 程序化生成 |
+
+## UI/UX 设计
+| 工具 | 说明 |
+|------|------|
+| Figma | 在线协作设计（figma.com） |
+| Sketch | Mac 专属矢量设计 |
+| Adobe XD | 原型设计 |
+| Axure RP | 高保真原型 |
+| MasterGo | 国产协作设计 |
+
+## 辅助工具
+- 抠图：remove.bg / PhotoScissors
+- 配色：coolors.co / colorhunt.co
+- 图标：iconify.design / heroicons.com
+- 字体：fonts.google.com / dafont.com`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [78, 79, 80, 81, 82, 83, 103],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1260,
+                title: '移动开发工具下载（Android/iOS/Flutter）',
+                summary: 'Android Studio、Xcode、Flutter、React Native 环境搭建。',
+                content: `# 移动开发工具
+
+## Android 开发
+| 工具 | 下载 | 说明 |
+|------|------|------|
+| Android Studio | developer.android.com | 官方 IDE |
+| JDK 17 | adoptopenjdk.net | 必需 |
+| Gradle | 自带 | 构建系统 |
+| ADB | 自带 | 调试桥 |
+
+## iOS 开发（仅限 macOS）
+| 工具 | 下载 |
+|------|------|
+| Xcode | App Store |
+| Xcode Command Line Tools | xcode-select --install |
+| CocoaPods | brew install cocoapods |
+| Swift Package Manager | 自带 |
+
+## Flutter 跨平台
+\`\`\`bash
+# 安装 Flutter SDK
+git clone https://github.com/flutter/flutter.git
+# 配置 PATH
+export PATH=\$PWD/flutter/bin:\$PATH
+# 检查环境
+flutter doctor
+# 安装 Android/iOS 插件
+flutter doctor --android-licenses
+\`\`\`
+
+## React Native
+\`\`\`bash
+npx @react-native-community/cli init MyApp
+# 或使用 Expo
+npx create-expo-app MyApp
+npx expo start
+\`\`\`
+
+## 微信小程序
+| 工具 | 下载 |
+|------|------|
+| 微信开发者工具 | developers.weixin.qq.com |
+| VS Code + 小程序插件 | 备选方案 |
+
+## 跨平台对比
+| 框架 | 语言 | 优势 |
+|------|------|------|
+| Flutter | Dart | 自绘 UI，性能好 |
+| React Native | JS/TS | 生态丰富 |
+| .NET MAUI | C# | 企业级 |
+| uni-app | Vue | 国内生态好 |
+| Tauri | Rust/前端 | 轻量桌面+移动`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [84, 85, 86, 87, 88, 102, 103],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1261,
+                title: '大数据与 AI 工具下载',
+                summary: 'Hadoop/Spark、Jupyter、PyTorch、TensorFlow、LLM 工具链。',
+                content: `# 大数据与 AI 工具
+
+## 大数据框架
+| 工具 | 下载 | 说明 |
+|------|------|------|
+| Hadoop | hadoop.apache.org | 分布式存储计算 |
+| Spark | spark.apache.org | 内存计算引擎 |
+| Flink | flink.apache.org | 流计算 |
+| Kafka | kafka.apache.org | 消息队列 |
+| Hive | hive.apache.org | 数据仓库 |
+| HBase | hbase.apache.org | NoSQL 数据库 |
+| ZooKeeper | zookeeper.apache.org | 协调服务 |
+
+## 数据分析
+| 工具 | 下载 |
+|------|------|
+| Jupyter | jupyter.org |
+| Anaconda | anaconda.com |
+| Tableau | tableau.com |
+| Power BI | powerbi.microsoft.com |
+
+## 机器学习
+| 工具 | 下载 |
+|------|------|
+| scikit-learn | scikit-learn.org |
+| XGBoost | xgboost.readthedocs.io |
+| MLflow | mlflow.org |
+
+## 深度学习
+| 框架 | 下载 |
+|------|------|
+| PyTorch | pytorch.org |
+| TensorFlow | tensorflow.org |
+| JAX | jax.readthedocs.io |
+| Keras | keras.io |
+
+## GPU 驱动
+\`\`\`bash
+# NVIDIA 驱动
+nvidia-smi
+# CUDA Toolkit
+developer.nvidia.com/cuda-downloads
+# cuDNN
+developer.nvidia.com/cudnn
+
+# PyTorch with CUDA
+pip install torch --index-url https://download.pytorch.org/whl/cu121
+\`\`\`
+
+## 大语言模型
+| 工具 | 说明 |
+|------|------|
+| Ollama | 本地运行 LLM（ollama.com） |
+| LM Studio | 本地 LLM GUI |
+| vLLM | 高性能推理 |
+| LangChain | LLM 应用框架 |
+| Hugging Face | 模型社区 |`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [89, 90, 91, 92, 93, 103],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1262,
+                title: 'Web 前端开发工具下载',
+                summary: 'VS Code/WebStorm、Node.js、Vue/React 脚手架、浏览器调试。',
+                content: `# Web 前端开发工具
+
+## IDE
+| IDE | 说明 |
+|-----|------|
+| VS Code | 最流行的免费选择 |
+| WebStorm | JetBrains 出品，功能最强 |
+| Sublime Text | 轻量快速 |
+
+## Node.js 与包管理
+\`\`\`bash
+# nvm 管理多版本
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
+nvm install 20 / nvm use 20
+
+# npm / pnpm / yarn
+npm install -g pnpm yarn
+\`\`\`
+
+## 框架脚手架
+\`\`\`bash
+# Vue 3
+npm create vite@latest my-vue-app -- --template vue-ts
+
+# React
+npm create vite@latest my-react-app -- --template react-ts
+
+# Next.js
+npx create-next-app@latest my-app
+
+# Nuxt.js
+npx nuxi init my-nuxt-app
+
+# Angular
+npx @angular/cli new my-app
+\`\`\`
+
+## 浏览器调试
+| 浏览器 | 开发者工具 |
+|--------|-----------|
+| Chrome | F12 / DevTools |
+| Firefox | F12 / DevTools |
+| Edge | F12 / DevTools |
+| Safari | 开发菜单启用 |
+
+## 扩展推荐
+- Vue DevTools
+- React Developer Tools
+- Redux DevTools
+- Web Vitals
+- Lighthouse`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [94, 95, 96, 97, 102, 103],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1263,
+                title: '版本控制与团队协作工具',
+                summary: 'Git/GitHub/GitLab、Code Review、CI/CD、项目管理工具。',
+                content: `# 协作工具
+
+## 代码托管
+| 平台 | 说明 |
+|------|------|
+| GitHub | 开源社区，Actions CI/CD |
+| GitLab | 自建可选，DevOps 全家桶 |
+| Gitee | 国内访问快 |
+| Bitbucket | Atlassian 生态 |
+
+## 团队协作
+| 工具 | 用途 |
+|------|------|
+| Slack | 即时通讯 |
+| Teams | 微软生态 |
+| 飞书/Lark | 国产全能 |
+| Notion | 文档协作 |
+| Confluence | 文档知识库 |
+
+## 项目管理
+| 工具 | 用途 |
+|------|------|
+| Jira | 敏捷开发首选 |
+| Trello | 简单看板 |
+| Linear | 现代项目管理 |
+| 禅道 | 国产开源 |
+
+## CI/CD
+| 工具 | 说明 |
+|------|------|
+| GitHub Actions | 原生集成 |
+| GitLab CI | GitLab 内置 |
+| Jenkins | 经典 CI 服务器 |
+| CircleCI | 云端 CI |
+| Travis CI | 开源友好 |
+
+## 代码质量
+| 工具 | 说明 |
+|------|------|
+| SonarQube | 代码质量分析 |
+| ESLint | JS 代码检查 |
+| Prettier | 代码格式化 |
+| Stylelint | CSS 检查`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [98, 99],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
             }
         ],
         errorLogs: [
@@ -2497,6 +3372,36 @@ public class LoggingAspect {
                 noteId: 1205,
                 createdAt: Date.now() - 10 * 86400000,
                 updatedAt: Date.now() - 10 * 86400000
+            },
+            {
+                id: 2104,
+                title: 'Windows 环境变量不生效',
+                errorMessage: '安装 Git/Python 后命令行提示"不是内部或外部命令"',
+                solution: '将安装目录的 bin 路径添加到系统 PATH 环境变量，重启终端。',
+                severity: 'HIGH',
+                noteId: 1249,
+                createdAt: Date.now() - 2 * 86400000,
+                updatedAt: Date.now() - 2 * 86400000
+            },
+            {
+                id: 2105,
+                title: 'pip 安装包速度慢',
+                errorMessage: 'pip install 下载速度慢或超时',
+                solution: '配置国内镜像：pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple',
+                severity: 'LOW',
+                noteId: 1254,
+                createdAt: Date.now() - 2 * 86400000,
+                updatedAt: Date.now() - 2 * 86400000
+            },
+            {
+                id: 2106,
+                title: 'Docker 容器无法访问外网',
+                errorMessage: 'docker run 容器内无法联网',
+                solution: '检查 Docker daemon 网络配置，或使用 --network host 模式。',
+                severity: 'MEDIUM',
+                noteId: 1256,
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
             }
         ],
         meta: {
