@@ -52,7 +52,33 @@ const Store = {
             { id: 35, name: '法律法规' },
             { id: 36, name: '社会工程学' },
             { id: 37, name: '安全防护' },
-            { id: 38, name: '应急响应' }
+            { id: 38, name: '应急响应' },
+            { id: 39, name: '计算机三级' },
+            { id: 40, name: '计算机四级' },
+            { id: 41, name: '一级WPS' },
+            { id: 42, name: '一级MS' },
+            { id: 43, name: '一级Photoshop' },
+            { id: 44, name: '一级AI' },
+            { id: 45, name: '二级C' },
+            { id: 46, name: '二级Java' },
+            { id: 47, name: '二级C++' },
+            { id: 48, name: '二级Web' },
+            { id: 49, name: '二级Python' },
+            { id: 50, name: '二级Access' },
+            { id: 51, name: '二级MySQL' },
+            { id: 52, name: '二级openGauss' },
+            { id: 53, name: '二级办公' },
+            { id: 54, name: '二级CAD' },
+            { id: 55, name: '三级网络' },
+            { id: 56, name: '三级数据库' },
+            { id: 57, name: '三级信息安全' },
+            { id: 58, name: '三级嵌入式' },
+            { id: 59, name: '三级Linux' },
+            { id: 60, name: '四级网络工程师' },
+            { id: 61, name: '四级数据库工程师' },
+            { id: 62, name: '四级信息安全工程师' },
+            { id: 63, name: '四级嵌入式工程师' },
+            { id: 64, name: '四级Linux工程师' }
         ],
         notes: [
             {
@@ -1034,6 +1060,472 @@ End Function
                 tagIds: [38, 37],
                 createdAt: Date.now() - 23 * 86400000,
                 updatedAt: Date.now() - 23 * 86400000
+            },
+            {
+                id: 1209,
+                title: 'NCRE 全景指南（2024 版）',
+                summary: '一至四级全部科目总览，选择最适合你的考试路线。',
+                content: `# NCRE 全景指南
+
+## 一级（90 分钟）
+- 14 WPS Office / 15 MS Office / 16 Photoshop
+- 17 网络安全素质教育 / 18 AI 与大模型基础
+
+## 二级（120 分钟）
+- 编程：C/Java/C++/Web/Python
+- 数据库：Access/MySQL/openGauss
+- 办公：MS/WPS 高级应用 / CAD
+
+## 三级（120 分钟）
+- 网络技术/数据库技术/信息安全技术
+- 嵌入式系统/Linux 应用与开发
+
+## 四级（90 分钟）
+- 网络工程师/数据库工程师
+- 信息安全工程师/嵌入式工程师/Linux 工程师`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [21, 22, 39, 40],
+                createdAt: Date.now() - 50 * 86400000,
+                updatedAt: Date.now() - 50 * 86400000
+            },
+            {
+                id: 1210,
+                title: '一级：WPS Office 应用（科目 14）',
+                summary: '一级 WPS 考试完整攻略：选择题+操作题全解析。',
+                content: `# 一级 WPS Office 应用
+
+## 考试结构
+- 选择题 20 分 + 文字 20 分 + 表格 20 分 + 演示 20 分 + 综合 20 分
+
+## 高频考点
+- 计算机硬件/软件基础
+- 数制转换、字符编码
+- WPS 三大组件操作
+- 网络安全基础`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [21, 41],
+                createdAt: Date.now() - 48 * 86400000,
+                updatedAt: Date.now() - 48 * 86400000
+            },
+            {
+                id: 1211,
+                title: '一级：MS Office 应用（科目 15）',
+                summary: '一级 MS Office 考试攻略，Word/Excel/PPT 操作全解析。',
+                content: `# 一级 MS Office 应用
+
+## 考试结构
+- 选择题 20 + Word 20 + Excel 20 + PPT 20 + 综合 20
+
+## Word 高频操作
+- 字体/段落格式、项目符号
+- 边框底纹、分栏、首字下沉
+- 图文混排、页眉页脚
+
+## Excel 高频操作
+- SUM/AVERAGE/MAX/MIN
+- 条件格式、数据筛选排序
+- 数据透视表、图表`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [21, 42],
+                createdAt: Date.now() - 47 * 86400000,
+                updatedAt: Date.now() - 47 * 86400000
+            },
+            {
+                id: 1212,
+                title: '一级：Photoshop 应用（科目 16）',
+                summary: '一级 PS 考试攻略：选区、图层、滤镜、蒙版四大技能。',
+                content: `# 一级 Photoshop 应用
+
+## 四大核心
+- **选区**：选框/套索/魔棒
+- **图层**：样式/混合模式/图层组
+- **滤镜**：模糊/锐化/扭曲/风格化
+- **蒙版**：快速蒙版/矢量蒙版
+
+## 高频操作题
+- 海报设计、图片修复
+- 文字特效、图像合成`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [21, 43],
+                createdAt: Date.now() - 46 * 86400000,
+                updatedAt: Date.now() - 46 * 86400000
+            },
+            {
+                id: 1213,
+                title: '一级：AI 与大模型基础（科目 18）',
+                summary: 'AI 新科目：大模型原理、Prompt 技巧与应用实践。',
+                content: `# 一级 AI 与大模型基础
+
+## 核心知识
+- AI 发展历程、图灵测试
+- Transformer 架构简介
+- Prompt Engineering 技巧
+- AI 伦理与治理
+
+## 高频考点
+1. 图灵测试意义
+2. Transformer 核心创新
+3. 大模型幻觉问题
+4. AI 生成内容版权`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [21, 44],
+                createdAt: Date.now() - 45 * 86400000,
+                updatedAt: Date.now() - 45 * 86400000
+            },
+            {
+                id: 1214,
+                title: '二级：C 语言程序设计（科目 24）',
+                summary: '二级 C 语言考试攻略：语法重点、编程模板、常见算法。',
+                content: `# 二级 C 语言
+
+## 考试结构
+- 选择 40 + 填空 18 + 改错 18 + 设计 24
+
+## 核心考点
+- 数据类型/运算符/控制结构
+- 数组/字符串/函数/指针
+
+## 高频算法
+- 冒泡排序、二分查找
+- 链表操作、字符串处理`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [22, 45],
+                createdAt: Date.now() - 44 * 86400000,
+                updatedAt: Date.now() - 44 * 86400000
+            },
+            {
+                id: 1215,
+                title: '二级：Java 语言程序设计（科目 28）',
+                summary: '二级 Java 考试攻略：面向对象、集合框架、编程模板。',
+                content: `# 二级 Java 语言
+
+## 考试结构
+- 选择 40 + 基本操作 18 + 简单应用 24 + 综合应用 18
+
+## 核心考点
+- 面向对象（类/继承/接口/多态）
+- 集合框架（ArrayList/HashMap）
+- 异常处理、IO 流`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [22, 46],
+                createdAt: Date.now() - 43 * 86400000,
+                updatedAt: Date.now() - 43 * 86400000
+            },
+            {
+                id: 1216,
+                title: '二级：Python 语言程序设计（科目 66）',
+                summary: '二级 Python 考试攻略：语法、数据结构、面向对象、文件操作。',
+                content: `# 二级 Python 语言
+
+## 考试结构
+- 选择 40 + 基本编程 18 + 简单应用 24 + 综合应用 18
+
+## 核心考点
+- 数据类型：list/dict/set/tuple
+- 控制结构、函数、模块
+- 文件操作、异常处理
+
+## 高频代码
+- CSV/JSON 读写
+- 列表/字典推导式
+- 数据排序与筛选`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [22, 49],
+                createdAt: Date.now() - 42 * 86400000,
+                updatedAt: Date.now() - 42 * 86400000
+            },
+            {
+                id: 1217,
+                title: '二级：C++/Web 程序设计（科目 61/64）',
+                summary: '二级 C++ 与 Web 程序设计要点与模板。',
+                content: `# 二级 C++ / Web
+
+## C++ 核心
+- 类与对象、继承多态
+- STL 容器、模板
+- 智能指针
+
+## Web 核心
+- HTML5/CSS3/JavaScript
+- DOM/BOM、AJAX/Fetch
+- jQuery/Bootstrap`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [22, 47, 48],
+                createdAt: Date.now() - 41 * 86400000,
+                updatedAt: Date.now() - 41 * 86400000
+            },
+            {
+                id: 1218,
+                title: '二级：数据库类（Access/MySQL/openGauss）',
+                summary: '二级数据库三科对比与 SQL 实战技巧。',
+                content: `# 二级数据库
+
+## 三科对比
+- 29 Access / 63 MySQL / 68 openGauss
+
+## 必考 SQL
+- 查询/聚合/连接/子查询
+- 增删改/事务
+
+## 设计基础
+- 三范式、E-R 图
+- 主键/外键/索引`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [22, 50, 51, 52],
+                createdAt: Date.now() - 40 * 86400000,
+                updatedAt: Date.now() - 40 * 86400000
+            },
+            {
+                id: 1219,
+                title: '二级：办公软件高级应用（MS/WPS）',
+                summary: '二级 MS/WPS 高级应用：长文档、数据分析、演示设计。',
+                content: `# 二级办公软件高级应用
+
+## 考试结构
+- Word 长文档 30 + Excel 数据分析 30 + PPT 综合 20 + 选择 20
+
+## Word 考点
+- 多级标题、自动目录
+- 页眉页脚、分节控制
+- 交叉引用、邮件合并
+
+## Excel 考点
+- IFS/SUMIFS/VLOOKUP
+- 数据透视表、条件格式
+- 宏录制与编辑`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [22, 53],
+                createdAt: Date.now() - 39 * 86400000,
+                updatedAt: Date.now() - 39 * 86400000
+            },
+            {
+                id: 1220,
+                title: '二级：CAD 设计与综合应用（科目 69）',
+                summary: '二级 CAD 要点：绘图命令、编辑命令、标注与打印。',
+                content: `# 二级 CAD 设计
+
+## 核心命令
+- **绘图**：Line/Circle/Rectangle/Polyline
+- **编辑**：Copy/Move/Rotate/Mirror/Array
+- **标注**：线性/对齐/半径/角度
+
+## 高频操作题
+- 零件图绘制+尺寸标注
+- 建筑平面图
+- 图层管理、块操作`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [22, 54],
+                createdAt: Date.now() - 38 * 86400000,
+                updatedAt: Date.now() - 38 * 86400000
+            },
+            {
+                id: 1221,
+                title: '三级：网络技术（科目 35）',
+                summary: '三级网络技术：OSI、路由交换、网络安全、无线网络。',
+                content: `# 三级网络技术
+
+## 考试结构
+- 选择 40 + 填空 40 + 应用 20
+
+## 核心知识
+- OSI 七层模型、TCP/IP
+- IP 地址与子网划分
+- 路由协议（RIP/OSPF/BGP）
+- 防火墙、VPN、IDS/IPS`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [39, 55],
+                createdAt: Date.now() - 37 * 86400000,
+                updatedAt: Date.now() - 37 * 86400000
+            },
+            {
+                id: 1222,
+                title: '三级：数据库技术（科目 36）',
+                summary: '三级数据库技术：SQL 高级、存储过程、触发器、优化。',
+                content: `# 三级数据库技术
+
+## 核心知识
+- SQL 高级：窗口函数/CTE/全文索引
+- 存储过程与触发器
+- 数据库设计：三范式/E-R 图
+- 事务与锁机制`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [39, 56],
+                createdAt: Date.now() - 36 * 86400000,
+                updatedAt: Date.now() - 36 * 86400000
+            },
+            {
+                id: 1223,
+                title: '三级：信息安全技术（科目 38）',
+                summary: '三级信息安全：加密算法、安全协议、渗透测试、法规。',
+                content: `# 三级信息安全技术
+
+## 核心知识
+- 加密：AES/RSA/SHA-256
+- 数字签名流程
+- 安全协议：SSL/TLS/IPsec
+- 渗透测试流程与工具
+- 法律法规：网安法/密码法`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [39, 57],
+                createdAt: Date.now() - 35 * 86400000,
+                updatedAt: Date.now() - 35 * 86400000
+            },
+            {
+                id: 1224,
+                title: '三级：嵌入式系统开发技术（科目 39）',
+                summary: '三级嵌入式：ARM 架构、RTOS、硬件接口、驱动编程。',
+                content: `# 三级嵌入式系统
+
+## 核心知识
+- ARM 处理器架构
+- 硬件接口：UART/SPI/I2C/GPIO
+- RTOS：FreeRTOS/μC/OS
+- 开发工具链：Keil/GCC/OpenOCD`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [39, 58],
+                createdAt: Date.now() - 34 * 86400000,
+                updatedAt: Date.now() - 34 * 86400000
+            },
+            {
+                id: 1225,
+                title: '三级：Linux 应用与开发技术（科目 71）',
+                summary: '三级 Linux：Shell 编程、系统管理、网络服务、C 开发。',
+                content: `# 三级 Linux 应用
+
+## 核心知识
+- Shell 编程：变量/循环/函数
+- 系统管理：用户/权限/进程/服务
+- 网络服务：DHCP/DNS/Web/防火墙
+- C 语言文件操作与系统调用`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [39, 59],
+                createdAt: Date.now() - 33 * 86400000,
+                updatedAt: Date.now() - 33 * 86400000
+            },
+            {
+                id: 1226,
+                title: '四级：网络工程师（科目 41）',
+                summary: '四级网络工程师：网络架构、路由交换、QoS、实战。',
+                content: `# 四级网络工程师
+
+## 核心知识
+- 网络架构设计（核心/汇聚/接入）
+- OSPF/BGP/STP 高级配置
+- QoS 与流量工程
+- VPN/防火墙/IPS`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [40, 60],
+                createdAt: Date.now() - 32 * 86400000,
+                updatedAt: Date.now() - 32 * 86400000
+            },
+            {
+                id: 1227,
+                title: '四级：数据库工程师（科目 42）',
+                summary: '四级数据库工程师：架构、优化、恢复、分布式。',
+                content: `# 四级数据库工程师
+
+## 核心知识
+- 架构：单机/主从/集群/分布式
+- 性能优化：索引/SQL 重写/读写分离
+- 故障恢复：REDO/UNDO/检查点
+- 分布式：CAP/一致性/分库分表`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [40, 61],
+                createdAt: Date.now() - 31 * 86400000,
+                updatedAt: Date.now() - 31 * 86400000
+            },
+            {
+                id: 1228,
+                title: '四级：信息安全工程师（科目 44）',
+                summary: '四级信息安全：架构、攻防、审计、合规治理。',
+                content: `# 四级信息安全工程师
+
+## 核心知识
+- 纵深防御/等保 2.0/ISO 27001
+- 高级攻防：渗透流程/Web 攻击
+- 防御体系：WAF/NDR/EDR/SOAR
+- 密码工程：国密/PKI/KMS
+- 应急响应与取证`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [40, 62],
+                createdAt: Date.now() - 30 * 86400000,
+                updatedAt: Date.now() - 30 * 86400000
+            },
+            {
+                id: 1229,
+                title: '四级：嵌入式系统开发工程师（科目 45）',
+                summary: '四级嵌入式工程师：ARM Cortex、RTOS、驱动、优化。',
+                content: `# 四级嵌入式工程师
+
+## 核心知识
+- ARM Cortex-M/A 系列
+- RTOS：FreeRTOS 多任务/信号量/队列
+- 驱动开发：GPIO/UART/SPI/I2C
+- 系统优化：中断/内存/低功耗`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [40, 63],
+                createdAt: Date.now() - 29 * 86400000,
+                updatedAt: Date.now() - 29 * 86400000
+            },
+            {
+                id: 1230,
+                title: '四级：Linux 应用与开发工程师（科目 46）',
+                summary: '四级 Linux 工程师：内核、驱动、调优、嵌入式 Linux。',
+                content: `# 四级 Linux 工程师
+
+## 核心知识
+- 内核机制：进程/内存/文件系统
+- 内核编程：字符设备驱动
+- 性能调优：调度/内存/IO
+- 嵌入式 Linux：Buildroot/Yocto/U-Boot`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [40, 64],
+                createdAt: Date.now() - 28 * 86400000,
+                updatedAt: Date.now() - 28 * 86400000
             }
         ],
         errorLogs: [

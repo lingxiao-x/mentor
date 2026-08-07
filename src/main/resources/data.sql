@@ -19,7 +19,19 @@ INSERT INTO tags (name) VALUES
 ('WPS文字'), ('WPS表格'), ('WPS演示'),
 ('快捷键'), ('格式设置'), ('函数公式'),
 -- 计算机等级考试
-('计算机一级'), ('计算机二级'),
+('计算机一级'), ('计算机二级'), ('计算机三级'), ('计算机四级'),
+-- 一级科目
+('一级WPS'), ('一级MS'), ('一级Photoshop'), ('一级AI'),
+-- 二级编程
+('二级C'), ('二级Java'), ('二级C++'), ('二级Web'), ('二级Python'),
+-- 二级数据库
+('二级Access'), ('二级MySQL'), ('二级openGauss'),
+-- 二级办公/辅助
+('二级办公'), ('二级CAD'),
+-- 三级科目
+('三级网络'), ('三级数据库'), ('三级信息安全'), ('三级嵌入式'), ('三级Linux'),
+-- 四级工程师
+('四级网络工程师'), ('四级数据库工程师'), ('四级信息安全工程师'), ('四级嵌入式工程师'), ('四级Linux工程师'),
 -- WPS 进阶
 ('长文档'), ('邮件合并'), ('数据透视表'), ('条件格式'),
 -- WPS 高级
@@ -214,7 +226,31 @@ INSERT INTO note_tags (note_id, tag_id) VALUES
 (25, 32), (25, 37),
 (26, 21), (26, 22), (26, 32),
 (27, 34), (27, 37),
-(28, 38), (28, 37);
+(28, 38), (28, 37),
+-- 计算机等级考试完整教学
+(29, 21), (29, 22), (29, 39), (29, 40),
+(30, 21), (30, 41), (30, 15), (30, 16), (30, 17),
+(31, 21), (31, 42),
+(32, 21), (32, 43),
+(33, 21), (33, 44),
+(34, 21), (34, 45),
+(35, 22), (35, 45),
+(36, 22), (36, 46),
+(37, 22), (37, 49),
+(38, 22), (38, 47), (38, 48),
+(39, 22), (39, 50), (39, 51), (39, 52),
+(40, 22), (40, 53), (40, 16), (40, 17),
+(41, 22), (41, 54),
+(42, 39), (42, 55),
+(43, 39), (43, 56),
+(44, 39), (44, 57),
+(45, 39), (45, 58),
+(46, 39), (46, 59),
+(47, 40), (47, 60),
+(48, 40), (48, 61),
+(49, 40), (49, 62),
+(50, 40), (50, 63),
+(51, 40), (51, 64);
 
 -- 初始踩坑记录
 INSERT INTO error_logs (title, error_message, description, solution, severity, note_id) VALUES
@@ -315,4 +351,115 @@ INSERT INTO error_logs (title, error_message, description, solution, severity, n
  '电脑感染勒索软件，文件被加密并要求支付比特币赎金',
  '勒索软件通过钓鱼邮件/漏洞利用传播，加密本地和网络共享磁盘上的所有文件。',
  '不要支付赎金（成功率低）；使用离线备份恢复；立即断网防止扩散；安装正版杀毒软件。',
- 'CRITICAL', 24);
+ 'CRITICAL', 24),
+
+-- ===== 计算机等级考试完整教学 =====
+('全国计算机等级考试全景指南（2024 版）',
+ 'NCRE 一至四级全部科目总览，选择最适合你的考试路线。',
+ '# 全国计算机等级考试（NCRE）全景指南\n\n## 考试级别与科目\n\n### 一级（90 分钟）\n\n| 科目 | 代码 | 说明 |\n|------|------|------|\n| 计算机基础及 WPS Office 应用 | 14 | 入门首选 |\n| 计算机基础及 MS Office 应用 | 15 | 微软办公 |\n| 计算机基础及 Photoshop 应用 | 16 | 图像处理 |\n| 网络安全素质教育 | 17 | 安全意识 |\n| 人工智能与大模型基础 | 18 | 新增科目 |\n\n### 二级（120 分钟）\n\n**程序设计类：**\n- C 语言 (24) / Java (28) / C++ (61) / Web (64) / Python (66)\n\n**数据库类：**\n- Access (29) / MySQL (63) / openGauss (68)\n\n**办公软件类：**\n- MS Office 高级应用 (65) / WPS Office 高级应用 (67)\n\n**辅助设计类：**\n- CAD 设计与综合应用 (69)\n\n### 三级（120 分钟）\n- 网络技术 (35) / 数据库技术 (36) / 信息安全技术 (38)\n- 嵌入式系统开发技术 (39) / Linux 应用与开发技术 (71)\n\n### 四级（90 分钟）\n- 网络工程师 (41) / 数据库工程师 (42) / 信息安全工程师 (44)\n- 嵌入式系统开发工程师 (45) / Linux 应用与开发工程师 (46)\n\n## 报考建议\n\n1. **零基础**：一级 WPS/Office → 二级 Python/Office\n2. **编程方向**：二级 C/Java/Python → 三级网络/数据库 → 四级工程师\n3. **办公方向**：一级 WPS → 二级 WPS 高级 → 三级信息安全\n4. **安全方向**：一级网安 → 三级信息安全 → 四级信息安全工程师',
+ 2, 'PUBLISHED', 9),
+
+('计算机一级：WPS Office 应用（科目 14）',
+ '一级 WPS 考试完整攻略：选择题+操作题全解析，附真题训练。',
+ '# 一级 WPS Office 应用\n\n## 考试结构（90 分钟）\n\n| 题型 | 分值 | 时间 |\n|------|------|------|\n| 选择题（公共+专业） | 20 分 | 约 10 分钟 |\n| WPS 文字操作 | 20 分 | 约 20 分钟 |\n| WPS 表格操作 | 20 分 | 约 25 分钟 |\n| WPS 演示操作 | 20 分 | 约 20 分钟 |\n| 综合应用 | 20 分 | 约 15 分钟 |\n\n## 选择题高频考点\n\n- 计算机硬件：CPU、内存、硬盘、外设\n- 计算机软件：操作系统、应用软件\n- 数制转换：二进制/十进制/十六进制\n- 字符编码：ASCII、Unicode、UTF-8\n- WPS 基础：三大组件、常用快捷键\n- 网络安全基础：病毒、防火墙、密码\n\n## 操作题评分标准\n\n- 按操作步骤给分，中间步骤错后面不扣分\n- 结果以「样张」文件对比判断\n- 格式要求严格：字体、字号、行距、对齐\n\n## 答题技巧\n\n1. 先做选择题（快速拿基础分）\n2. 操作题按顺序做，每做一题保存一次\n3. 遇到卡住的题目先跳过\n4. 最后 5 分钟检查文件是否都保存了',
+ 2, 'PUBLISHED', 9),
+
+('计算机一级：MS Office 应用（科目 15）',
+ '一级 MS Office 考试攻略，Word/Excel/PowerPoint 操作题全解析。',
+ '# 一级 MS Office 应用\n\n## 考试结构（90 分钟）\n\n- 选择题 20 分\n- Word 操作 20 分\n- Excel 操作 20 分\n- PowerPoint 操作 20 分\n- 综合应用 20 分\n\n## Word 高频操作\n\n| 操作 | 难度 | 分值 |\n|------|------|------|\n| 字体/段落格式 | ⭐ | 3-5 |\n| 项目符号与编号 | ⭐ | 3 |\n| 边框与底纹 | ⭐ | 3 |\n| 分栏/首字下沉 | ⭐⭐ | 4 |\n| 图文混排 | ⭐⭐ | 5 |\n| 页眉页脚 | ⭐⭐ | 5 |\n\n## Excel 高频操作\n\n- 公式函数：SUM / AVERAGE / MAX / MIN / COUNT\n- 条件格式：数据条、色阶\n- 数据筛选与排序\n- 数据透视表基础\n- 图表创建（柱形图/折线图/饼图）\n\n## PowerPoint 高频操作\n\n- 幻灯片版式与模板\n- 母版设计（统一字体/Logo）\n- 动画设置（进入/强调/退出）\n- 幻灯片切换效果\n- 超链接与动作设置',
+ 2, 'PUBLISHED', 9),
+
+('计算机一级：Photoshop 应用（科目 16）',
+ '一级 PS 考试攻略：选区、图层、滤镜、蒙版四大核心技能。',
+ '# 一级 Photoshop 应用\n\n## 考试结构（90 分钟）\n\n- 选择题 20 分\n- Photoshop 操作 80 分（5-6 道大题）\n\n## 四大核心技能\n\n### 1. 选区\n- 矩形/椭圆选框工具\n- 套索/磁性套索\n- 魔棒/快速选择\n- 选区编辑：羽化、变换、保存\n\n### 2. 图层\n- 图层创建/删除/复制\n- 图层样式：投影、描边、渐变叠加\n- 图层混合模式（正片叠底/滤色等）\n- 图层组\n\n### 3. 滤镜\n- 模糊：高斯模糊、动感模糊\n- 锐化：USM 锐化\n- 扭曲：波纹、旋转扭曲\n- 风格化：浮雕、查找边缘\n\n### 4. 蒙版\n- 快速蒙版模式\n- 矢量蒙版\n- 剪贴蒙版\n- 蒙版与选区转换\n\n## 高频操作题类型\n- 海报设计：背景+文字+图片合成\n- 图片修复：污点修复/仿制图章\n- 文字特效：火焰字、金属字\n- 图像合成：多图拼接+调色',
+ 2, 'PUBLISHED', 9),
+
+('计算机一级：人工智能与大模型基础（科目 18）',
+ '一级 AI 新科目：AI 基础概念、大模型原理、Prompt 技巧与应用实践。',
+ '# 一级人工智能与大模型基础\n\n## 考试结构（90 分钟）\n\n- 选择题 30 分\n- 操作/应用题 70 分\n\n## 核心知识模块\n\n### AI 基础概念\n- 人工智能发展历程（图灵测试、专家系统、深度学习）\n- AI 分类：弱 AI / 强 AI / 通用 AI\n- 机器学习 vs 深度学习 vs 大模型\n\n### 大模型基础\n- Transformer 架构简介\n- Prompt Engineering 基础技巧\n- 常见大模型：GPT、文心一言、通义、Llama\n- 大模型能力边界\n\n### AI 应用实践\n- 文本生成与摘要\n- 图像生成（文生图）\n- 语音识别与合成\n- AI 办公场景（文档/表格/演示）\n\n### 伦理与安全\n- AI 偏见与公平\n- 深度伪造识别\n- AI 伦理规范\n- 中国 AI 治理框架\n\n## 高频考点\n\n1. 图灵测试的提出年份与意义\n2. Transformer 的核心创新\n3. Prompt 编写的基本原则\n4. 大模型的幻觉问题\n5. AI 生成内容的版权归属',
+ 2, 'PUBLISHED', 9),
+
+('计算机二级：C 语言程序设计（科目 24）',
+ '二级 C 语言考试攻略：语法重点、编程题模板、常见算法。',
+ '# 二级 C 语言程序设计\n\n## 考试结构（120 分钟）\n\n| 题型 | 分值 | 题量 |\n|------|------|------|\n| 选择题 | 40 分 | 20 题 |\n| 程序填空题 | 18 分 | 2 题 |\n| 程序改错题 | 18 分 | 2 题 |\n| 程序设计题 | 24 分 | 1 题 |\n\n## 核心考点\n\n### 数据类型与运算\n- 基本类型：int / float / char / double\n- 运算符：算术/赋值/关系/逻辑\n- 类型转换（自动/强制）\n\n### 控制结构\n- if/else/switch-case\n- for/while/do-while\n- break/continue\n\n### 数组与字符串\n- 一维/二维数组\n- 字符串操作（strlen/strcpy/strcmp）\n- 数组遍历与排序\n\n### 函数与指针\n- 函数定义与调用\n- 参数传递（值传递/地址传递）\n- 指针基本操作\n- 指针与数组\n\n## 高频算法\n```c\n// 冒泡排序\nvoid bubbleSort(int arr[], int n) {\n    for(int i=0; i<n-1; i++)\n        for(int j=0; j<n-i-1; j++)\n            if(arr[j]>arr[j+1]) {\n                int t=arr[j]; arr[j]=arr[j+1]; arr[j+1]=t;\n            }\n}\n\n// 二分查找\nint binarySearch(int arr[], int n, int key) {\n    int l=0, r=n-1;\n    while(l<=r) {\n        int m=(l+r)/2;\n        if(arr[m]==key) return m;\n        else if(arr[m]<key) l=m+1;\n        else r=m-1;\n    }\n    return -1;\n}\n```',
+ 3, 'PUBLISHED', 9),
+
+('计算机二级：Java 语言程序设计（科目 28）',
+ '二级 Java 考试攻略：面向对象、集合框架、异常处理、编程题模板。',
+ '# 二级 Java 语言程序设计\n\n## 考试结构（120 分钟）\n\n| 题型 | 分值 | 题量 |\n|------|------|------|\n| 选择题 | 40 分 | 20 题 |\n| 基本操作题 | 18 分 | 3 题 |\n| 简单应用题 | 24 分 | 2 题 |\n| 综合应用题 | 18 分 | 1 题 |\n\n## 核心考点\n\n### 基础语法\n- 数据类型、运算符、控制语句\n- 数组与字符串\n- 输入输出（Scanner/System.out）\n\n### 面向对象\n- 类与对象、构造方法\n- 继承（extends）、多态\n- 接口（implements）、抽象类\n- 访问修饰符（public/private/protected/default）\n\n### 集合框架\n- ArrayList / LinkedList\n- HashMap / HashSet\n- Iterator 遍历\n\n### 异常处理\n- try-catch-finally\n- throws / throw\n- 常见异常类型\n\n## 编程题模板\n```java\n// 文件读写\nimport java.io.*;\npublic class FileDemo {\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new FileReader(\"input.txt\"));\n        String line;\n        while((line=br.readLine())!=null) {\n            // 处理每一行\n        }\n        br.close();\n    }\n}\n\n// 集合排序\nList<Integer> list = new ArrayList<>();\nCollections.sort(list);\n```',
+ 3, 'PUBLISHED', 9),
+
+('计算机二级：Python 语言程序设计（科目 66）',
+ '二级 Python 考试攻略：基础语法、数据结构、面向对象、文件操作与真题模板。',
+ '# 二级 Python 语言程序设计\n\n## 考试结构（120 分钟）\n\n| 题型 | 分值 | 题量 |\n|------|------|------|\n| 选择题 | 40 分 | 20 题 |\n| 基本编程题 | 18 分 | 3 题 |\n| 简单应用题 | 24 分 | 2 题 |\n| 综合应用题 | 18 分 | 1 题 |\n\n## 核心考点\n\n### 数据类型\n- 数字、字符串、列表、元组、字典、集合\n- 类型转换、序列操作\n\n### 控制结构\n- if/elif/else\n- for/while\n- break/continue/else\n\n### 函数与模块\n- def 定义函数\n- 参数类型（默认/关键字/可变）\n- lambda 匿名函数\n- import 模块\n\n### 文件与异常\n- open() 读写文件\n- with 语句\n- try/except/else/finally\n\n## 高频代码模板\n```python\n# 文件读写\nwith open('data.txt', 'r', encoding='utf-8') as f:\n    lines = f.readlines()\n\nwith open('output.txt', 'w', encoding='utf-8') as f:\n    f.write('hello')\n\n# 数据处理\nstudents = [\n    {'name': '张三', 'score': 85},\n    {'name': '李四', 'score': 92}\n]\npassed = [s for s in students if s['score'] >= 60]\npassed.sort(key=lambda x: x['score'], reverse=True)\n\n# CSV 读写\nimport csv\nwith open('data.csv', 'r') as f:\n    reader = csv.DictReader(f)\n    for row in reader:\n        print(row)\n```',
+ 3, 'PUBLISHED', 9),
+
+('计算机二级：C++/Web 程序设计（科目 61/64）',
+ '二级 C++ 与 Web 程序设计考试要点与模板。',
+ '# 二级 C++ / Web 程序设计\n\n## C++ 程序设计（科目 61）\n\n### 核心考点\n- 类与对象、构造/析构函数\n- 继承与多态（virtual 函数）\n- 运算符重载\n- 模板（函数模板/类模板）\n- STL 容器（vector/map/string）\n- 智能指针（unique_ptr/shared_ptr）\n\n### 高频代码\n```cpp\n#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\n// 类与继承\nclass Shape {\npublic:\n    virtual double area() const = 0;\n    virtual ~Shape() {}\n};\n\nclass Circle : public Shape {\n    double r;\npublic:\n    Circle(double radius) : r(radius) {}\n    double area() const override { return 3.14159 * r * r; }\n};\n\n// STL 使用\nint main() {\n    vector<int> v = {3,1,4,1,5,9};\n    sort(v.begin(), v.end());\n    for(auto x : v) cout << x << \" \";\n}\n```\n\n## Web 程序设计（科目 64）\n\n### 核心考点\n- HTML5：语义标签、表单、Canvas\n- CSS3：选择器、盒模型、Flex/Grid、动画\n- JavaScript：DOM/BOM、事件、异步编程\n- AJAX / Fetch API\n- jQuery / Bootstrap 框架\n\n### 高频操作\n```javascript\n// DOM 操作\ndocument.getElementById('btn').addEventListener('click', function() {\n    fetch('/api/data')\n        .then(res => res.json())\n        .then(data => console.log(data));\n});\n\n// AJAX\n$.ajax({\n    url: '/api/submit',\n    method: 'POST',\n    data: JSON.stringify({name: 'test'}),\n    success: function(res) { alert('成功'); }\n});\n```',
+ 3, 'PUBLISHED', 9),
+
+('计算机二级：数据库类（Access/MySQL/openGauss）',
+ '二级数据库三科考试要点对比与 SQL 实战技巧。',
+ '# 二级数据库程序设计\n\n## 三科对比\n\n| 科目 | 数据库 | 难度 | 应用场景 |\n|------|--------|------|----------|\n| 29 Access | Microsoft Access | ⭐⭐ | 小型桌面应用 |\n| 63 MySQL | MySQL 8.x | ⭐⭐⭐ | Web 应用后端 |\n| 68 openGauss | openGauss | ⭐⭐⭐ | 国产数据库替代 |\n\n## 必考 SQL 语句\n\n### 查询\n```sql\n-- 基础查询\nSELECT id, name, score FROM students WHERE score >= 60;\n\n-- 聚合查询\nSELECT dept, AVG(salary) AS avg_sal FROM employees GROUP BY dept HAVING AVG(salary) > 5000;\n\n-- 多表连接\nSELECT s.name, c.course_name FROM students s\nINNER JOIN sc ON s.id = sc.student_id\nINNER JOIN courses c ON sc.course_id = c.id;\n\n-- 子查询\nSELECT * FROM students WHERE id IN (SELECT student_id FROM sc WHERE course_id = 1);\n\n-- 排序与分页\nSELECT * FROM orders ORDER BY create_time DESC LIMIT 10 OFFSET 20;\n```\n\n### 增删改\n```sql\nINSERT INTO students(name, age, dept) VALUES('张三', 20, 'CS');\nUPDATE students SET age = 21 WHERE name = '张三';\nDELETE FROM students WHERE age < 18;\n```\n\n## 数据库设计\n- 三范式（1NF/2NF/3NF）\n- E-R 图设计\n- 主键/外键/索引\n- 事务控制（ACID）',
+ 3, 'PUBLISHED', 9),
+
+('计算机二级：办公软件高级应用（MS/WPS）',
+ '二级 MS/WPS Office 高级应用考试要点：长文档、数据分析、演示设计。',
+ '# 二级办公软件高级应用\n\n## 考试结构（120 分钟）\n\n### MS Office 高级应用（科目 65）\n- Word 长文档（30 分）：样式/目录/交叉引用\n- Excel 数据分析（30 分）：函数/透视表/图表\n- PPT 综合设计（20 分）：母版/动画/整合\n- 选择题（20 分）\n\n### WPS Office 高级应用（科目 67）\n- 同 MS 结构，WPS 操作环境\n\n## Word 长文档考点\n- 多级标题样式设置\n- 自动生成目录\n- 页眉页脚（奇偶页不同）\n- 分节控制\n- 交叉引用\n- 邮件合并\n\n## Excel 数据分析考点\n- 高级函数：IFS / SUMIFS / COUNTIFS\n- 查找引用：VLOOKUP / INDEX+MATCH\n- 数据透视表：创建/刷新/切片器\n- 条件格式：公式规则\n- 数据验证：下拉菜单\n- 宏的录制与编辑\n\n## PPT 综合设计考点\n- 母版修改\n- 版式设计\n- 动画路径与顺序\n- 图表插入与美化\n- 超链接与触发器',
+ 3, 'PUBLISHED', 9),
+
+('计算机二级：CAD 设计与综合应用（科目 69）',
+ '二级 CAD 考试要点：绘图命令、编辑命令、标注与打印。',
+ '# 二级 CAD 设计与综合应用\n\n## 考试结构（120 分钟）\n\n- 选择题 20 分\n- 操作题 80 分（4-5 道大题）\n\n## 核心命令\n\n### 绘图命令\n| 命令 | 缩写 | 用途 |\n|------|------|------|\n| Line | L | 直线 |\n| Circle | C | 圆 |\n| Rectangle | REC | 矩形 |\n| Polyline | PL | 多段线 |\n| Arc | A | 圆弧 |\n| Hatch | H | 填充 |\n| Text | T | 文字 |\n\n### 编辑命令\n| 命令 | 缩写 | 用途 |\n|------|------|------|\n| Copy | CO | 复制 |\n| Move | M | 移动 |\n| Rotate | RO | 旋转 |\n| Scale | SC | 缩放 |\n| Mirror | MI | 镜像 |\n| Array | AR | 阵列 |\n| Trim | TR | 修剪 |\n| Extend | EX | 延伸 |\n\n### 标注命令\n- 线性标注（DIMLINEAR）\n- 对齐标注（DIMALIGNED）\n- 半径标注（DIMRADIUS）\n- 角度标注（DIMANGULAR）\n- 标注样式设置\n\n## 高频操作题\n- 绘制零件图（含尺寸标注）\n- 绘制建筑平面图\n- 图层管理与设置\n- 块的创建与插入',
+ 3, 'PUBLISHED', 9),
+
+('计算机三级：网络技术（科目 35）',
+ '三级网络技术考试要点：OSI/TCP-IP、路由交换、网络安全、无线网络。',
+ '# 三级网络技术\n\n## 考试结构（120 分钟）\n\n| 题型 | 分值 |\n|------|------|\n| 选择题 | 40 分（20 题） |\n| 填空题 | 40 分 |\n| 应用题（网络配置） | 20 分 |\n\n## 核心知识\n\n### OSI 七层模型\n| 层 | 协议 | 设备 |\n|----|------|------|\n| 应用层 | HTTP/FTP/DNS/SMTP | — |\n| 表示层 | SSL/TLS | — |\n| 会话层 | RPC | — |\n| 传输层 | TCP/UDP | — |\n| 网络层 | IP/ICMP/ARP | 路由器 |\n| 数据链路层 | Ethernet/VLAN | 交换机 |\n| 物理层 | — | 中继器/集线器 |\n\n### IP 地址与子网\n```\nCIDR 表示：192.168.1.0/24\n子网掩码：255.255.255.0\n可用主机：254 个\n\n计算子网：\n1. 网络位 = /24 → 24 位\n2. 主机位 = 32-24 = 8 位\n3. 子网数 = 2^(借用的位数)\n4. 每个子网主机数 = 2^(剩余主机位) - 2\n```\n\n### 路由协议\n- RIP：距离向量，跳数限制 15\n- OSPF：链路状态，区域划分\n- BGP：路径向量，AS 间路由\n\n### 网络安全\n- 防火墙：包过滤/应用层代理\n- IDS/IPS：入侵检测与防御\n- VPN：IPSec / SSL VPN\n\n## 高频应用题\n- 交换机 VLAN 配置\n- 路由器静态路由/RIP 配置\n- DHCP/DNS 服务器配置\n- ACL 访问控制列表',
+ 3, 'PUBLISHED', 9),
+
+('计算机三级：数据库技术（科目 36）',
+ '三级数据库技术考试要点：SQL 高级、存储过程、触发器、数据库设计与优化。',
+ '# 三级数据库技术\n\n## 考试结构（120 分钟）\n\n| 题型 | 分值 |\n|------|------|\n| 选择题 | 40 分（20 题） |\n| 填空题 | 30 分 |\n| 设计题 | 30 分 |\n\n## 核心知识\n\n### SQL 高级\n```sql\n-- 窗口函数\nSELECT name, dept,\n    ROW_NUMBER() OVER(PARTITION BY dept ORDER BY score DESC) AS rank_num\nFROM students;\n\n-- CTE 递归\nWITH RECURSIVE staff AS (\n    SELECT id, name, manager_id FROM employees WHERE id = 1\n    UNION ALL\n    SELECT e.id, e.name, e.manager_id FROM employees e\n    INNER JOIN staff s ON e.manager_id = s.id\n) SELECT * FROM staff;\n\n-- 全文索引\nSELECT * FROM articles WHERE MATCH(content) AGAINST('数据库');\n```\n\n### 存储过程与触发器\n```sql\n-- 存储过程\nDELIMITER //\nCREATE PROCEDURE transfer(IN from_id INT, IN to_id INT, IN amt DECIMAL(10,2))\nBEGIN\n    DECLARE EXIT HANDLER FOR SQLEXCEPTION\n    BEGIN ROLLBACK; END;\n    START TRANSACTION;\n    UPDATE accounts SET balance = balance - amt WHERE id = from_id;\n    UPDATE accounts SET balance = balance + amt WHERE id = to_id;\n    COMMIT;\nEND //\n\n-- 触发器\nCREATE TRIGGER audit_log AFTER UPDATE ON accounts\nFOR EACH ROW\nINSERT INTO log(user_id, action, time) VALUES(NEW.id, 'UPDATE', NOW());\n```\n\n### 数据库设计\n- E-R 模型转换\n- 三范式与反范式\n- 索引类型（B+树/哈希/全文）\n- 事务隔离级别\n- 锁机制（行锁/表锁/意向锁）',
+ 3, 'PUBLISHED', 9),
+
+('计算机三级：信息安全技术（科目 38）',
+ '三级信息安全技术考试要点：加密算法、认证授权、安全协议、渗透测试与法规。',
+ '# 三级信息安全技术\n\n## 考试结构（120 分钟）\n\n| 题型 | 分值 |\n|------|------|\n| 选择题 | 40 分（20 题） |\n| 填空题 | 30 分 |\n| 应用题 | 30 分 |\n\n## 核心知识\n\n### 加密体系\n\n| 类型 | 算法 | 密钥长度 | 用途 |\n|------|------|----------|------|\n| 对称加密 | AES | 128/192/256 | 数据加密 |\n| 对称加密 | DES | 56 | 已过时 |\n| 非对称加密 | RSA | 1024-4096 | 数字签名/密钥交换 |\n| 哈希算法 | SHA-256 | 256 | 完整性校验 |\n| 哈希算法 | MD5 | 128 | 已不安全 |\n\n### 数字签名流程\n```\n1. 发送方：哈希原文 → 私钥加密 → 数字签名\n2. 接收方：公钥解密 → 哈希原文 → 比对哈希值\n```\n\n### 安全协议\n- SSL/TLS：HTTPS 加密\n- SET：安全电子交易\n- S/MIME：安全邮件\n- IPsec：网络层加密\n\n### 身份认证\n- 口令认证、令牌认证、生物识别\n- Kerberos 协议\n- 数字证书与 PKI\n\n### 渗透测试\n- 信息收集：端口扫描（Nmap）\n- 漏洞扫描：Nessus/OpenVAS\n- SQL 注入、XSS、CSRF\n- 提权与后渗透\n\n### 法律法规\n- 《网络安全法》核心条款\n- 《密码法》商用密码管理\n- 关键信息基础设施保护',
+ 3, 'PUBLISHED', 9),
+
+('计算机三级：嵌入式系统开发技术（科目 39）',
+ '三级嵌入式考试要点：ARM 架构、嵌入式 OS、硬件接口、RTOS 编程。',
+ '# 三级嵌入式系统开发技术\n\n## 考试结构（120 分钟）\n\n- 选择题 40 分\n- 填空题 30 分\n- 应用题 30 分\n\n## 核心知识\n\n### ARM 处理器\n- ARMv7/ARMv8 架构\n- 寄存器组织（R0-R15）\n- 指令集（Thumb/ARM）\n- 异常与中断处理\n\n### 硬件接口\n| 接口 | 用途 | 速率 |\n|------|------|------|\n| UART | 串口通信 | 115200bps |\n| SPI | 高速串行 | MHz 级 |\n| I2C | 多设备总线 | 100/400kHz |\n| GPIO | 通用 IO | — |\n| PWM | 脉宽调制 | — |\n| ADC | 模数转换 | — |\n\n### 嵌入式 OS\n- FreeRTOS：任务调度、信号量、消息队列\n- 嵌入式 Linux：驱动开发、设备模型\n- μC/OS：信号量、邮箱\n\n### 开发工具链\n- Keil MDK / IAR\n- GCC 交叉编译\n- OpenOCD 调试\n\n## 高频代码\n```c\n// FreeRTOS 任务创建\nxTaskCreate(vTaskHandler, \"Task1\", configMINIMAL_STACK_SIZE, NULL, tskIDLE_PRIORITY+1, NULL);\nvTaskStartScheduler();\n\n// UART 初始化\nUART0->UCR |= UCR_UARTEN;\nUART0->UIBRD = 115200;\nUART0->UILCR = UILCR_WLEN8 | UILCR_FEN;\n```',
+ 3, 'PUBLISHED', 9),
+
+('计算机三级：Linux 应用与开发技术（科目 71）',
+ '三级 Linux 考试要点：Shell 编程、系统管理、网络服务、C 语言开发。',
+ '# 三级 Linux 应用与开发技术\n\n## 考试结构（120 分钟）\n\n- 选择题 40 分\n- 填空题 30 分\n- 应用题 30 分\n\n## 核心知识\n\n### Shell 编程\n```bash\n#!/bin/bash\n# 系统信息脚本\necho \"=== 系统信息 ===\"\nuname -a\necho \"内存:\"\nfree -h\necho \"磁盘:\"\ndf -h\n\n# 循环与条件\nfor file in *.txt; do\n    if [ -f \"$file\" ]; then\n        wc -l \"$file\"\n    fi\ndone\n\n# 函数\ngreet() {\n    echo \"Hello, $1!\"\n}\ngreet \"World\"\n```\n\n### 系统管理\n- 用户/组管理：useradd / usermod / userdel\n- 权限：chmod / chown / umask\n- 进程：ps / top / kill / nice\n- 服务：systemctl / service\n- 日志：journalctl / dmesg\n\n### 网络服务\n- DHCP 服务器配置\n- DNS（BIND）配置\n- Web 服务器（Apache/Nginx）\n- 文件服务（Samba/NFS）\n- 防火墙（iptables/firewalld）\n\n### C 语言开发\n```c\n#include <stdio.h>\n#include <stdlib.h>\nint main(int argc, char *argv[]) {\n    FILE *fp = fopen(argv[1], \"r\");\n    if (!fp) { perror(\"fopen\"); exit(1); }\n    char buf[256];\n    while(fgets(buf, sizeof(buf), fp))\n        fputs(buf, stdout);\n    fclose(fp);\n    return 0;\n}\n```',
+ 3, 'PUBLISHED', 9),
+
+('计算机四级：网络工程师（科目 41）',
+ '四级网络工程师考试要点：网络架构、路由交换配置、QoS、SDN 与实战案例。',
+ '# 四级网络工程师\n\n## 考试结构（90 分钟）\n\n- 选择题 40 分（40 题）\n- 应用题 60 分（3-4 大题）\n\n## 核心知识\n\n### 网络架构设计\n- 分层模型（核心层/汇聚层/接入层）\n- 园区网络设计\n- 数据中心网络\n- IPv4/IPv6 双栈\n\n### 路由交换高级配置\n```bash\n# OSPF 多区域\nrouter ospf 1\n router-id 1.1.1.1\n network 192.168.1.0 0.0.0.255 area 0\n network 10.1.0.0 0.0.255.255 area 1\n\n# BGP 配置\nrouter bgp 65001\n neighbor 10.0.0.1 remote-as 65002\n neighbor 10.0.0.1 activate\n\n# VLAN 与 TRUNK\ninterface Gig0/0/1\n switchport mode trunk\n switchport trunk allowed vlan 10,20\n\n# STP 配置\nspanning-tree mode rapid-pvst\nspanning-tree vlan 10 priority 4096\n```\n\n### QoS 与流量工程\n- 分类与标记（DSCP/802.1p）\n- 队列调度（CQ/WFQ/LLQ）\n- 流量整形与 policing\n- SLA 与 NQA\n\n### 网络安全\n- VPN 站点-to-站点 / 远程接入\n- 防火墙策略设计\n- 入侵防御系统（IPS）\n- 网络审计与监控',
+ 3, 'PUBLISHED', 9),
+
+('计算机四级：数据库工程师（科目 42）',
+ '四级数据库工程师考试要点：数据库架构、性能优化、故障恢复、分布式与云数据库。',
+ '# 四级数据库工程师\n\n## 考试结构（90 分钟）\n\n- 选择题 40 分\n- 应用题 60 分\n\n## 核心知识\n\n### 数据库架构\n- 单机 / 主从 / 集群 / 分布式\n- Shared-Nothing / Shared-Everything\n- NewSQL / NoSQL 分类\n\n### 性能优化\n```sql\n-- 执行计划分析\nEXPLAIN SELECT * FROM orders WHERE user_id = 1;\n\n-- 索引优化\nCREATE INDEX idx_user_time ON orders(user_id, create_time);\n\n-- 查询重写\n-- 避免 SELECT *\n-- 使用覆盖索引\n-- 拆分大查询\n-- 读写分离\n```\n\n### 故障恢复\n- REDO / UNDO 日志\n- 检查点技术\n- 介质恢复 / 实例恢复\n- 备份策略（全量/增量/日志）\n\n### 分布式数据库\n- 分库分表（水平/垂直拆分）\n- 一致性协议（2PC/3PC/Paxos/Raft）\n- CAP 定理与 BASE 理论\n- 分布式事务（Seata/TCC）\n\n### 云数据库\n- RDS：托管关系型\n- DynamoDB：键值存储\n- BigQuery：分析型\n- MongoDB：文档型\n\n### 数据治理\n- 数据质量管理\n- 数据血缘与元数据\n- 数据安全与隐私计算',
+ 3, 'PUBLISHED', 9),
+
+('计算机四级：信息安全工程师（科目 44）',
+ '四级信息安全工程师考试要点：安全体系架构、攻防技术、安全审计、合规与治理。',
+ '# 四级信息安全工程师\n\n## 考试结构（90 分钟）\n\n- 选择题 40 分\n- 应用题 60 分\n\n## 核心知识\n\n### 安全体系架构\n- 纵深防御模型\n- 安全域划分\n- 安全生命周期\n- ISO 27001 / 等保 2.0\n\n### 高级攻防技术\n\n#### 攻击面\n```\n- Web 渗透：SQL 注入/XSS/CSRF/SSRF/文件上传\n- 渗透流程：信息收集→漏洞扫描→漏洞利用→权限提升→后渗透\n- 常用工具：Nmap/Metasploit/Burp Suite/sqlmap\n```\n\n#### 防御体系\n- WAF：Web 应用防火墙\n- NDR：网络检测与响应\n- EDR：端点检测与响应\n- SOAR：安全编排自动化\n\n### 密码工程\n- 国密算法：SM2/SM3/SM4\n- PKI 体系建设\n- 电子签名与 timestamp\n- 密钥管理系统（KMS）\n\n### 安全审计\n- 日志收集与分析（ELK/Splunk）\n- 行为分析与 UEBA\n- 合规审计（等保/ISO 27001/SOC2）\n- 风险评估与量化\n\n### 应急响应\n- NIST 事件响应框架\n- 数字取证与固定证据\n- 攻击溯源与分析\n- 报告撰写与改进建议',
+ 3, 'PUBLISHED', 9),
+
+('计算机四级：嵌入式系统开发工程师（科目 45）',
+ '四级嵌入式工程师考试要点：ARM Cortex-M/R、RTOS、驱动开发、系统优化。',
+ '# 四级嵌入式系统开发工程师\n\n## 考试结构（90 分钟）\n\n- 选择题 40 分\n- 应用题 60 分\n\n## 核心知识\n\n### ARM 处理器\n- Cortex-M 系列（微控制器）vs Cortex-A 系列（应用处理器）\n- ARMv7-M / ARMv8-M 架构\n- Thumb-2 指令集\n- 异常向量表与中断优先级\n\n### RTOS 实战\n```c\n// FreeRTOS 多任务\nxTaskCreate(sensorTask, \"Sensor\", 256, NULL, 1, NULL);\nxTaskCreate(controlTask, \"Control\", 512, NULL, 2, NULL);\nvTaskStartScheduler();\n\n// 信号量同步\nsemaphore = xSemaphoreCreateBinary();\nxSemaphoreTake(semaphore, portMAX_DELAY);\n// ... 临界区 ...\nxSemaphoreGive(semaphore);\n\n// 消息队列\nqueue = xQueueCreate(10, sizeof(uint32_t));\nxQueueSend(queue, &data, 0);\nxQueueReceive(queue, &data, portMAX_DELAY);\n```\n\n### 驱动开发\n- GPIO 驱动：配置/读写/中断\n- UART 驱动：Polling/Interrupt/DMA\n- SPI/I2C 驱动\n- 定时器/PWM 驱动\n\n### 系统优化\n- 中断优先级配置\n- 内存优化（堆/栈管理）\n- 低功耗设计（睡眠/停机模式）\n- 实时性分析',
+ 3, 'PUBLISHED', 9),
+
+('计算机四级：Linux 应用与开发工程师（科目 46）',
+ '四级 Linux 工程师考试要点：内核机制、驱动开发、性能调优、嵌入式 Linux。',
+ '# 四级 Linux 应用与开发工程师\n\n## 考试结构（90 分钟）\n\n- 选择题 40 分\n- 应用题 60 分\n\n## 核心知识\n\n### Linux 内核基础\n- 进程/线程/调度器\n- 内存管理（页/段/虚拟内存）\n- 文件系统（ext4/btrfs/zfs）\n- 中断与异常\n\n### 内核编程\n```c\n// 字符设备驱动\n#include <linux/module.h>\n#include <linux/fs.h>\n\nstatic int my_open(struct inode *inode, struct file *filp) {\n    printk(\"Device opened\\n\");\n    return 0;\n}\n\nstatic ssize_t my_read(struct file *filp, char __user *buf, size_t count, loff_t *offset) {\n    // 实现 read 操作\n    return count;\n}\n\nstatic const struct file_operations my_fops = {\n    .open = my_open,\n    .read = my_read,\n};\n\nmodule_init(my_init);\nmodule_exit(my_exit);\nMODULE_LICENSE(\"GPL\");\n```\n\n### 性能调优\n- CPU 调度与亲和性\n- 内存分配器（SLAB/SLUB）\n- IO 调度（CFQ/Deadline/NOOP）\n- perf / strace / vmstat 工具\n\n### 嵌入式 Linux\n- Buildroot / Yocto 构建系统\n- U-Boot / GRUB 引导\n- Device Tree 配置\n- 根文件系统制作',
+ 3, 'PUBLISHED', 9);
