@@ -27,3 +27,6 @@ application-local.yml
 data/
 *.mv.db
 *.trace.db
+
+# === Trae 临时文件 ===
+.trae-html-share-packages/

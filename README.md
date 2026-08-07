@@ -6,25 +6,27 @@
 
 ## 🚀 快速开始
 
-### 📱 移动端（推荐，零安装）
+### 🌐 在线体验（GitHub Pages，推荐）
 
-👉 **[点击在线体验](https://lingxiao-x.github.io/mentor/mobile/)** 👈
+👉 **[https://lingxiao-x.github.io/mentor/](https://lingxiao-x.github.io/mentor/)** 👈
 
-直接在浏览器打开，数据保存在本地，支持 JSON 导入导出。
+- 电脑端 / 手机端浏览器直接打开
+- 数据保存在浏览器本地（localStorage）
+- 支持 JSON 导入导出备份
 
-### 💻 PC 端（本地运行）
+### 💻 本地运行
 
 ```bash
 git clone https://github.com/lingxiao-x/mentor.git
 cd mentor
-mvn spring-boot:run
+python3 -m http.server 8080
 ```
 
 启动后访问：👉 **[http://localhost:8080](http://localhost:8080)** 👈
 
 ---
 
-## 📱 移动端使用指南
+## 📱 使用指南
 
 ### 添加到主屏幕
 
@@ -44,14 +46,20 @@ mvn spring-boot:run
 
 ```
 mentor/
-├── mobile/              # 📱 移动端（推荐）
-│   ├── index.html       # SPA 入口
-│   ├── css/app.css      # 移动端样式
-│   └── js/              # 应用逻辑 + 数据存储
-├── src/main/
-│   ├── java/.../        # Java 后端代码
-│   └── resources/       # 配置、模板、数据
-├── pom.xml              # Maven 配置
+├── index.html           # 🌐 主入口（响应式，桌面+移动）
+├── css/app.css          # 应用样式（含响应式布局）
+├── js/
+│   ├── store.js         # 数据存储（localStorage + 默认数据）
+│   └── app.js           # 应用逻辑（SPA 路由 + 渲染）
+├── mobile/              # 📱 移动端独立版本
+│   ├── index.html       
+│   ├── css/app.css      
+│   └── js/              
+├── src/main/            # Java 后端（可选，本地开发用）
+│   ├── java/.../        
+│   └── resources/       
+├── .github/workflows/   # GitHub Pages 自动部署
+├── pom.xml              
 └── README.md
 ```
 
@@ -173,8 +181,26 @@ mentor/
 
 | 端 | 技术 |
 |----|------|
-| 移动端 | 原生 JS + localStorage + GitHub Pages |
-| 桌面端 | Java 17 + Spring Boot 3.2 + H2 + Thymeleaf |
+| 前端（主） | 原生 HTML/CSS/JS + localStorage + GitHub Pages |
+| 前端（移动） | 同上，独立版本在 `mobile/` 目录 |
+| 后端（可选） | Java 17 + Spring Boot 3.2 + H2 + Thymeleaf |
+
+---
+
+## 🚢 GitHub Pages 部署
+
+### 自动部署（推荐）
+
+项目已包含 GitHub Actions 工作流（`.github/workflows/deploy.yml`），push 到 `main` 分支后自动部署。
+
+**设置步骤：**
+1. 仓库 Settings → Pages → Source 选择 "GitHub Actions"
+2. 推送到 `main` 分支即自动部署
+
+### 手动部署
+
+将以下文件推送到 GitHub 仓库根目录即可：
+- `index.html`、`css/`、`js/`、`404.html`、`.nojekyll`
 
 ---
 

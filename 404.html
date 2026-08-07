@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>页面未找到 - Mentor</title>
+    <script>
+        // GitHub Pages SPA 回退：重定向到首页
+        var path = window.location.pathname + window.location.search + window.location.hash;
+        // 保存原路径供将来使用
+        sessionStorage.setItem('mentor_redirect', path);
+        window.location.replace('/');
+    </script>
+</head>
+<body>
+    <p>正在跳转...</p>
+</body>
+</html>
