@@ -33,7 +33,18 @@ const Store = {
             { id: 17, name: 'WPS演示' },
             { id: 18, name: '快捷键' },
             { id: 19, name: '格式设置' },
-            { id: 20, name: '函数公式' }
+            { id: 20, name: '函数公式' },
+            { id: 21, name: '计算机一级' },
+            { id: 22, name: '计算机二级' },
+            { id: 23, name: '长文档' },
+            { id: 24, name: '邮件合并' },
+            { id: 25, name: '数据透视表' },
+            { id: 26, name: '条件格式' },
+            { id: 27, name: '宏与VBA' },
+            { id: 28, name: '数组公式' },
+            { id: 29, name: '协同办公' },
+            { id: 30, name: '云文档' },
+            { id: 31, name: '高级函数' }
         ],
         notes: [
             {
@@ -475,6 +486,307 @@ df.to_csv("output.csv", index=False)
                 tagIds: [18],
                 createdAt: Date.now() - 6 * 86400000,
                 updatedAt: Date.now() - 6 * 86400000
+            },
+            {
+                id: 1106,
+                title: '全国计算机一级 MS Office 冲刺（WPS 版）',
+                summary: '覆盖一级考试大纲：基础概念、WPS 文字、WPS 表格、WPS 演示四大模块重点。',
+                content: `# 全国计算机一级 MS Office 冲刺
+
+## 考试结构
+
+| 模块 | 分值 | 重点 |
+|------|------|------|
+| 选择题 | 20 分 | 计算机基础、WPS 常识 |
+| WPS 文字 | 20 分 | 排版、样式、图文混排 |
+| WPS 表格 | 20 分 | 公式函数、数据处理 |
+| WPS 演示 | 20 分 | 母版、动画、放映 |
+
+## 高频考点
+
+- **文字**：样式套用、多级列表、页眉页脚
+- **表格**：公式计算（SUM/AVERAGE/VLOOKUP）
+- **演示**：模板应用、母版修改、动画顺序`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 7,
+                tagIds: [21, 15, 16, 17],
+                createdAt: Date.now() - 20 * 86400000,
+                updatedAt: Date.now() - 20 * 86400000
+            },
+            {
+                id: 1107,
+                title: '全国计算机二级 WPS 高级应用冲刺',
+                summary: '聚焦二级考试核心难点：长文档、数据透视表、宏、高级函数。',
+                content: `# 全国计算机二级 WPS 高级应用
+
+## 考试结构
+
+| 题型 | 分值 | 时间 |
+|------|------|------|
+| 选择题 | 20 分 | 20 分钟 |
+| 文字长文档 | 30 分 | 40 分钟 |
+| 表格数据分析 | 30 分 | 40 分钟 |
+| 演示综合 | 20 分 | 30 分钟 |
+
+## 核心难点
+
+- 长文档：多级标题、自动目录、交叉引用
+- 数据透视表：多字段布局、切片器
+- 高级函数：SUMIFS / VLOOKUP / SUMPRODUCT
+- 宏：录制与 VBA 编辑`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 7,
+                tagIds: [22, 25, 16, 28],
+                createdAt: Date.now() - 19 * 86400000,
+                updatedAt: Date.now() - 19 * 86400000
+            },
+            {
+                id: 1108,
+                title: 'WPS 文字长文档：目录、交叉引用与样式',
+                summary: '掌握长文档排版三大核心：多级标题、自动目录、交叉引用。',
+                content: `# WPS 长文档排版
+
+## 第一步：设置多级标题
+
+1. 选中一级标题 → 开始 → 样式 → 右键「标题 1」→ 修改
+2. 设置字体、字号、间距、编号
+3. 依次设置「标题 2」「标题 3」
+
+## 第二步：自动生成目录
+
+\`\`\`
+1. 将光标放到目录页
+2. 引用 → 目录 → 自定义目录
+3. 设置显示级别
+4. 修改后「更新目录」刷新
+\`\`\`
+
+## 第三步：交叉引用
+
+- 引用 → 交叉引用 → 引用标题/图表/书签`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 7,
+                tagIds: [23, 15],
+                createdAt: Date.now() - 18 * 86400000,
+                updatedAt: Date.now() - 18 * 86400000
+            },
+            {
+                id: 1109,
+                title: 'WPS 文字邮件合并：批量生成证书/通知',
+                summary: '用邮件合并批量生成上百份个性化文档，告别复制粘贴。',
+                content: `# 邮件合并实战
+
+## 应用场景
+
+- 批量生成成绩单、证书、邀请函
+- 批量打印工资条、准考证
+
+## 操作步骤
+
+1. 准备 Excel 数据源（第一行表头）
+2. 创建主文档，固定内容
+3. 邮件 → 选择收件人 → 使用现有列表
+4. 插入合并域 → 预览 → 完成并合并`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 7,
+                tagIds: [24, 15],
+                createdAt: Date.now() - 17 * 86400000,
+                updatedAt: Date.now() - 17 * 86400000
+            },
+            {
+                id: 1110,
+                title: 'WPS 表格数据透视表：从入门到精通',
+                summary: '数据透视表是最强大的数据分析工具，拖拽即可完成多维汇总。',
+                content: `# 数据透视表
+
+## 创建步骤
+
+\`\`\`
+1. 选中数据区域（含表头）
+2. 插入 → 数据透视表
+3. 拖放字段到 行/列/值/筛选 区域
+\`\`\`
+
+## 进阶功能
+
+- **计算字段**：透视表工具 → 计算字段
+- **切片器**：可视化多条件筛选
+- **日程表**：日期字段时间轴
+- **组合字段**：手动分组区间统计`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 7,
+                tagIds: [25, 16],
+                createdAt: Date.now() - 16 * 86400000,
+                updatedAt: Date.now() - 16 * 86400000
+            },
+            {
+                id: 1111,
+                title: 'WPS 表格条件格式与数据验证',
+                summary: '用条件格式高亮关键数据，用数据验证限制输入。',
+                content: `# 条件格式与数据验证
+
+## 条件格式
+
+- 突出显示：大于/小于/重复值
+- 数据条/色阶/图标集
+
+## 数据验证
+
+- 整数/小数/日期限制
+- 序列：创建下拉菜单
+- 自定义公式：复杂规则`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 7,
+                tagIds: [26, 16],
+                createdAt: Date.now() - 15 * 86400000,
+                updatedAt: Date.now() - 15 * 86400000
+            },
+            {
+                id: 1112,
+                title: 'WPS 表格高级函数：VLOOKUP / INDEX+MATCH',
+                summary: '掌握查找引用三大神器，让跨表数据匹配轻而易举。',
+                content: `# 高级查找函数
+
+## VLOOKUP
+
+\`\`\`
+=VLOOKUP(查找值, 查找区域, 返回列号, 精确/模糊)
+\`\`\`
+
+## INDEX + MATCH
+
+\`\`\`
+=INDEX(返回列, MATCH(查找值, 查找列, 0))
+\`\`\`
+
+## 其他查找函数
+
+- INDIRECT：动态引用
+- CHOOSE：按索引取值
+- SWITCH：多条件映射`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 7,
+                tagIds: [31, 16],
+                createdAt: Date.now() - 14 * 86400000,
+                updatedAt: Date.now() - 14 * 86400000
+            },
+            {
+                id: 1113,
+                title: 'WPS 宏与 VBA 入门：录制、运行与调试',
+                summary: '用宏自动化重复操作，用 VBA 编写自定义函数。',
+                content: `# WPS 宏与 VBA
+
+## 显示开发工具
+
+文件 → 选项 → 自定义功能区 → 勾选「开发工具」
+
+## 录制宏
+
+\`\`\`
+1. 开发工具 → 录制宏
+2. 设置宏名 + 快捷键
+3. 执行操作
+4. 停止录制
+\`\`\`
+
+## VBA 基础
+
+\`\`\`vba
+Sub HelloWorld()
+    MsgBox "Hello, WPS!"
+End Sub
+
+Function Discount(price, level)
+    If level >= 3 Then
+        Discount = price * 0.7
+    Else
+        Discount = price * 0.9
+    End If
+End Function
+\`\`\``,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 7,
+                tagIds: [27],
+                createdAt: Date.now() - 13 * 86400000,
+                updatedAt: Date.now() - 13 * 86400000
+            },
+            {
+                id: 1114,
+                title: 'WPS 云文档协同：多人协作与权限管理',
+                summary: 'WPS 云文档支持实时多人协作、评论、版本历史与权限控制。',
+                content: `# WPS 云文档协同
+
+## 分享文档
+
+- 链接分享：设置查看/编辑/评论权限
+- 指定人员：通过账号邀请
+
+## 协作特色
+
+- 实时看到他人光标位置
+- 评论：选中文字 → 添加评论 → @某人
+- 版本历史：随时对比恢复
+
+## 权限角色
+
+| 角色 | 权限 |
+|------|------|
+| 所有者 | 全部权限 |
+| 可编辑 | 修改、评论、分享 |
+| 仅查看 | 只读 |`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 7,
+                tagIds: [29, 30],
+                createdAt: Date.now() - 12 * 86400000,
+                updatedAt: Date.now() - 12 * 86400000
+            },
+            {
+                id: 1115,
+                title: 'WPS 数组公式与 SUMPRODUCT 高级应用',
+                summary: '数组公式批量计算，SUMPRODUCT 多条件统计，突破普通函数局限。',
+                content: `# 数组公式与 SUMPRODUCT
+
+## 数组公式
+
+- 用 Ctrl+Shift+Enter 确认
+- 可以同时处理一组数据
+
+\`\`\`excel
+# 批量求和
+{=SUM(A2:A10*B2:B10)}
+\`\`\`
+
+## SUMPRODUCT
+
+\`\`\`excel
+# 多条件计数
+=SUMPRODUCT((条件1)*(条件2))
+
+# 多条件求和
+=SUMPRODUCT((条件1)*(条件2)*求和区域)
+\`\`\`
+
+## 实战
+
+\`\`\`excel
+# 统计华东区销售额>100的订单
+=SUMPRODUCT((A2:A100="华东")*(D2:D100>100))
+\`\`\``,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 7,
+                tagIds: [28, 31],
+                createdAt: Date.now() - 11 * 86400000,
+                updatedAt: Date.now() - 11 * 86400000
             }
         ],
         errorLogs: [
@@ -537,6 +849,56 @@ df.to_csv("output.csv", index=False)
                 noteId: 1104,
                 createdAt: Date.now() - 3 * 86400000,
                 updatedAt: Date.now() - 3 * 86400000
+            },
+            {
+                id: 2104,
+                title: 'VLOOKUP 返回错误值或结果错误',
+                errorMessage: 'VLOOKUP 查找返回 #N/A 或数值不正确',
+                solution: '检查数据类型、查找区域首列、精确匹配设 FALSE。改用 INDEX+MATCH 组合。',
+                severity: 'HIGH',
+                noteId: 1112,
+                createdAt: Date.now() - 10 * 86400000,
+                updatedAt: Date.now() - 10 * 86400000
+            },
+            {
+                id: 2105,
+                title: '数据透视表无法刷新数据',
+                errorMessage: '右键刷新按钮灰色或刷新后数据未更新',
+                solution: '检查数据源区域完整性；修改数据源重新选择区域。',
+                severity: 'MEDIUM',
+                noteId: 1110,
+                createdAt: Date.now() - 9 * 86400000,
+                updatedAt: Date.now() - 9 * 86400000
+            },
+            {
+                id: 2106,
+                title: '数组公式按 Enter 未生效',
+                errorMessage: '输入数组公式后结果不正确或报错',
+                solution: '数组公式必须用 Ctrl+Shift+Enter 三键组合确认。',
+                severity: 'HIGH',
+                noteId: 1115,
+                createdAt: Date.now() - 8 * 86400000,
+                updatedAt: Date.now() - 8 * 86400000
+            },
+            {
+                id: 2107,
+                title: '宏安全设置导致无法运行',
+                errorMessage: '点击运行宏提示「宏已被禁用」',
+                solution: '文件→选项→安全→宏安全级别设为「中」或「低」。',
+                severity: 'MEDIUM',
+                noteId: 1113,
+                createdAt: Date.now() - 7 * 86400000,
+                updatedAt: Date.now() - 7 * 86400000
+            },
+            {
+                id: 2108,
+                title: '邮件合并记录错位或格式错乱',
+                errorMessage: '合并后的文档数据对应不上或格式丢失',
+                solution: '确保数据源第一行是唯一表头；建议 .xlsx 格式。',
+                severity: 'MEDIUM',
+                noteId: 1109,
+                createdAt: Date.now() - 6 * 86400000,
+                updatedAt: Date.now() - 6 * 86400000
             }
         ],
         meta: {
