@@ -11,7 +11,8 @@ const Store = {
             { id: 4, name: '前端', color: '#f59e0b' },
             { id: 5, name: '工具', color: '#8b5cf6' },
             { id: 6, name: 'Python', color: '#3776ab' },
-            { id: 7, name: 'WPS Office', color: '#d32f2f' }
+            { id: 7, name: 'WPS Office', color: '#d32f2f' },
+            { id: 8, name: '网络安全素质教育', color: '#0ea5e9' }
         ],
         tags: [
             { id: 1, name: '基础' },
@@ -44,7 +45,14 @@ const Store = {
             { id: 28, name: '数组公式' },
             { id: 29, name: '协同办公' },
             { id: 30, name: '云文档' },
-            { id: 31, name: '高级函数' }
+            { id: 31, name: '高级函数' },
+            { id: 32, name: '网络安全' },
+            { id: 33, name: '隐私保护' },
+            { id: 34, name: '加密' },
+            { id: 35, name: '法律法规' },
+            { id: 36, name: '社会工程学' },
+            { id: 37, name: '安全防护' },
+            { id: 38, name: '应急响应' }
         ],
         notes: [
             {
@@ -497,19 +505,20 @@ df.to_csv("output.csv", index=False)
 
 | 模块 | 分值 | 重点 |
 |------|------|------|
-| 选择题 | 20 分 | 计算机基础、WPS 常识 |
+| 选择题 | 20 分 | 计算机基础、WPS 常识、网络安全基础 |
 | WPS 文字 | 20 分 | 排版、样式、图文混排 |
 | WPS 表格 | 20 分 | 公式函数、数据处理 |
 | WPS 演示 | 20 分 | 母版、动画、放映 |
 
 ## 高频考点
 
+- **选择题新增**：计算机病毒特征、防火墙概念、隐私保护
 - **文字**：样式套用、多级列表、页眉页脚
 - **表格**：公式计算（SUM/AVERAGE/VLOOKUP）
 - **演示**：模板应用、母版修改、动画顺序`,
                 difficulty: 2,
                 status: 'PUBLISHED',
-                categoryId: 7,
+                categoryId: 8,
                 tagIds: [21, 15, 16, 17],
                 createdAt: Date.now() - 20 * 86400000,
                 updatedAt: Date.now() - 20 * 86400000
@@ -517,7 +526,7 @@ df.to_csv("output.csv", index=False)
             {
                 id: 1107,
                 title: '全国计算机二级 WPS 高级应用冲刺',
-                summary: '聚焦二级考试核心难点：长文档、数据透视表、宏、高级函数。',
+                summary: '聚焦二级考试核心难点：长文档、数据透视表、宏、高级函数，融入网络安全。',
                 content: `# 全国计算机二级 WPS 高级应用
 
 ## 考试结构
@@ -534,10 +543,10 @@ df.to_csv("output.csv", index=False)
 - 长文档：多级标题、自动目录、交叉引用
 - 数据透视表：多字段布局、切片器
 - 高级函数：SUMIFS / VLOOKUP / SUMPRODUCT
-- 宏：录制与 VBA 编辑`,
+- 宏与安全：录制、VBA、信息安全法规`,
                 difficulty: 3,
                 status: 'PUBLISHED',
-                categoryId: 7,
+                categoryId: 8,
                 tagIds: [22, 25, 16, 28],
                 createdAt: Date.now() - 19 * 86400000,
                 updatedAt: Date.now() - 19 * 86400000
@@ -787,6 +796,244 @@ End Function
                 tagIds: [28, 31],
                 createdAt: Date.now() - 11 * 86400000,
                 updatedAt: Date.now() - 11 * 86400000
+            },
+            {
+                id: 1201,
+                title: '网络安全法律法规与政策入门',
+                summary: '了解《网络安全法》《数据安全法》《个人信息保护法》三大基石。',
+                content: `# 网络安全法律法规
+
+## 三大法律基石
+
+| 法律 | 核心内容 |
+|------|----------|
+| 《网络安全法》 | 网络安全运行规则 |
+| 《数据安全法》 | 数据分类分级保护 |
+| 《个人信息保护法》 | 个人信息处理规则 |
+
+## 重要概念
+
+- 网络主权：我国对境内网络基础设施拥有主权
+- 关键信息基础设施：电信、能源、交通、金融
+- 数据分类分级：一般/重要/核心数据`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [32, 35],
+                createdAt: Date.now() - 30 * 86400000,
+                updatedAt: Date.now() - 30 * 86400000
+            },
+            {
+                id: 1202,
+                title: '个人信息保护与隐私安全',
+                summary: '掌握个人信息保护核心原则，学会在日常上网中保护隐私。',
+                content: `# 个人信息保护
+
+## 核心原则
+
+- 合法、正当、必要原则
+- 目的限制原则
+- 数据最小化原则
+- 公开透明原则
+
+## 日常防护
+
+- 使用强密码 + 不同网站不同密码
+- 开启双因素认证（2FA）
+- 关闭 App 不必要的权限
+- 定期检查隐私设置`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [33, 35],
+                createdAt: Date.now() - 29 * 86400000,
+                updatedAt: Date.now() - 29 * 86400000
+            },
+            {
+                id: 1203,
+                title: '社会工程学攻击防范',
+                summary: '识别钓鱼邮件、诈骗电话、假冒网站等社会工程学攻击。',
+                content: `# 社会工程学攻击防范
+
+## 常见攻击类型
+
+| 类型 | 手段 | 防范 |
+|------|------|------|
+| 钓鱼邮件 | 伪装合法机构发恶意链接 | 检查域名、不点击 |
+| 诈骗电话 | 冒充公检法/客服 | 挂掉电话，官方核实 |
+| 假冒网站 | 仿冒真实网站 | 检查 URL、HTTPS |
+
+## 识别钓鱼邮件
+
+1. 检查发件人域名
+2. 悬停检查真实 URL
+3. 警惕紧急/威胁性语言
+4. 不随意打开附件
+5. 官方渠道核实`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [36, 32],
+                createdAt: Date.now() - 28 * 86400000,
+                updatedAt: Date.now() - 28 * 86400000
+            },
+            {
+                id: 1204,
+                title: '常见网络威胁与安全防护',
+                summary: '了解病毒、木马、勒索软件、SQL 注入等常见威胁与防护措施。',
+                content: `# 常见网络威胁与防护
+
+## 威胁类型
+
+- 病毒：自我复制，需宿主
+- 木马：伪装成合法程序
+- 勒索软件：加密文件要求赎金
+- SQL 注入：通过 URL 注入恶意 SQL
+- XSS：注入恶意脚本到网页
+
+## 防护措施
+
+\`\`\`
+1. 安装正版杀毒软件
+2. 及时安装系统补丁
+3. 使用强密码 + 2FA
+4. 不随意下载软件
+5. 定期备份（3-2-1 原则）
+6. 使用 HTTPS
+7. 开启防火墙
+\`\`\``,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [34, 37],
+                createdAt: Date.now() - 27 * 86400000,
+                updatedAt: Date.now() - 27 * 86400000
+            },
+            {
+                id: 1205,
+                title: '密码安全与身份认证',
+                summary: '创建和管理安全密码，掌握多因素认证原理。',
+                content: `# 密码安全与身份认证
+
+## 强密码策略
+
+- 最短 12 位（推荐 16 位以上）
+- 包含大小写字母+数字+符号
+- 不使用个人信息
+
+## 多因素认证
+
+| 类型 | 示例 | 安全性 |
+|------|------|--------|
+| 你知道的 | 密码 | 低 |
+| 你拥有的 | 手机验证码 | 中 |
+| 你是的 | 指纹、人脸 | 高 |
+
+## 密码管理器推荐
+
+- Bitwarden（开源免费）
+- 1Password（付费专业）
+- KeePass（本地存储）`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [32, 37],
+                createdAt: Date.now() - 26 * 86400000,
+                updatedAt: Date.now() - 26 * 86400000
+            },
+            {
+                id: 1206,
+                title: '网络安全等级考试重点',
+                summary: '计算机三级/四级网络工程师考试重点与应试策略。',
+                content: `# 网络安全等级考试
+
+## 考试等级
+
+| 等级 | 内容 | 难度 |
+|------|------|------|
+| 一级 | 基础安全意识 | ⭐ |
+| 二级 | 安全法规与应用 | ⭐⭐ |
+| 三级 | 安全技术与管理 | ⭐⭐⭐ |
+| 四级 | 安全工程实践 | ⭐⭐⭐⭐ |
+
+## 高频考点
+
+- 法律法规：网安法、个保法
+- 安全技术：加密、防火墙、VPN
+- 应急响应：事件分级、取证、恢复`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [21, 22, 32],
+                createdAt: Date.now() - 25 * 86400000,
+                updatedAt: Date.now() - 25 * 86400000
+            },
+            {
+                id: 1207,
+                title: '加密技术与安全传输基础',
+                summary: '对称加密、非对称加密、哈希算法、HTTPS 安全机制。',
+                content: `# 加密技术基础
+
+## 加密分类
+
+### 对称加密
+- 同一密钥加解密，速度快
+- 算法：AES、DES
+- 应用：文件/数据库加密
+
+### 非对称加密
+- 公钥加密、私钥解密
+- 算法：RSA、ECC
+- 应用：数字签名、密钥交换
+
+### 哈希算法
+- 单向不可逆
+- 算法：SHA-256
+- 应用：完整性校验
+
+## HTTPS 流程
+\`\`\`
+1. 客户端请求
+2. 服务器返回证书+公钥
+3. 验证证书有效性
+4. 协商会话密钥
+5. 对称加密传输
+\`\`\``,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [34, 37],
+                createdAt: Date.now() - 24 * 86400000,
+                updatedAt: Date.now() - 24 * 86400000
+            },
+            {
+                id: 1208,
+                title: '网络安全应急响应与处置',
+                summary: '从事件发现到事后复盘，掌握应急响应完整流程。',
+                content: `# 网络安全应急响应
+
+## 六步法
+
+1. **准备**：制定预案、团队、演练
+2. **检测**：监控异常、确认范围
+3. **遏制**：隔离系统、切断攻击
+4. **根除**：清除恶意代码、修复漏洞
+5. **恢复**：恢复系统、验证安全
+6. **复盘**：记录过程、改进措施
+
+## 常见事件处置
+
+- 勒索软件：断网→保留信息→离线恢复
+- 数据泄露：确认范围→通知用户→评估责任
+
+## 3-2-1 备份原则
+- 3 份副本、2 种介质、1 份异地`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [38, 37],
+                createdAt: Date.now() - 23 * 86400000,
+                updatedAt: Date.now() - 23 * 86400000
             }
         ],
         errorLogs: [
@@ -899,6 +1146,56 @@ End Function
                 noteId: 1109,
                 createdAt: Date.now() - 6 * 86400000,
                 updatedAt: Date.now() - 6 * 86400000
+            },
+            {
+                id: 2201,
+                title: '弱密码导致账号被盗',
+                errorMessage: '使用生日、手机号等弱密码，或所有网站使用相同密码',
+                solution: '使用 12 位以上强密码；不同网站不同密码；使用密码管理器；开启 2FA。',
+                severity: 'HIGH',
+                noteId: 1205,
+                createdAt: Date.now() - 20 * 86400000,
+                updatedAt: Date.now() - 20 * 86400000
+            },
+            {
+                id: 2202,
+                title: '点击钓鱼链接导致信息泄露',
+                errorMessage: '收到伪装成银行/电商的邮件/短信，点击后输入账号密码',
+                solution: '检查发件人域名；悬停检查真实 URL；官方渠道核实。',
+                severity: 'HIGH',
+                noteId: 1203,
+                createdAt: Date.now() - 18 * 86400000,
+                updatedAt: Date.now() - 18 * 86400000
+            },
+            {
+                id: 2203,
+                title: '公共 WiFi 下操作网银导致被盗',
+                errorMessage: '在公共 WiFi 下登录网银，被中间人攻击截获凭证',
+                solution: '使用 4G/5G 流量；必须用 WiFi 时通过 VPN 加密；确认 HTTPS。',
+                severity: 'HIGH',
+                noteId: 1207,
+                createdAt: Date.now() - 15 * 86400000,
+                updatedAt: Date.now() - 15 * 86400000
+            },
+            {
+                id: 2204,
+                title: '勒索软件加密文件无法恢复',
+                errorMessage: '电脑感染勒索软件，文件被加密并要求支付赎金',
+                solution: '不要支付赎金；使用离线备份恢复；立即断网防止扩散。',
+                severity: 'CRITICAL',
+                noteId: 1204,
+                createdAt: Date.now() - 12 * 86400000,
+                updatedAt: Date.now() - 12 * 86400000
+            },
+            {
+                id: 2205,
+                title: '未开启双因素认证导致账号被盗',
+                errorMessage: '账号仅靠密码保护，密码泄露即全部沦陷',
+                solution: '邮箱/社交/金融/GitHub 立即开启 2FA。',
+                severity: 'MEDIUM',
+                noteId: 1205,
+                createdAt: Date.now() - 10 * 86400000,
+                updatedAt: Date.now() - 10 * 86400000
             }
         ],
         meta: {
