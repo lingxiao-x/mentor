@@ -1,18 +1,23 @@
 const Store = {
     DB_KEY: 'mentor_data',
-    VERSION: '1.5',
+    VERSION: '1.6',
 
     defaultData: () => ({
         version: Store.VERSION,
+        parentCategories: [
+            { id: 101, name: '编程与技术', icon: '💻', color: '#4f46e5' },
+            { id: 102, name: '媒体与设计', icon: '🎨', color: '#f59e0b' },
+            { id: 103, name: '数据与智能', icon: '🤖', color: '#8b5cf6' }
+        ],
         categories: [
-            { id: 1, name: '编程开发', color: '#ef4444' },
-            { id: 2, name: '数字媒体', color: '#f59e0b' },
-            { id: 3, name: '移动应用开发', color: '#10b981' },
-            { id: 4, name: '大数据与AI', color: '#8b5cf6' },
-            { id: 5, name: '网络安全', color: '#0ea5e9' },
-            { id: 6, name: '办公效率', color: '#d32f2f' },
-            { id: 7, name: 'Web前端', color: '#22c55e' },
-            { id: 8, name: '开发工具', color: '#64748b' }
+            { id: 1, name: '编程开发', color: '#ef4444', parentId: 101 },
+            { id: 2, name: '数字媒体', color: '#f59e0b', parentId: 102 },
+            { id: 3, name: '移动应用开发', color: '#10b981', parentId: 101 },
+            { id: 4, name: '大数据与AI', color: '#8b5cf6', parentId: 103 },
+            { id: 5, name: '网络安全', color: '#0ea5e9', parentId: 103 },
+            { id: 6, name: '办公效率', color: '#d32f2f', parentId: 102 },
+            { id: 7, name: 'Web前端', color: '#22c55e', parentId: 101 },
+            { id: 8, name: '开发工具', color: '#64748b', parentId: 101 }
         ],
         tags: [
             { id: 1, name: '基础' },
@@ -5710,17 +5715,36 @@ MIT OCW / Stanford / CSAPP / CLRS / GitHub`,
         return this.load().categories;
     },
 
+    getParentCategories() {
+        return this.load().parentCategories || [];
+    },
+
+    getSubCategories(parentId) {
+        return this.load().categories.filter(c => c.parentId === parentId);
+    },
+
     getTags() {
         return this.load().tags;
     },
 
-    getNotes(categoryId = null) {
+    getNotes(categoryId = null, type = null) {
         const data = this.load();
         let notes = data.notes;
         if (categoryId) {
             notes = notes.filter(n => n.categoryId === categoryId);
         }
+        if (type) {
+            notes = notes.filter(n => (n.type || 'tutorial') === type);
+        }
         return notes.sort((a, b) => b.updatedAt - a.updatedAt);
+    },
+
+    getPersonalNotes() {
+        return this.getNotes(null, 'personal');
+    },
+
+    getTutorialNotes() {
+        return this.getNotes(null, 'tutorial');
     },
 
     getNoteById(id) {
@@ -5735,6 +5759,10 @@ MIT OCW / Stanford / CSAPP / CLRS / GitHub`,
         return this.load().errorLogs.find(e => e.id === parseInt(id));
     },
 
+    getErrorsByNoteId(noteId) {
+        return this.load().errorLogs.filter(e => e.noteId === noteId);
+    },
+
     saveNote(note) {
         const data = this.load();
         if (note.id) {
@@ -5746,6 +5774,7 @@ MIT OCW / Stanford / CSAPP / CLRS / GitHub`,
             note.id = Date.now();
             note.createdAt = Date.now();
             note.updatedAt = Date.now();
+            if (!note.type) note.type = 'tutorial';
             data.notes.push(note);
         }
         this.save(data);

@@ -36,16 +36,19 @@
         </div>
         <nav class="sidebar-nav">
             <a href="#" class="sidebar-link active" data-page="home" onclick="App.navigate('home');return false;">
-                <span class="icon">📊</span> 仪表盘
+                <span class="icon">📊</span> 首页
             </a>
-            <a href="#" class="sidebar-link" data-page="notes" onclick="App.navigate('notes');return false;">
-                <span class="icon">📝</span> 笔记管理
+            <a href="#" class="sidebar-link" data-page="tutorials" onclick="App.navigate('tutorials');return false;">
+                <span class="icon">📚</span> 学习教程
+            </a>
+            <a href="#" class="sidebar-link" data-page="personal" onclick="App.navigate('personal');return false;">
+                <span class="icon">📝</span> 我的笔记
             </a>
             <a href="#" class="sidebar-link" data-page="errors" onclick="App.navigate('errors');return false;">
                 <span class="icon">🐛</span> 踩坑记录
             </a>
             <a href="#" class="sidebar-link" data-page="categories" onclick="App.navigate('categories');return false;">
-                <span class="icon">🏷️</span> 分类管理
+                <span class="icon">🏷️</span> 分类浏览
             </a>
             <a href="#" class="sidebar-link" data-page="settings" onclick="App.navigate('settings');return false;">
                 <span class="icon">⚙️</span> 数据设置
@@ -70,19 +73,19 @@
     <!-- 底部导航 -->
     <nav class="bottom-nav">
         <button class="nav-item active" data-page="home" onclick="App.navigate('home')">
-            <span class="nav-icon">📊</span>
+            <span class="nav-icon">🏠</span>
             <span class="nav-label">首页</span>
         </button>
-        <button class="nav-item" data-page="notes" onclick="App.navigate('notes')">
-            <span class="nav-icon">📝</span>
-            <span class="nav-label">笔记</span>
+        <button class="nav-item" data-page="tutorials" onclick="App.navigate('tutorials')">
+            <span class="nav-icon">📚</span>
+            <span class="nav-label">教程</span>
         </button>
-        <button class="nav-item fab-btn" onclick="App.showQuickAdd()">
+        <button class="nav-item fab-btn" onclick="App.navigate('personalNoteForm')">
             <span class="fab-icon">+</span>
         </button>
-        <button class="nav-item" data-page="errors" onclick="App.navigate('errors')">
-            <span class="nav-icon">🐛</span>
-            <span class="nav-label">踩坑</span>
+        <button class="nav-item" data-page="personal" onclick="App.navigate('personal')">
+            <span class="nav-icon">📝</span>
+            <span class="nav-label">笔记</span>
         </button>
         <button class="nav-item" data-page="settings" onclick="App.navigate('settings')">
             <span class="nav-icon">⚙️</span>
