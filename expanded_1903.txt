@@ -1,0 +1,198 @@
+                                                            {
+                                                                id: 1903,
+                                                                title: 'Python 设计模式',
+                                                                summary: '掌握 23 种经典设计模式在 Python 中的实现与应用，编写可维护的代码。',
+                                                                content: `# Python 设计模式
+
+## 🎯 学习目标
+- 理解设计模式的概念和分类
+- 掌握常用的创建型模式
+- 学会使用结构型模式设计灵活的类层次
+- 能够应用行为型模式解决实际问题
+- 了解 Python 特有的设计模式实现
+
+## 📖 设计模式概述
+
+### GoF 23 种模式分类
+| 类型 | 模式 |
+|------|------|
+| 创建型 | 单例、工厂方法、抽象工厂、建造者、原型 |
+| 结构型 | 适配器、装饰器、外观、享元、代理、组合、桥接 |
+| 行为型 | 策略、观察者、命令、模板方法、迭代器、责任链、中介者、备忘录、状态、访问者 |
+
+## 🏗️ 创建型模式
+
+### 单例模式
+\\\`\\\`\\\`python
+class Singleton:
+    _instance = None
+    def __new__(cls):
+        if cls._instance is None:
+            cls._instance = super().__new__(cls)
+        return cls._instance
+\\\`\\\`\\\`
+
+### 工厂方法模式
+\\\`\\\`\\\`python
+class Animal:
+    def speak(self): pass
+
+class Dog(Animal):
+    def speak(self): return "汪汪"
+
+class Cat(Animal):
+    def speak(self): return "喵喵"
+
+def create_animal(animal_type):
+    animals = {"dog": Dog, "cat": Cat}
+    return animals[animal_type]()
+\\\`\\\`\\\`
+
+### 建造者模式
+\\\`\\\`\\\`python
+class Pizza:
+    def __init__(self):
+        self.size = None
+        self.toppings = []
+
+class PizzaBuilder:
+    def __init__(self):
+        self.pizza = Pizza()
+    def set_size(self, size):
+        self.pizza.size = size
+        return self
+    def add_topping(self, topping):
+        self.pizza.toppings.append(topping)
+        return self
+    def build(self):
+        return self.pizza
+\\\`\\\`\\\`
+
+## 🏛️ 结构型模式
+
+### 适配器模式
+\\\`\\\`\\\`python
+class EuropeanPlug:
+    def voltage(self): return 230
+
+class USPlug:
+    def voltage(self): return 120
+
+class Adapter:
+    def __init__(self, plug):
+        self.plug = plug
+    def voltage(self):
+        return self.plug.voltage()
+\\\`\\\`\\\`
+
+### 装饰器模式
+\\\`\\\`\\\`python
+class Coffee:
+    def cost(self): return 10
+
+class MilkDecorator:
+    def __init__(self, coffee):
+        self.coffee = coffee
+    def cost(self):
+        return self.coffee.cost() + 5
+
+class SugarDecorator:
+    def __init__(self, coffee):
+        self.coffee = coffee
+    def cost(self):
+        return self.coffee.cost() + 2
+\\\`\\\`\\\`
+
+### 代理模式
+\\\`\\\`\\\`python
+class RealService:
+    def request(self): return "真实服务响应"
+
+class Proxy:
+    def __init__(self):
+        self._service = RealService()
+        self._cache = None
+    def request(self):
+        if self._cache is None:
+            self._cache = self._service.request()
+        return self._cache
+\\\`\\\`\\\`
+
+## 🎭 行为型模式
+
+### 策略模式
+\\\`\\\`\\\`python
+class Strategy:
+    def execute(self, a, b): pass
+
+class AddStrategy(Strategy):
+    def execute(self, a, b): return a + b
+
+class SubtractStrategy(Strategy):
+    def execute(self, a, b): return a - b
+
+class Context:
+    def __init__(self, strategy):
+        self.strategy = strategy
+    def execute(self, a, b):
+        return self.strategy.execute(a, b)
+\\\`\\\`\\\`
+
+### 观察者模式
+\\\`\\\`\\\`python
+class EventEmitter:
+    def __init__(self):
+        self._listeners = {}
+    def on(self, event, callback):
+        self._listeners.setdefault(event, []).append(callback)
+    def emit(self, event, *args):
+        for cb in self._listeners.get(event, []):
+            cb(*args)
+\\\`\\\`\\\`
+
+### 模板方法模式
+\\\`\\\`\\\`python
+class DataProcessor:
+    def process(self):
+        self.load_data()
+        self.transform_data()
+        self.save_data()
+    def load_data(self): pass
+    def transform_data(self): pass
+    def save_data(self): pass
+\\\`\\\`\\\`
+
+## 🐍 Python 特有模式
+
+### 上下文管理器模式
+\\\`\\\`\\\`python
+class DatabaseConnection:
+    def __enter__(self):
+        self.connect()
+        return self
+    def __exit__(self, *args):
+        self.disconnect()
+    def connect(self): print("连接")
+    def disconnect(self): print("断开")
+\\\`\\\`\\\`
+
+## ✅ 学习检查清单
+- [ ] 理解设计模式的概念和分类
+- [ ] 掌握单例、工厂、建造者模式
+- [ ] 理解适配器、装饰器、代理模式
+- [ ] 掌握策略、观察者、命令模式
+- [ ] 能够在实际项目中应用合适的模式
+
+## 🎯 练习任务
+1. 使用工厂模式实现日志记录器系统
+2. 用装饰器模式实现多级缓存系统
+3. 使用观察者模式实现事件总线
+4. 用策略模式实现排序算法选择器
+5. 使用代理模式实现延迟加载
+6. 综合练习：设计完整的文档处理流水线`,difficulty: 3,
+                                                                status: 'PUBLISHED',
+                                                                categoryId: 1,
+                                                                tagIds: [68, 73, 120],
+                                                                createdAt: Date.now() - 3 * 86400000,
+                                                                updatedAt: Date.now() - 3 * 86400000
+                                                            }`;

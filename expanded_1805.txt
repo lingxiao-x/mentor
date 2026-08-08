@@ -1,0 +1,171 @@
+                                                            {
+                                                                id: 1805,
+                                                                title: 'Python + WPS COM 自动化',
+                                                                summary: '通过 Python 调用 WPS COM 接口，实现跨语言自动化办公，打造智能办公流水线。',
+                                                                content: `# Python + WPS COM 自动化
+
+## 🎯 学习目标
+- 理解 COM 自动化的基本原理和架构
+- 掌握使用 Python(win32com) 连接 WPS 应用
+- 能够通过 Python 操控 WPS 文字、表格、演示
+- 学会处理 COM 对象的异常和边界情况
+- 了解 Python + WPS 在实际办公场景中的应用
+
+## 📖 COM 自动化概述
+
+### 什么是 COM
+COM（Component Object Model）是微软提出的组件对象模型，
+允许不同语言编写的软件组件相互通信。WPS Office 支持 COM 接口，
+可以被 Python、C#、VB 等语言调用。
+
+### 架构关系
+\\\`\\\`\\\`
+Python 脚本
+    ↓
+win32com.client (pywin32)
+    ↓
+COM 接口 (IDispatch)
+    ↓
+WPS Office 应用程序
+    ↓
+文档对象模型 (Document Object Model)
+\\\`\\\`\\\`
+
+### 环境准备
+\\\`\\\`\\\`bash
+pip install pywin32
+python -c "import win32com.client; print('COM 支持正常')"
+\\\`\\\`\\\`
+
+## 📝 WPS 文字自动化
+
+### 连接 WPS 文字
+\\\`\\\`\\\`python
+import win32com.client
+import pythoncom
+
+def connect_wps():
+    pythoncom.CoInitialize()
+    try:
+        wps = win32com.client.Dispatch("Kwps.Application")
+        wps.Visible = True
+        print(f"已连接 WPS: {wps.Version}")
+        return wps
+    except Exception as e:
+        print(f"连接失败: {e}")
+        return None
+
+def create_document(wps):
+    doc = wps.Documents.Add()
+    selection = wps.Selection
+    selection.TypeText("Hello, WPS Python!")
+    selection.TypeParagraph()
+    selection.TypeText("你好，WPS 自动化！")
+    font = selection.Font
+    font.Name = "微软雅黑"
+    font.Size = 14
+    font.Bold = True
+    return doc
+\\\`\\\`\\\`
+
+### 操作表格
+\\\`\\\`\\\`python
+def create_table(doc, rows=5, cols=3):
+    table = doc.Tables.Add(doc.Range(0, 0), rows, cols)
+    table.Style = "网格型"
+    for i, header in enumerate(["姓名", "年龄", "职位"], 1):
+        table.Cell(1, i).Range.Text = header
+    data = [["张三", 28, "工程师"], ["李四", 32, "经理"]]
+    for r, row_data in enumerate(data, 2):
+        for c, value in enumerate(row_data, 1):
+            table.Cell(r, c).Range.Text = str(value)
+    return table
+\\\`\\\`\\\`
+
+## 📊 WPS 表格自动化
+
+### 连接 WPS 表格
+\\\`\\\`\\\`python
+def connect_wps_sheet():
+    pythoncom.CoInitialize()
+    et = win32com.client.Dispatch("Ket.Application")
+    et.Visible = True
+    return et
+
+def worksheet_operations(et):
+    wb = et.Workbooks.Add()
+    ws = wb.Worksheets(1)
+    ws.Cells(1, 1).Value = "姓名"
+    ws.Cells(1, 2).Value = "分数"
+    ws.Range("A1:B1").Font.Bold = True
+    data = [["张三", 95], ["李四", 87], ["王五", 92]]
+    for i, (name, score) in enumerate(data, 2):
+        ws.Cells(i, 1).Value = name
+        ws.Cells(i, 2).Value = score
+        ws.Cells(i, 3).Formula = f'=IF(B{i}>=90,"优秀",IF(B{i}>=80,"良好","及格"))'
+    return wb
+\\\`\\\`\\\`
+
+## 🎞️ WPS 演示自动化
+
+### 创建演示文稿
+\\\`\\\`\\\`python
+def connect_wps_ppt():
+    pythoncom.CoInitialize()
+    ppt = win32com.client.Dispatch("Kwpp.Application")
+    ppt.Visible = True
+    return ppt
+
+def create_presentation(ppt):
+    pres = ppt.Presentations.Add()
+    slide = pres.Slides.Add(1, 1)
+    slide.Shapes.Title.TextFrame.TextRange.Text = "自动化演示"
+    slide.Shapes.Placeholders(2).TextFrame.TextRange.Text = "Python + WPS"
+    return pres
+\\\`\\\`\\\`
+
+## 🔄 异常处理
+
+### COM 错误处理
+\\\`\\\`\\\`python
+try:
+    wps = win32com.client.Dispatch("Kwps.Application")
+except Exception as e:
+    print(f"COM 错误: {e}")
+finally:
+    pythoncom.CoUninitialize()
+\\\`\\\`\\\`
+
+## 📊 实战案例
+
+### 案例一：批量生成报告
+1. 连接 WPS 文字
+2. 从数据源读取数据
+3. 填充到文档模板
+4. 保存为独立文件
+
+### 案例二：自动化数据分析
+1. 连接 WPS 表格
+2. 导入数据并创建图表
+3. 生成数据透视表
+4. 保存分析结果
+
+## ✅ 学习检查清单
+- [ ] 理解 COM 自动化的基本原理
+- [ ] 能够使用 Python 连接 WPS 应用
+- [ ] 掌握 WPS 文字、表格、演示的基本操作
+- [ ] 学会处理 COM 异常
+- [ ] 了解实际办公场景的应用
+
+## 🎯 练习任务
+1. 使用 Python 连接 WPS 文字，创建一个包含表格的文档
+2. 编写脚本批量打开多个 Excel 文件并汇总数据
+3. 使用 Python 自动化生成一份季度报告
+4. 创建 Python 脚本自动生成 WPS 演示文稿
+5. 综合练习：实现一个完整的办公自动化流水线`,difficulty: 3,
+                                                                status: 'PUBLISHED',
+                                                                categoryId: 6,
+                                                                tagIds: [27, 67, 73],
+                                                                createdAt: Date.now() - 7 * 86400000,
+                                                                updatedAt: Date.now() - 7 * 86400000
+                                                            }`;

@@ -1,0 +1,233 @@
+                                                            {
+                                                                id: 1901,
+                                                                title: 'Python 装饰器与元编程',
+                                                                summary: '深入理解 Python 装饰器、闭包、上下文管理器与元编程技术，编写优雅可复用代码。',
+                                                                content: `# Python 装饰器与元编程
+
+## 🎯 学习目标
+- 深入理解闭包和装饰器的工作原理
+- 能够编写带参数的装饰器和类装饰器
+- 掌握上下文管理器的实现和使用
+- 理解元类的概念和元编程技术
+- 学会使用 functools 模块中的高级工具
+
+## 📦 闭包
+
+### 什么是闭包
+闭包是指有权访问另一个函数作用域中变量的函数。
+
+\\\`\\\`\\\`python
+def make_counter():
+    count = 0
+    def counter():
+        nonlocal count
+        count += 1
+        return count
+    return counter
+
+c = make_counter()
+print(c())  # 1
+print(c())  # 2
+print(c())  # 3
+\\\`\\\`\\\`
+
+### 闭包的应用
+\\\`\\\`\\\`python
+def make_multiplier(n):
+    def multiplier(x):
+        return x * n
+    return multiplier
+
+double = make_multiplier(2)
+triple = make_multiplier(3)
+\\\`\\\`\\\`
+
+## 🎨 装饰器基础
+
+### 什么是装饰器
+装饰器是一种在不修改原函数代码的情况下扩展函数功能的机制。
+
+\\\`\\\`\\\`python
+def my_decorator(func):
+    def wrapper():
+        print("函数执行前")
+        func()
+        print("函数执行后")
+    return wrapper
+
+@my_decorator
+def say_hello():
+    print("Hello!")
+\\\`\\\`\\\`
+
+### 带参数的装饰器
+\\\`\\\`\\\`python
+def repeat(n):
+    def decorator(func):
+        def wrapper(*args, **kwargs):
+            for _ in range(n):
+                func(*args, **kwargs)
+        return wrapper
+    return decorator
+
+@repeat(3)
+def greet(name):
+    print(f"Hello, {name}!")
+\\\`\\\`\\\`
+
+### 常用装饰器模式
+
+#### 计时装饰器
+\\\`\\\`\\\`python
+import time, functools
+
+def timer(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        start = time.time()
+        result = func(*args, **kwargs)
+        end = time.time()
+        print(f"{func.__name__} 耗时: {end - start:.4f}秒")
+        return result
+    return wrapper
+\\\`\\\`\\\`
+
+#### 缓存装饰器
+\\\`\\\`\\\`python
+def cache(func):
+    stored = {}
+    @functools.wraps(func)
+    def wrapper(*args):
+        if args not in stored:
+            stored[args] = func(*args)
+        return stored[args]
+    return wrapper
+\\\`\\\`\\\`
+
+#### 权限检查装饰器
+\\\`\\\`\\\`python
+def require_auth(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        if not kwargs.get('user'):
+            raise PermissionError("需要登录")
+        return func(*args, **kwargs)
+    return wrapper
+\\\`\\\`\\\`
+
+### 类装饰器
+\\\`\\\`\\\`python
+class Singleton:
+    def __init__(self, cls):
+        self._instance = None
+        self._cls = cls
+    def __call__(self, *args, **kwargs):
+        if self._instance is None:
+            self._instance = self._cls(*args, **kwargs)
+        return self._instance
+
+@Singleton
+class Database:
+    def __init__(self):
+        self.connection = "已连接"
+\\\`\\\`\\\`
+
+## 📋 上下文管理器
+
+### contextmanager 装饰器
+\\\`\\\`\\\`python
+from contextlib import contextmanager
+
+@contextmanager
+def temporary_dir():
+    import tempfile, os
+    orig_dir = os.getcwd()
+    tmp = tempfile.mkdtemp()
+    os.chdir(tmp)
+    try:
+        yield tmp
+    finally:
+        os.chdir(orig_dir)
+        os.rmdir(tmp)
+\\\`\\\`\\\`
+
+### 自定义上下文管理器
+\\\`\\\`\\\`python
+class DatabaseConnection:
+    def __init__(self, host):
+        self.host = host
+    def __enter__(self):
+        self.connection = {"host": self.host, "status": "active"}
+        return self.connection
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        if exc_type:
+            print(f"错误: {exc_val}")
+        return False
+\\\`\\\`\\\`
+
+## 🔮 元编程
+
+### 装饰器栈
+\\\`\\\`\\\`python
+def bold(func):
+    @functools.wraps(func)
+    def wrapper():
+        return f"<b>{func()}</b>"
+    return wrapper
+
+def italic(func):
+    @functools.wraps(func)
+    def wrapper():
+        return f"<i>{func()}</i>"
+    return wrapper
+
+@bold
+@italic
+def greet():
+    return "Hello"
+\\\`\\\`\\\`
+
+### 元类基础
+\\\`\\\`\\\`python
+class Meta(type):
+    def __new__(cls, name, bases, attrs):
+        attrs['version'] = 1.0
+        return super().__new__(cls, name, bases, attrs)
+
+class MyClass(metaclass=Meta):
+    pass
+\\\`\\\`\\\`
+
+## 🛠️ functools 模块
+
+### lru_cache 使用
+\\\`\\\`\\\`python
+from functools import lru_cache
+
+@lru_cache(maxsize=128)
+def expensive_computation(n):
+    print(f"计算 {n}")
+    return n * n
+\\\`\\\`\\\`
+
+## ✅ 学习检查清单
+- [ ] 理解闭包的概念和使用场景
+- [ ] 能够编写基本的装饰器
+- [ ] 掌握带参数的装饰器和类装饰器
+- [ ] 理解上下文管理器的实现
+- [ ] 了解元类和元编程的基本概念
+- [ ] 熟练使用 functools 模块
+
+## 🎯 练习任务
+1. 编写装饰器记录函数的所有调用参数和返回值
+2. 实现带重试功能的装饰器
+3. 创建上下文管理器临时修改工作目录
+4. 使用 lru_cache 优化斐波那契数列计算
+5. 编写类装饰器为所有方法添加日志
+6. 综合练习：实现一个完整的插件系统`,difficulty: 3,
+                                                                status: 'PUBLISHED',
+                                                                categoryId: 1,
+                                                                tagIds: [67, 73, 10],
+                                                                createdAt: Date.now() - 5 * 86400000,
+                                                                updatedAt: Date.now() - 5 * 86400000
+                                                            }`;

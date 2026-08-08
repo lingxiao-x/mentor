@@ -1,0 +1,184 @@
+                                                            {
+                                                                id: 1904,
+                                                                title: 'Python 性能优化',
+                                                                summary: '从代码优化到系统调优，全面提升 Python 程序运行效率。',
+                                                                content: `# Python 性能优化
+
+## 🎯 学习目标
+- 理解性能优化的基本原则
+- 掌握代码级优化技巧
+- 学会使用性能分析工具
+- 理解内存管理和优化
+- 能够进行系统级性能调优
+
+## 📊 性能分析工具
+
+### cProfile 分析
+\\\`\\\`\\\`python
+import cProfile, pstats
+
+def slow_function():
+    total = 0
+    for i in range(1000000):
+        total += i
+    return total
+
+profiler = cProfile.Profile()
+profiler.enable()
+slow_function()
+profiler.disable()
+
+stats = pstats.Stats(profiler)
+stats.sort_stats('cumulative')
+stats.print_stats(10)
+\\\`\\\`\\\`
+
+### timeit 模块
+\\\`\\\`\\\`python
+import timeit
+
+stmt = "sum(i * i for i in range(100000))"
+time = timeit.timeit(stmt, number=100)
+print(f"耗时: {time:.4f}秒")
+\\\`\\\`\\\`
+
+## ⚡ 代码级优化
+
+### 使用内置函数
+\\\`\\\`\\\`python
+# 慢
+total = 0
+for i in range(10000):
+    total += i
+# 快
+total = sum(range(10000))
+\\\`\\\`\\\`
+
+### 使用列表推导式
+\\\`\\\`\\\`python
+# 慢
+squares = []
+for i in range(100):
+    squares.append(i * i)
+# 快
+squares = [i * i for i in range(100)]
+\\\`\\\`\\\`
+
+### 生成器代替列表
+\\\`\\\`\\\`python
+def fibonacci():
+    a, b = 0, 1
+    while True:
+        yield a
+        a, b = b, a + b
+\\\`\\\`\\\`
+
+### 合适的数据结构
+| 操作 | 推荐结构 | 时间复杂度 |
+|------|----------|------------|
+| 随机访问 | list | O(1) |
+| 快速查找 | set/dict | O(1) |
+| 有序数据 | bisect | O(log n) |
+| LRU 缓存 | OrderedDict | O(1) |
+
+## 🧠 内存优化
+
+### 内存分析
+\\\`\\\`\\\`python
+import sys
+a = [1, 2, 3]
+print(sys.getsizeof(a))
+\\\`\\\`\\\`
+
+### 垃圾回收
+\\\`\\\`\\\`python
+import gc
+gc.collect()
+print(f"回收: {gc.collect()}")
+\\\`\\\`\\\`
+
+### memory_profiler
+\\\`\\\`\\\`python
+from memory_profiler import profile
+
+@profile
+def memory_heavy():
+    data = [x ** 2 for x in range(1000000)]
+    return sum(data)
+\\\`\\\`\\\`
+
+## 🚀 高级优化
+
+### 使用 NumPy
+\\\`\\\`\\\`python
+import numpy as np
+a = np.array([1, 2, 3, 4, 5])
+b = np.array([10, 20, 30, 40, 50])
+c = a + b
+\\\`\\\`\\\`
+
+### 使用 C 扩展
+\\\`\\\`\\\`python
+# Cython: Python 的 C 扩展
+# ctypes: 调用 C 库
+import ctypes
+lib = ctypes.CDLL("libfast.so")
+result = lib.fast_function(42)
+\\\`\\\`\\\`
+
+### 并发优化
+\\\`\\\`\\\`python
+from concurrent.futures import ThreadPoolExecutor
+
+def process(item):
+    return item * item
+
+with ThreadPoolExecutor(max_workers=4) as executor:
+    results = list(executor.map(process, range(1000)))
+\\\`\\\`\\\`
+
+## 📊 实战案例
+
+### 分块处理大文件
+\\\`\\\`\\\`python
+def process_large_file(filename, chunk_size=1000):
+    with open(filename) as f:
+        chunk = []
+        for line in f:
+            chunk.append(line)
+            if len(chunk) >= chunk_size:
+                process_chunk(chunk)
+                chunk = []
+        if chunk:
+            process_chunk(chunk)
+\\\`\\\`\\\`
+
+### LRU 缓存优化
+\\\`\\\`\\\`python
+from functools import lru_cache
+
+@lru_cache(maxsize=128)
+def expensive_query(key):
+    return query_database(key)
+\\\`\\\`\\\`
+
+## ✅ 学习检查清单
+- [ ] 能够使用 cProfile 进行性能分析
+- [ ] 掌握代码级优化技巧
+- [ ] 理解内存管理和垃圾回收
+- [ ] 学会使用 NumPy 进行数值计算
+- [ ] 了解并发优化方法
+
+## 🎯 练习任务
+1. 使用 cProfile 分析慢程序，找出性能瓶颈
+2. 优化大数据处理脚本，运行时间减少 50%
+3. 实现 LRU 缓存系统
+4. 使用 NumPy 优化数值计算程序
+5. 编写分块处理大文件的程序
+6. 综合练习：将慢程序优化到最快`,difficulty: 3,
+                                                                status: 'PUBLISHED',
+                                                                categoryId: 1,
+                                                                tagIds: [68, 73, 164],
+                                                                createdAt: Date.now() - 2 * 86400000,
+                                                                updatedAt: Date.now() - 2 * 86400000
+                                                            }`;

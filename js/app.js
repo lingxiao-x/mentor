@@ -809,16 +809,54 @@ const App = {
     renderMarkdown(md) {
         if (!md) return '';
         let html = md;
+        // Detect and strip common leading whitespace (from template literal indentation)
+        const lines = html.split('\n');
+        // Compute indentation for each non-empty line
+        const indents = [];
+        for (const line of lines) {
+            if (!line.trim()) continue;
+            const indent = line.length - line.trimStart().length;
+            indents.push(indent);
+        }
+        if (indents.length > 0) {
+            // Find the most common indentation (mode)
+            const freq = {};
+            for (const ind of indents) {
+                freq[ind] = (freq[ind] || 0) + 1;
+            }
+            let modeIndent = 0;
+            let maxFreq = 0;
+            for (const [ind, count] of Object.entries(freq)) {
+                if (count > maxFreq && parseInt(ind) > 0) {
+                    maxFreq = count;
+                    modeIndent = parseInt(ind);
+                }
+            }
+            // Only strip if the mode indent is > 0 and appears in majority of lines
+            if (modeIndent > 0 && maxFreq > indents.length / 2) {
+                html = lines.map(l => {
+                    const indent = l.length - l.trimStart().length;
+                    if (indent >= modeIndent) return l.slice(modeIndent);
+                    return l;
+                }).join('\n');
+            }
+        }
+        // Code blocks: ```lang ... ```
         html = html.replace(/```(\w*)\n([\s\S]*?)```/g, '<pre><code>$2</code></pre>');
+        // Inline code: `code`
         html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+        // Headings
         html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>');
         html = html.replace(/^## (.+)$/gm, '<h2>$1</h2>');
         html = html.replace(/^# (.+)$/gm, '<h1>$1</h1>');
+        // Bold and italic
         html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
         html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
+        // Unordered lists
         html = html.replace(/^- (.+)$/gm, '<li>$1</li>');
         html = html.replace(/^\* (.+)$/gm, '<li>$1</li>');
         html = html.replace(/(<li>.*<\/li>)/s, '<ul>$1</ul>');
+        // Paragraphs and line breaks
         html = html.replace(/\n\n/g, '</p><p>');
         html = html.replace(/\n/g, '<br>');
         html = '<p>' + html + '</p>';

@@ -1,0 +1,234 @@
+                                                            {
+                                                                id: 1804,
+                                                                title: 'WPS VBA 高级编程',
+                                                                summary: '深入 WPS VBA 高级特性：Windows API、类模块、集合操作、跨应用联动与项目实战。',
+                                                                content: `# WPS VBA 高级编程
+
+## 🎯 学习目标
+- 掌握 VBA 高级编程技巧
+- 学会使用 Windows API 扩展 VBA 功能
+- 理解类模块的概念和使用
+- 能够操作集合和字典对象
+- 实现 WPS 各应用之间的跨应用联动
+
+## 📚 Windows API 调用
+
+### 什么是 Windows API
+Windows API 是操作系统提供的函数接口，可以用来扩展 VBA 的能力。
+
+### 声明 API 函数
+\\\`\\\`\\\`vba
+#Declare PtrSafe Function GetWindowText Lib "user32" _
+    Alias "GetWindowTextA" (ByVal hwnd As LongPtr, _
+    ByVal lpString As String, ByVal cch As Long) As Long
+
+#Declare PtrSafe Function GetForegroundWindow Lib "user32" () As LongPtr
+\\\`\\\`\\\`
+
+### 常用 API 函数
+| 功能 | API 函数 | 说明 |
+|------|----------|------|
+| 获取窗口标题 | GetWindowText | 获取指定窗口的标题文字 |
+| 获取活动窗口 | GetForegroundWindow | 获取当前活动窗口句柄 |
+| 播放声音 | PlaySound | 播放 WAV 声音文件 |
+| 读写注册表 | RegOpenKey/RegSetValue | 操作系统注册表 |
+| 创建快捷方式 | CreateShortcut | 在桌面创建快捷方式 |
+| 发送邮件 | ShellExecute | 调用默认邮件客户端 |
+
+### API 使用示例
+\\\`\\\`\\\`vba
+Sub GetActiveWindowTitle()
+    Dim hwnd As LongPtr
+    Dim title As String
+    hwnd = GetForegroundWindow()
+    title = String$(256, vbNullChar)
+    GetWindowText hwnd, title, 256
+    title = Left$(title, InStr(title, vbNullChar) - 1)
+    MsgBox "当前窗口: " & title
+End Sub
+
+Sub PlayAlertSound()
+    PlaySound "C:\\\\Windows\\\\Media\\\\notify.wav", 0, SND_FILENAME
+End Sub
+\\\`\\\`\\\`
+
+## 🏛️ 类模块编程
+
+### 创建类模块
+1. 在 VBA 编辑器中，点击「插入」→「类模块」
+2. 设置类的名称（如 clsEmployee）
+3. 定义属性和方法
+
+### 类的定义示例
+\\\`\\\`\\\`vba
+' clsEmployee 类模块
+Private m_Name As String
+Private m_Age As Integer
+Private m_Salary As Double
+
+Public Property Get Name() As String
+    Name = m_Name
+End Property
+
+Public Property Let Name(ByVal vNewValue As String)
+    m_Name = vNewValue
+End Property
+
+Public Property Get Age() As Integer
+    Age = m_Age
+End Property
+
+Public Property Let Age(ByVal vNewValue As Integer)
+    m_Age = vNewValue
+End Property
+
+Public Property Get Salary() As Double
+    Salary = m_Salary
+End Property
+
+Public Sub GiveRaise(ByVal Percent As Double)
+    m_Salary = m_Salary * (1 + Percent)
+End Sub
+
+Public Function GetInfo() As String
+    GetInfo = "姓名: " & m_Name & ", 年龄: " & m_Age
+End Function
+\\\`\\\`\\\`
+
+### 使用类
+\\\`\\\`\\\`vba
+Sub UseClass()
+    Dim emp As New clsEmployee
+    emp.Name = "张三"
+    emp.Age = 30
+    Debug.Print emp.GetInfo()
+    emp.GiveRaise 0.1
+End Sub
+\\\`\\\`\\\`
+
+## 📦 集合与字典
+
+### Collection 对象
+\\\`\\\`\\\`vba
+Sub CollectionDemo()
+    Dim col As New Collection
+    Dim item As Variant
+    col.Add "苹果", "fruit1"
+    col.Add "香蕉", "fruit2"
+    col.Add "橙子", "fruit3"
+    For Each item In col
+        Debug.Print item
+    Next item
+    Debug.Print "苹果: " & col("fruit1")
+End Sub
+\\\`\\\`\\\`
+
+### Dictionary 对象
+\\\`\\\`\\\`vba
+Sub DictionaryDemo()
+    Dim dict As Object
+    Set dict = CreateObject("Scripting.Dictionary")
+    dict.Add "姓名", "张三"
+    dict.Add "年龄", 30
+    dict.Add "职业", "工程师"
+    Dim key As Variant
+    For Each key In dict.Keys
+        Debug.Print key & ": " & dict(key)
+    Next key
+    If dict.Exists("姓名") Then
+        Debug.Print "姓名存在"
+    End If
+End Sub
+\\\`\\\`\\\`
+
+## 🔗 跨应用联动
+
+### WPS 文字与表格联动
+\\\`\\\`\\\`vba
+Sub TransferDataToSheet()
+    Dim etApp As Object
+    Dim wb As Object
+    Set etApp = CreateObject("Ket.Application")
+    etApp.Visible = True
+    Set wb = etApp.Workbooks.Add
+    wb.Worksheets(1).Cells(1, 1).Value = "来自文字的数据"
+    wb.SaveAs "C:\\\\data.xlsx"
+    wb.Close
+    etApp.Quit
+End Sub
+\\\`\\\`\\\`
+
+### WPS 文字与演示联动
+\\\`\\\`\\\`vba
+Sub CreatePresentationFromDoc()
+    Dim pptApp As Object
+    Dim pres As Object
+    Dim slide As Object
+    Set pptApp = CreateObject("Kwpp.Application")
+    pptApp.Visible = True
+    Set pres = pptApp.Presentations.Add
+    Set slide = pres.Slides.Add(1, 1)
+    slide.Shapes.Title.TextFrame.TextRange.Text = "来自文档的标题"
+    slide.Shapes.Placeholders(2).TextFrame.TextRange.Text = "文档内容摘要"
+    pres.SaveAs "C:\\\\demo.pptx"
+End Sub
+\\\`\\\`\\\`
+
+## 🛡️ 安全与权限
+
+### VBA 安全设置
+| 级别 | 说明 |
+|------|------|
+| 禁用所有宏 | 最安全，所有宏被禁用 |
+| 无符号宏 | 自动禁用未签名的宏 |
+| 已签名宏 | 可以运行已签名的宏 |
+| 低 | 允许所有宏（不推荐） |
+
+### 数字签名
+1. 使用 SelfCert 创建证书
+2. 为 VBA 项目签名
+3. 在信任中心设置信任来源
+
+## 🏗️ 项目实战
+
+### 综合案例：办公自动化系统
+\\\`\\\`\\\`vba
+' 1. 类模块 - Employee 类
+' 2. 标准模块 - 数据操作
+' 3. 事件模块 - 自动触发
+' 4. API 模块 - 扩展功能
+
+' 员工管理系统
+Sub EmployeeManagement()
+    Dim emp As New clsEmployee
+    Dim empCollection As New Collection
+    emp.Name = "李四"
+    emp.Age = 28
+    empCollection.Add emp
+    Dim e As clsEmployee
+    For Each e In empCollection
+        Debug.Print e.GetInfo()
+    Next e
+End Sub
+\\\`\\\`\\\`
+
+## ✅ 学习检查清单
+- [ ] 理解 Windows API 的使用方法
+- [ ] 掌握类模块的创建和使用
+- [ ] 能够操作 Collection 和 Dictionary
+- [ ] 实现 WPS 应用之间的跨应用联动
+- [ ] 了解 VBA 安全设置和数字签名
+
+## 🎯 练习任务
+1. 使用 Windows API 实现一个获取系统信息的工具
+2. 创建一个员工管理类，支持增删改查操作
+3. 使用 Dictionary 对象实现一个简单的配置管理器
+4. 编写代码实现 WPS 文字数据自动同步到 WPS 表格
+5. 创建一个使用 API 播放提示音的交互表单
+6. 综合练习：实现一个完整的办公自动化系统，包含类模块、API 调用、跨应用联动`,difficulty: 3,
+                                                                status: 'PUBLISHED',
+                                                                categoryId: 6,
+                                                                tagIds: [27, 65],
+                                                                createdAt: Date.now() - 6 * 86400000,
+                                                                updatedAt: Date.now() - 6 * 86400000
+                                                            }`;

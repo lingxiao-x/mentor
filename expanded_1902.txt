@@ -1,0 +1,231 @@
+                                                            {
+                                                                id: 1902,
+                                                                title: 'Python 并发编程',
+                                                                summary: '掌握多线程、多进程、协程与异步编程，编写高性能并发代码。',
+                                                                content: `# Python 并发编程
+
+## 🎯 学习目标
+- 理解并发和并行的区别
+- 掌握使用 threading 模块进行多线程编程
+- 学会使用 multiprocessing 模块进行多进程编程
+- 理解协程和 asyncio 的使用
+- 能够选择合适的并发模型解决实际问题
+
+## 📖 并发基础
+
+### 并发 vs 并行
+| 概念 | 说明 |
+|------|------|
+| 并发 | 同时处理多个任务（单核交替执行） |
+| 并行 | 同时执行多个任务（多核同时执行） |
+
+### Python 并发模型
+| 模型 | 适用场景 | 复杂度 |
+|------|----------|--------|
+| 多线程 | I/O 密集型任务 | 中 |
+| 多进程 | CPU 密集型任务 | 中 |
+| 协程/异步 | 高并发 I/O 场景 | 高 |
+
+## 🧵 多线程编程
+
+### threading 基础
+\\\`\\\`\\\`python
+import threading
+import time
+
+def worker(name, seconds):
+    print(f"线程 {name} 开始")
+    time.sleep(seconds)
+    print(f"线程 {name} 结束")
+
+threads = []
+for i in range(3):
+    t = threading.Thread(target=worker, args=(i, 1))
+    threads.append(t)
+    t.start()
+
+for t in threads:
+    t.join()
+print("所有线程完成")
+\\\`\\\`\\\`
+
+### 线程同步
+
+#### Lock
+\\\`\\\`\\\`python
+lock = threading.Lock()
+shared_data = 0
+
+def increment():
+    global shared_data
+    with lock:
+        shared_data += 1
+
+threads = [threading.Thread(target=increment) for _ in range(100)]
+for t in threads:
+    t.start()
+for t in threads:
+    t.join()
+print(f"结果: {shared_data}")
+\\\`\\\`\\\`
+
+#### Event
+\\\`\\\`\\\`python
+event = threading.Event()
+
+def waiter():
+    print("等待事件")
+    event.wait()
+    print("事件触发")
+
+def signaler():
+    time.sleep(1)
+    event.set()
+
+t1 = threading.Thread(target=waiter)
+t2 = threading.Thread(target=signaler)
+t1.start()
+t2.start()
+\\\`\\\`\\\`
+
+#### Semaphore
+\\\`\\\`\\\`python
+sem = threading.Semaphore(3)
+
+def access_resource(name):
+    with sem:
+        print(f"{name} 访问资源")
+        time.sleep(1)
+
+threads = [threading.Thread(target=access_resource, args=(i,)) for i in range(5)]
+for t in threads:
+    t.start()
+\\\`\\\`\\\`
+
+### GIL 全局解释器锁
+GIL 确保同一时刻只有一个线程执行 Python 字节码。
+对于 I/O 密集型任务，多线程仍然有效。
+
+## 🔀 多进程编程
+
+### multiprocessing 基础
+\\\`\\\`\\\`python
+import multiprocessing
+
+def cpu_bound_task(n):
+    total = 0
+    for i in range(n):
+        total += i * i
+    return total
+
+if __name__ == '__main__':
+    with multiprocessing.Pool(4) as pool:
+        results = pool.map(cpu_bound_task, [1000000] * 4)
+        print(f"结果: {results}")
+\\\`\\\`\\\`
+
+### 进程间通信
+\\\`\\\`\\\`python
+queue = multiprocessing.Queue()
+
+def producer():
+    for i in range(5):
+        queue.put(f"数据 {i}")
+
+def consumer(q):
+    while True:
+        item = q.get()
+        if item is None:
+            break
+        print(f"消费: {item}")
+
+if __name__ == '__main__':
+    p1 = multiprocessing.Process(target=producer)
+    p2 = multiprocessing.Process(target=consumer, args=(queue,))
+    p1.start()
+    p2.start()
+    p1.join()
+    queue.put(None)
+    p2.join()
+\\\`\\\`\\\`
+
+## 🎯 协程与异步
+
+### 协程基础
+\\\`\\\`\\\`python
+import asyncio
+
+async def hello():
+    print("开始")
+    await asyncio.sleep(1)
+    print("结束")
+
+asyncio.run(hello())
+\\\`\\\`\\\`
+
+### 多任务并发
+\\\`\\\`\\\`python
+async def task(name, seconds):
+    print(f"任务 {name} 开始")
+    await asyncio.sleep(seconds)
+    print(f"任务 {name} 结束")
+
+async def main():
+    await asyncio.gather(
+        task("A", 2),
+        task("B", 1),
+        task("C", 3)
+    )
+\\\`\\\`\\\`
+
+### 异步上下文管理器
+\\\`\\\`\\\`python
+class AsyncDatabase:
+    async def __aenter__(self):
+        print("连接数据库")
+        return self
+    async def __aexit__(self, exc_type, exc_val, exc_tb):
+        print("断开数据库")
+    async def query(self, sql):
+        await asyncio.sleep(0.1)
+        return f"查询结果: {sql}"
+\\\`\\\`\\\`
+
+## 📊 实战案例
+
+### 并发网页请求
+\\\`\\\`\\\`python
+import aiohttp
+
+async def fetch_url(session, url):
+    async with session.get(url) as response:
+        return await response.text()
+
+async def main():
+    urls = ["https://httpbin.org/get"] * 3
+    async with aiohttp.ClientSession() as session:
+        tasks = [fetch_url(session, url) for url in urls]
+        results = await asyncio.gather(*tasks)
+\\\`\\\`\\\`
+
+## ✅ 学习检查清单
+- [ ] 理解并发和并行的区别
+- [ ] 掌握 threading 模块的使用
+- [ ] 学会使用 Lock、Event 进行线程同步
+- [ ] 理解 GIL 及其影响
+- [ ] 掌握 multiprocessing 模块
+- [ ] 学会使用 asyncio 编写异步代码
+
+## 🎯 练习任务
+1. 使用多线程实现一个并发文件下载器
+2. 用多进程实现并行数据处理程序
+3. 使用 asyncio 编写并发 Web 爬虫
+4. 实现线程安全的计数器
+5. 编写异步 TCP 聊天服务器
+6. 综合练习：实现高并发 API 代理服务器`,difficulty: 3,
+                                                                status: 'PUBLISHED',
+                                                                categoryId: 1,
+                                                                tagIds: [68, 73],
+                                                                createdAt: Date.now() - 4 * 86400000,
+                                                                updatedAt: Date.now() - 4 * 86400000
+                                                            }`;
