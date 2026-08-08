@@ -1,13 +1,14 @@
 const Store = {
     DB_KEY: 'mentor_data',
-    VERSION: '1.6',
+    VERSION: '1.7',
 
     defaultData: () => ({
         version: Store.VERSION,
         parentCategories: [
             { id: 101, name: '编程与技术', icon: '💻', color: '#4f46e5' },
             { id: 102, name: '媒体与设计', icon: '🎨', color: '#f59e0b' },
-            { id: 103, name: '数据与智能', icon: '🤖', color: '#8b5cf6' }
+            { id: 103, name: '数据与智能', icon: '🤖', color: '#8b5cf6' },
+            { id: 104, name: '计算机等级考试', icon: '📋', color: '#ef4444' }
         ],
         categories: [
             { id: 1, name: '编程开发', color: '#ef4444', parentId: 101 },
@@ -17,7 +18,11 @@ const Store = {
             { id: 5, name: '网络安全', color: '#0ea5e9', parentId: 103 },
             { id: 6, name: '办公效率', color: '#d32f2f', parentId: 102 },
             { id: 7, name: 'Web前端', color: '#22c55e', parentId: 101 },
-            { id: 8, name: '开发工具', color: '#64748b', parentId: 101 }
+            { id: 8, name: '开发工具', color: '#64748b', parentId: 101 },
+            { id: 9, name: '一级考试', color: '#ef4444', parentId: 104 },
+            { id: 10, name: '二级考试', color: '#f97316', parentId: 104 },
+            { id: 11, name: '三级考试', color: '#dc2626', parentId: 104 },
+            { id: 12, name: '四级考试', color: '#991b1b', parentId: 104 }
         ],
         tags: [
             { id: 1, name: '基础' },
@@ -5444,6 +5449,930 @@ MIT OCW / Stanford / CSAPP / CLRS / GitHub`,
                 tagIds: [153, 115],
                 createdAt: Date.now() - 1 * 86400000,
                 updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1101,
+                title: '计算机一级考试：基础知识',
+                summary: '计算机一级MS Office/WPS考试核心知识点：计算机基础、操作系统、办公软件、网络安全。',
+                content: `# 计算机一级考试指南
+
+## 一、计算机基础知识
+
+### 1. 计算机的发展
+- 第一台计算机：ENIAC（1946年，美国）
+- 发展阶段：电子管 → 晶体管 → 集成电路 → 大规模/超大规模集成电路
+- 我国计算机发展里程碑
+
+### 2. 计算机分类
+- 按规模：巨型机、大型机、中型机、小型机、微型机
+- 按用途：通用计算机、专用计算机
+
+### 3. 计算机工作原理
+- 冯·诺依曼体系结构：存储程序、顺序执行
+- 五大部件：运算器、控制器、存储器、输入设备、输出设备
+
+### 4. 数制与编码
+\`\`\`
+二进制 (Binary) - 0, 1
+十进制 (Decimal) - 0-9
+十六进制 (Hex) - 0-9, A-F
+
+转换示例：
+(1010)₂ = (10)₁₀ = (A)₁₆
+(255)₁₀ = (11111111)₂ = (FF)₁₆
+\`\`\`
+
+### 5. ASCII 编码
+- 7位二进制表示一个字符
+- 共128个字符（0-127）
+- 数字：48-57，大写字母：65-90，小写字母：97-122
+
+## 二、操作系统 (Windows)
+
+### 1. 基本操作
+- 窗口操作：最小化、最大化、关闭、移动
+- 菜单操作：下拉菜单、快捷菜单
+- 对话框操作
+
+### 2. 文件管理
+\`\`\`
+文件命名规则：
+- 文件名最长255个字符
+- 不能使用 \\ / : * ? " < > |
+- 不区分大小写
+- 扩展名表示文件类型
+\`\`\`
+
+### 3. 控制面板
+- 添加/删除程序
+- 日期和时间设置
+- 显示设置
+- 用户账户管理
+
+## 三、办公软件
+
+### Word 核心考点
+- 文本格式化：字体、字号、颜色、对齐
+- 段落格式化：缩进、行距、段落间距
+- 样式的使用与修改
+- 表格操作
+- 图文混排
+
+### Excel 核心考点
+\`\`\`
+常用函数：
+- SUM(range)       求和
+- AVERAGE(range)    平均值
+- MAX/MIN(range)    最大/最小
+- COUNT(range)      计数
+- IF(cond, T, F)    条件判断
+- VLOOKUP(...)      垂直查找
+\`\`\`
+
+- 数据排序、筛选、分类汇总
+- 图表创建与编辑
+- 数据透视表
+
+## 四、网络与安全
+
+### 1. 网络基础
+- IP地址：IPv4 (32位)、IPv6 (128位)
+- 域名系统 DNS
+- HTTP/HTTPS 协议
+
+### 2. 安全意识
+- 密码设置原则：长度≥8位，包含大小写字母、数字、符号
+- 防范钓鱼网站
+- 定期更新杀毒软件
+- 不随意点击陌生链接
+
+## 五、考试技巧
+1. 合理分配时间：理论30分钟，操作90分钟
+2. 先易后难，确保会做的题不丢分
+3. 操作题注意保存路径和文件名
+4. 理论题重点复习历年真题`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 9,
+                tagIds: [1, 3],
+                createdAt: Date.now() - 30 * 86400000,
+                updatedAt: Date.now() - 30 * 86400000
+            },
+            {
+                id: 1102,
+                title: '计算机一级：Word 排版技巧',
+                summary: 'Word 高级排版：样式、目录、页眉页脚、分栏、公式编辑、邮件合并。',
+                content: `# Word 高级排版
+
+## 1. 样式与格式刷
+\`\`\`
+创建样式：
+1. 选中文字 → 设置格式
+2. 右键"样式"面板 → 创建快捷样式
+3. 应用到其他段落
+
+格式刷：单击用一次，双击连续使用
+\`\`\`
+
+## 2. 自动目录
+1. 使用"标题1""标题2""标题3"样式
+2. 引用 → 目录 → 自动目录
+3. 更新目录：右键 → 更新域
+
+## 3. 页眉页脚
+- 首页不同设计
+- 奇偶页不同
+- 插入章节标题
+- 页码设置
+
+## 4. 分栏与分节
+- 页面布局 → 分栏
+- 分节符实现不同页面设置
+- 报刊式排版
+
+## 5. 公式编辑
+- 插入 → 公式
+- 常用符号模板
+- 公式编号
+
+## 6. 邮件合并
+\`\`\`
+步骤：
+1. 创建数据源 (Excel/Access)
+2. 主文档中插入合并域
+3. 预览结果
+4. 完成合并
+\`\`\``,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 9,
+                tagIds: [2],
+                createdAt: Date.now() - 25 * 86400000,
+                updatedAt: Date.now() - 25 * 86400000
+            },
+            {
+                id: 1103,
+                title: '计算机一级：Excel 函数与数据管理',
+                summary: 'Excel 核心函数、数据透视表、条件格式、数据验证、高级筛选。',
+                content: `# Excel 核心功能
+
+## 1. 常用函数详解
+
+### 数学与统计
+\`\`\`excel
+=SUM(A1:A10)          '求和
+=AVERAGE(B1:B50)      '平均
+=COUNT(C1:C100)       '数字计数
+=COUNTA(D1:D100)      '非空计数
+=COUNTIF(E1:E50,">60")'条件计数
+=SUMIF(A1:A100,"<100",B1:B100) '条件求和
+\`\`\`
+
+### 查找与引用
+\`\`\`excel
+=VLOOKUP(key, table, col, FALSE)
+=HLOOKUP(key, table, row, FALSE)
+=INDEX(array, row, col)
+=MATCH(lookup_value, array, type)
+=INDIRECT("A"&ROW())
+\`\`\`
+
+### 逻辑函数
+\`\`\`excel
+=IF(A2>=60,"及格","不及格")
+=IFS(A2>=90,"A",A2>=80,"B",A2>=60,"C",TRUE,"D")
+=AND(A2>=60,B2>=60)
+=OR(A2="优秀",B2="优秀")
+\`\`\`
+
+## 2. 数据透视表
+\`\`\`
+操作步骤：
+1. 选中数据区域
+2. 插入 → 数据透视表
+3. 拖放字段：行/列/值/筛选
+4. 设置汇总方式
+5. 创建透视图
+\`\`\`
+
+## 3. 条件格式
+- 突出显示单元格规则
+- 项目选取规则（前10名等）
+- 数据条、色阶、图标集
+- 公式确定规则
+
+## 4. 数据验证
+- 限制输入范围
+- 下拉列表
+- 输入提示
+- 出错警告
+
+## 5. 高级筛选
+\`\`\`
+条件区域设置：
+- 同一行：AND 关系
+- 不同行：OR 关系
+- 字段名必须与表头一致
+\`\`\``,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 9,
+                tagIds: [2, 3],
+                createdAt: Date.now() - 20 * 86400000,
+                updatedAt: Date.now() - 20 * 86400000
+            },
+            {
+                id: 1104,
+                title: '计算机二级：MS Office 高级应用',
+                summary: '二级Office考试重点：函数计算、数据透视、VBA宏、PowerPoint高级技巧。',
+                content: `# 计算机二级 Office 高级应用
+
+## 一、Excel 高级应用
+
+### 1. 复杂函数组合
+\`\`\`excel
+'多条件查找
+=INDEX(数据区, MATCH(1, (条件1)*(条件2), 0), 列号)
+
+'动态统计
+=OFFSET(起始点, 0, 0, COUNTA(列), 1)
+
+'去重统计
+=SUMPRODUCT(1/COUNTIF(范围, 范围))
+\`\`\`
+
+### 2. 数组公式
+\`\`\`excel
+{=SUM((条件1)*(条件2)*(求和区域))}
+{=LARGE(IF(条件, 数据), ROW(INDIRECT("1:10")))}
+\`\`\`
+
+### 3. VBA 基础
+\`\`\`vba
+Sub 求和示例()
+    Dim i As Integer, total As Double
+    For i = 1 To 100
+        total = total + Cells(i, 1).Value
+    Next i
+    MsgBox "总和：" & total
+End Sub
+
+Sub 格式化表格()
+    Range("A1:D100").Font.Bold = True
+    Range("A1:D100").Interior.Color = RGB(255, 230, 180)
+End Sub
+\`\`\`
+
+## 二、Word 高级应用
+
+### 1. 宏与自动化
+\`\`\`vba
+Sub 批量设置标题()
+    Selection.Style = ActiveDocument.Styles("标题 1")
+    Selection.Font.Size = 16
+    Selection.Font.Bold = True
+End Sub
+\`\`\`
+
+### 2. 域与自动化
+- 交叉引用
+- 书签
+- 邮件合并进阶
+- 表单域
+
+## 三、PowerPoint 高级
+
+### 1. 母版设计
+- 幻灯片母版
+- 讲义母版
+- 备注母版
+
+### 2. 动画与交互
+- 触发器动画
+- 自定义路径
+- 超链接交互
+- VBA 按钮交互
+
+### 3. 演示文稿优化
+- 图片压缩
+- 视频嵌入
+- PDF 导出
+- 幻灯片放映设置`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 10,
+                tagIds: [2, 3],
+                createdAt: Date.now() - 45 * 86400000,
+                updatedAt: Date.now() - 45 * 86400000
+            },
+            {
+                id: 1105,
+                title: '计算机二级：Python 程序设计',
+                summary: '二级 Python 考试核心：语法基础、数据类型、流程控制、函数、文件操作、常用库。',
+                content: `# 二级 Python 考试指南
+
+## 一、基础语法
+
+### 1. 变量与数据类型
+\`\`\`python
+# 基本类型
+int_num = 42
+float_num = 3.14
+str_val = "Hello"
+bool_val = True
+
+# 容器类型
+list_val = [1, 2, 3]           # 有序可变
+tuple_val = (1, 2, 3)          # 有序不可变
+dict_val = {"a": 1, "b": 2}    # 键值对
+set_val = {1, 2, 3}            # 集合
+\`\`\`
+
+### 2. 流程控制
+\`\`\`python
+# 条件语句
+score = 85
+if score >= 90:
+    grade = "A"
+elif score >= 80:
+    grade = "B"
+elif score >= 60:
+    grade = "C"
+else:
+    grade = "D"
+
+# 循环
+for i in range(1, 11):
+    print(i)
+
+while n > 0:
+    n -= 1
+\`\`\`
+
+## 二、核心功能
+
+### 1. 函数
+\`\`\`python
+def fibonacci(n):
+    if n <= 1:
+        return n
+    a, b = 0, 1
+    for _ in range(2, n + 1):
+        a, b = b, a + b
+    return b
+
+# Lambda 表达式
+square = lambda x: x ** 2
+\`\`\`
+
+### 2. 列表/字典推导式
+\`\`\`python
+squares = [x**2 for x in range(10)]
+evens = [x for x in range(20) if x % 2 == 0]
+word_len = {w: len(w) for w in ["hello", "world"]}
+\`\`\`
+
+### 3. 文件操作
+\`\`\`python
+# 读取文件
+with open("data.txt", "r", encoding="utf-8") as f:
+    content = f.read()
+    lines = f.readlines()
+
+# 写入文件
+with open("output.txt", "w", encoding="utf-8") as f:
+    f.write("Hello World\\n")
+    f.writelines(["line1\\n", "line2\\n"])
+
+# CSV 操作
+import csv
+with open("data.csv", "r") as f:
+    reader = csv.DictReader(f)
+    for row in reader:
+        print(row)
+\`\`\`
+
+## 三、常用库
+
+### 1. 标准库
+\`\`\`python
+import os, sys, datetime, json, re
+import collections, itertools, functools
+
+# 日期时间
+from datetime import datetime, timedelta
+now = datetime.now()
+future = now + timedelta(days=7)
+
+# JSON 处理
+data = {"name": "张三", "age": 20}
+json_str = json.dumps(data, ensure_ascii=False)
+parsed = json.loads(json_str)
+\`\`\`
+
+### 2. 第三方库
+\`\`\`python
+# 数据分析
+import pandas as pd
+import numpy as np
+
+# 网页爬虫
+import requests
+from bs4 import BeautifulSoup
+
+# 数据可视化
+import matplotlib.pyplot as plt
+
+# GUI
+import tkinter as tk
+\`\`\`
+
+## 四、常考算法
+1. 排序算法（冒泡、选择、快速）
+2. 查找算法（顺序、二分）
+3. 递归与动态规划
+4. 字符串处理
+5. 基本的面向对象编程`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 10,
+                tagIds: [2, 3, 7],
+                createdAt: Date.now() - 40 * 86400000,
+                updatedAt: Date.now() - 40 * 86400000
+            },
+            {
+                id: 1106,
+                title: '计算机三级：数据库技术',
+                summary: '三级数据库技术：SQL语言、数据库设计、范式理论、存储过程、事务与锁。',
+                content: `# 三级数据库技术
+
+## 一、SQL 语言核心
+
+### 1. 查询语句
+\`\`\`sql
+-- 基础查询
+SELECT name, age FROM students WHERE age > 20;
+
+-- 多表连接
+SELECT s.name, c.course_name
+FROM students s
+INNER JOIN enrollments e ON s.id = e.student_id
+INNER JOIN courses c ON e.course_id = c.id;
+
+-- 聚合与分组
+SELECT dept, AVG(salary) as avg_sal
+FROM employees
+GROUP BY dept
+HAVING AVG(salary) > 5000;
+
+-- 子查询
+SELECT * FROM students
+WHERE id IN (SELECT student_id FROM scholarships WHERE amount > 1000);
+\`\`\`
+
+### 2. 数据操作
+\`\`\`sql
+-- 插入
+INSERT INTO students(name, age, dept)
+VALUES ('张三', 21, '计算机');
+
+-- 更新
+UPDATE students SET age = age + 1 WHERE id = 1;
+
+-- 删除
+DELETE FROM students WHERE graduated = 1;
+\`\`\`
+
+### 3. 表结构定义
+\`\`\`sql
+CREATE TABLE students (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(50) NOT NULL,
+    age INT CHECK (age >= 18),
+    dept VARCHAR(30),
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 建立索引
+CREATE INDEX idx_name ON students(name);
+CREATE UNIQUE INDEX idx_email ON users(email);
+\`\`\`
+
+## 二、数据库设计
+
+### 1. 范式理论
+- **1NF**：属性不可再分
+- **2NF**：消除非主属性对候选码的部分依赖
+- **3NF**：消除非主属性对候选码的传递依赖
+- **BCNF**：每个决定因素都是候选码
+- **4NF**：消除非平凡且非函数依赖的多值依赖
+
+### 2. E-R 模型
+- 实体（矩形）
+- 属性（椭圆）
+- 联系（菱形：1:1, 1:N, M:N）
+
+### 3. 模式分解
+- 无损连接
+- 保持函数依赖
+
+## 三、高级特性
+
+### 1. 存储过程
+\`\`\`sql
+CREATE PROCEDURE get_student(IN sid INT)
+BEGIN
+    SELECT * FROM students WHERE id = sid;
+END;
+
+CALL get_student(1);
+\`\`\`
+
+### 2. 触发器
+\`\`\`sql
+CREATE TRIGGER audit_log
+AFTER INSERT ON students
+FOR EACH ROW
+BEGIN
+    INSERT INTO logs(action, time, detail)
+    VALUES ('INSERT', NOW(), CONCAT('新增学生:', NEW.name));
+END;
+\`\`\`
+
+### 3. 事务控制
+\`\`\`sql
+BEGIN;
+UPDATE accounts SET balance = balance - 100 WHERE id = 1;
+UPDATE accounts SET balance = balance + 100 WHERE id = 2;
+COMMIT;
+-- 出错时 ROLLBACK;
+\`\`\`
+
+## 四、考试重点
+1. SQL 语句编写（占比60%+）
+2. 范式判断与模式分解
+3. E-R 图设计
+4. 存储过程与触发器
+5. 事务与并发控制`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 11,
+                tagIds: [2, 3],
+                createdAt: Date.now() - 50 * 86400000,
+                updatedAt: Date.now() - 50 * 86400000
+            },
+            {
+                id: 1107,
+                title: '计算机三级：网络技术',
+                summary: '三级网络技术：OSI模型、TCP/IP、路由协议、网络安全、Linux网络配置。',
+                content: `# 三级网络技术
+
+## 一、网络基础
+
+### 1. OSI 七层模型
+\`\`\`
+7. 应用层    → HTTP, FTP, SMTP, DNS
+6. 表示层    → SSL/TLS, 数据格式转换
+5. 会话层    → NetBIOS, RPC
+4. 传输层    → TCP, UDP
+3. 网络层    → IP, ICMP, ARP
+2. 数据链路层 → Ethernet, PPP
+1. 物理层    → 光纤, 双绞线, 无线
+\`\`\`
+
+### 2. TCP/IP 模型
+\`\`\`
+应用层 → HTTP, DNS, SSH
+传输层 → TCP (可靠), UDP (高效)
+网际层 → IP, ICMP
+网络接口层 → Ethernet, WiFi
+\`\`\`
+
+## 二、IP 与路由
+
+### 1. IP 地址
+\`\`\`
+IPv4: 32位，点分十进制
+  - A类: 1.0.0.0 - 127.255.255.255 (大型)
+  - B类: 128.0.0.0 - 191.255.255.255 (中型)
+  - C类: 192.0.0.0 - 223.255.255.255 (小型)
+  - D类: 224.0.0.0 - 239.255.255.255 (组播)
+  - E类: 240.0.0.0 - 255.255.255.255 (保留)
+
+子网掩码：255.255.255.0 (/24)
+私有地址：10.x.x.x, 172.16-31.x.x, 192.168.x.x
+\`\`\`
+
+### 2. 路由协议
+\`\`\`
+- RIP: 距离向量，最大15跳
+- OSPF: 链路状态，区域划分
+- BGP: 路径向量，AS之间
+- ICMP: Ping, Traceroute
+\`\`\`
+
+## 三、网络服务
+
+### 1. 常用协议
+\`\`\`
+HTTP: 80端口，明文传输
+HTTPS: 443端口，TLS加密
+FTP: 21端口，文件传输
+DNS: 53端口，域名解析
+SMTP: 25端口，邮件发送
+POP3: 110端口，邮件接收
+IMAP: 143端口，邮件访问
+SSH: 22端口，远程登录
+\`\`\`
+
+### 2. DHCP 与 NAT
+- DHCP 动态分配 IP
+- NAT 网络地址转换（私有→公有IP）
+- PAT 端口地址转换
+
+## 四、网络安全
+
+### 1. 常见攻击
+- DoS/DDoS 拒绝服务
+- SQL 注入
+- XSS 跨站脚本
+- CSRF 跨站请求伪造
+- 中间人攻击
+- 社会工程学
+
+### 2. 防护措施
+- 防火墙（包过滤/应用层网关）
+- IDS/IPS 入侵检测/防御
+- WAF Web应用防火墙
+- VPN 虚拟专用网
+- 定期补丁更新
+- 安全编码实践
+
+## 五、Linux 网络配置
+\`\`\`bash
+# 查看网络接口
+ip addr show
+ifconfig
+
+# 配置 IP
+ip addr add 192.168.1.100/24 dev eth0
+ip link set eth0 up
+
+# 路由配置
+ip route add default via 192.168.1.1
+route -n
+
+# DNS 配置
+cat /etc/resolv.conf
+
+# 防火墙
+iptables -L -n
+iptables -A INPUT -p tcp --dport 80 -j ACCEPT
+\`\`\``,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 11,
+                tagIds: [2, 3],
+                createdAt: Date.now() - 48 * 86400000,
+                updatedAt: Date.now() - 48 * 86400000
+            },
+            {
+                id: 1108,
+                title: '计算机四级：软件设计师',
+                summary: '四级软件设计师：软件工程、数据结构、算法、操作系统、编译原理、数据库系统。',
+                content: `# 四级软件设计师
+
+## 一、数据结构与算法
+
+### 1. 线性结构
+\`\`\`
+- 数组：随机访问，O(1)查找
+- 链表：顺序访问，O(1)插入/删除
+- 栈：后进先出，递归、表达式求值
+- 队列：先进先出，BFS、任务调度
+- 串：KMP算法、BF算法
+\`\`\`
+
+### 2. 树形结构
+\`\`\`
+- 二叉树遍历：前序、中序、后序、层序
+- 二叉搜索树：中序遍历得有序序列
+- 平衡树：AVL、红黑树、B树/B+树
+- 堆：完全二叉树，优先队列
+- 哈夫曼树：最小带权路径长度
+\`\`\`
+
+### 3. 图
+- 存储：邻接矩阵、邻接表
+- 遍历：DFS（栈/递归）、BFS（队列）
+- 最短路径：Dijkstra、Floyd
+- 最小生成树：Prim、Kruskal
+- 拓扑排序、关键路径
+
+### 4. 排序算法
+\`\`\`
+冒泡排序 O(n²) 稳定
+选择排序 O(n²) 不稳定
+插入排序 O(n²) 稳定
+快速排序 O(nlogn) 不稳定
+归并排序 O(nlogn) 稳定
+堆排序 O(nlogn) 不稳定
+希尔排序 O(n^1.3) 不稳定
+基数排序 O(k×n) 稳定
+\`\`\`
+
+## 二、操作系统
+
+### 1. 进程管理
+- 进程状态：新建、就绪、运行、阻塞、终止
+- 进程调度：FCFS、SJF、RR、优先级
+- 进程同步：互斥、信号量、管程
+- 死锁：必要条件、预防、避免、检测
+
+### 2. 内存管理
+- 连续分配：单一、固定分区、动态分区
+- 非连续分配：分页、分段、段页式
+- 虚拟内存：页面置换算法
+  - OPT最优、FIFO、LRU、LFU、Clock
+- 缺页率、工作集
+
+### 3. 文件系统
+- 文件物理结构：连续、链接、索引
+- 目录结构：单级、两级、树形、图
+- 文件分配表：FAT、NTFS、Ext4
+
+## 三、软件工程
+
+### 1. 软件开发模型
+- 瀑布模型：阶段式，文档驱动
+- 原型模型：快速构建原型
+- 螺旋模型：风险驱动
+- V模型：测试与开发对应
+- 敏捷开发：Scrum、极限编程
+
+### 2. UML 图
+- 结构图：类图、对象图、组件图、部署图
+- 行为图：用例图、时序图、活动图、状态图
+
+### 3. 测试方法
+\`\`\`
+- 单元测试：白盒，覆盖分支/路径
+- 集成测试：模块间接口
+- 系统测试：功能、性能、安全
+- 验收测试：用户确认
+- 黑盒测试：等价类、边界值
+- 白盒测试：逻辑覆盖、基本路径
+\`\`\`
+
+## 四、数据库系统
+- SQL 语言（数据定义、操纵、控制）
+- 关系代数与关系演算
+- 范式理论（1NF~BCNF）
+- 事务特性：ACID
+- 并发控制：封锁、时间戳、乐观
+- 恢复技术：日志、检查点
+
+## 五、编译原理
+- 词法分析：正则表达式、NFA/DFA
+- 语法分析：LL(1)、LR(0)、SLR、LALR
+- 语义分析：类型检查、中间代码生成
+- 代码优化：局部优化、循环优化、全局优化`,
+                difficulty: 4,
+                status: 'PUBLISHED',
+                categoryId: 12,
+                tagIds: [2, 3],
+                createdAt: Date.now() - 60 * 86400000,
+                updatedAt: Date.now() - 60 * 86400000
+            },
+            {
+                id: 1109,
+                title: '计算机四级：数据库工程师',
+                summary: '四级数据库工程师：数据库原理、设计与实现、事务管理、性能优化、分布式数据库。',
+                content: `# 四级数据库工程师
+
+## 一、数据库原理
+
+### 1. 关系模型
+- 关系、元组、属性、码
+- 关系代数：选择、投影、连接、除
+- 关系演算：元组演算、域演算
+
+### 2. 数据模型
+- 层次模型（树状）
+- 网络模型（网状）
+- 关系模型（表）
+- 面向对象模型
+
+## 二、SQL 深入
+
+### 1. 复杂查询
+\`\`\`sql
+-- 排名查询
+SELECT name, score,
+       RANK() OVER (ORDER BY score DESC) as rank
+FROM students;
+
+-- 累计统计
+SELECT dept, month, sales,
+       SUM(sales) OVER (PARTITION BY dept ORDER BY month) as cumulative
+FROM monthly_sales;
+
+-- 透视查询
+SELECT year,
+       SUM(CASE WHEN quarter=1 THEN amount END) as Q1,
+       SUM(CASE WHEN quarter=2 THEN amount END) as Q2,
+       SUM(CASE WHEN quarter=3 THEN amount END) as Q3,
+       SUM(CASE WHEN quarter=4 THEN amount END) as Q4
+FROM orders
+GROUP BY year;
+\`\`\`
+
+### 2. 存储过程与函数
+\`\`\`sql
+CREATE OR REPLACE PROCEDURE transfer(
+    from_id INT, to_id INT, amount DECIMAL)
+IS
+    v_balance DECIMAL;
+BEGIN
+    SELECT balance INTO v_balance
+    FROM accounts WHERE id = from_id FOR UPDATE;
+    
+    IF v_balance < amount THEN
+        RAISE insufficient_funds;
+    END IF;
+    
+    UPDATE accounts SET balance = balance - amount WHERE id = from_id;
+    UPDATE accounts SET balance = balance + amount WHERE id = to_id;
+    COMMIT;
+EXCEPTION
+    WHEN insufficient_funds THEN
+        ROLLBACK;
+END;
+\`\`\`
+
+## 三、事务与并发控制
+
+### 1. ACID 特性
+- **原子性** (Atomicity)：要么全做，要么全不做
+- **一致性** (Consistency)：数据保持一致
+- **隔离性** (Isolation)：并发事务互不干扰
+- **持久性** (Durability)：提交后永久保存
+
+### 2. 封锁协议
+- 一级封锁：修改前加 X 锁
+- 二级封锁：读取前加 S 锁、修改前加 X 锁
+- 三级封锁：读取前加 S 锁并保持到事务结束
+
+### 3. 隔离级别
+\`\`\`
+读未提交 → 脏读、不可重复读、幻读
+读已提交 → 不可重复读、幻读
+可重复读 → 幻读
+串行化 → 无
+\`\`\`
+
+## 四、性能优化
+
+### 1. 索引优化
+- B+树索引：等值、范围查询
+- 哈希索引：等值查询
+- 全文索引：文本搜索
+- 覆盖索引：索引包含所有查询列
+
+### 2. 查询优化
+\`\`\`sql
+-- EXPLAIN 分析执行计划
+EXPLAIN SELECT * FROM orders WHERE customer_id = 123;
+
+-- 避免全表扫描
+SELECT * FROM big_table WHERE indexed_col = 'value';
+
+-- 使用 LIMIT 分页
+SELECT * FROM products ORDER BY id LIMIT 20 OFFSET 100;
+
+-- 避免 SELECT *
+SELECT id, name, price FROM products;
+
+-- 使用 JOIN 代替子查询
+\`\`\`
+
+### 3. 数据库设计
+- 合理的范式（3NF 为标准）
+- 适度反范式（空间换时间）
+- 分区表（水平/垂直分区）
+- 读写分离、主从复制
+
+## 五、分布式数据库
+- 分片策略：水平分片、垂直分片
+- 分布式事务：两阶段提交 (2PC)
+- CAP 定理：一致性、可用性、分区容错性
+- BASE 理论：基本可用、软状态、最终一致`,
+                difficulty: 4,
+                status: 'PUBLISHED',
+                categoryId: 12,
+                tagIds: [2, 3],
+                createdAt: Date.now() - 55 * 86400000,
+                updatedAt: Date.now() - 55 * 86400000
             }
         ],
         errorLogs: [

@@ -184,9 +184,15 @@ const App = {
             ? Store.getSubCategories(this.selectedParent) 
             : Store.getCategories();
 
-        const notes = this.searchKeyword ? 
-            Store.searchNotes(this.searchKeyword).filter(n => (n.type || 'tutorial') === 'tutorial') : 
-            Store.getNotes(this.selectedCategory, 'tutorial');
+        let notes;
+        if (this.searchKeyword) {
+            notes = Store.searchNotes(this.searchKeyword).filter(n => (n.type || 'tutorial') === 'tutorial');
+        } else if (this.selectedParent && !this.selectedCategory) {
+            const subCatIds = Store.getSubCategories(this.selectedParent).map(c => c.id);
+            notes = Store.getNotes(null, 'tutorial').filter(n => subCatIds.includes(n.categoryId));
+        } else {
+            notes = Store.getNotes(this.selectedCategory, 'tutorial');
+        }
 
         return `
             <div class="search-box">
