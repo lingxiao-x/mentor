@@ -1,6 +1,6 @@
 const Store = {
     DB_KEY: 'mentor_data',
-    VERSION: '1.7',
+    VERSION: '1.8',
 
     defaultData: () => ({
         version: Store.VERSION,
@@ -8,7 +8,8 @@ const Store = {
             { id: 101, name: '编程与技术', icon: '💻', color: '#4f46e5' },
             { id: 102, name: '媒体与设计', icon: '🎨', color: '#f59e0b' },
             { id: 103, name: '数据与智能', icon: '🤖', color: '#8b5cf6' },
-            { id: 104, name: '计算机等级考试', icon: '📋', color: '#ef4444' }
+            { id: 104, name: '计算机等级考试', icon: '📋', color: '#ef4444' },
+            { id: 105, name: '环境配置教学', icon: '⚙️', color: '#0891b2' }
         ],
         categories: [
             { id: 1, name: '编程开发', color: '#ef4444', parentId: 101 },
@@ -22,7 +23,13 @@ const Store = {
             { id: 9, name: '一级考试', color: '#ef4444', parentId: 104 },
             { id: 10, name: '二级考试', color: '#f97316', parentId: 104 },
             { id: 11, name: '三级考试', color: '#dc2626', parentId: 104 },
-            { id: 12, name: '四级考试', color: '#991b1b', parentId: 104 }
+            { id: 12, name: '四级考试', color: '#991b1b', parentId: 104 },
+            { id: 13, name: '开发环境', color: '#0891b2', parentId: 105 },
+            { id: 14, name: 'Python环境', color: '#0ea5e9', parentId: 105 },
+            { id: 15, name: 'Java环境', color: '#f97316', parentId: 105 },
+            { id: 16, name: '前端环境', color: '#22c55e', parentId: 105 },
+            { id: 17, name: '数据库环境', color: '#8b5cf6', parentId: 105 },
+            { id: 18, name: 'Linux配置', color: '#eab308', parentId: 105 }
         ],
         tags: [
             { id: 1, name: '基础' },
@@ -201,7 +208,27 @@ const Store = {
             { id: 161, name: '云计算' },
             { id: 162, name: 'DevOps' },
             { id: 163, name: '微服务架构' },
-            { id: 164, name: '性能优化' }
+            { id: 164, name: '性能优化' },
+            // 环境配置教学
+            { id: 165, name: '环境配置' },
+            { id: 166, name: '开发环境搭建' },
+            { id: 167, name: 'Python环境配置' },
+            { id: 168, name: 'Java环境配置' },
+            { id: 169, name: '前端环境配置' },
+            { id: 170, name: 'Node.js环境' },
+            { id: 171, name: 'C/C++环境' },
+            { id: 172, name: '数据库环境配置' },
+            { id: 173, name: 'MySQL配置' },
+            { id: 174, name: 'MongoDB配置' },
+            { id: 175, name: 'Redis配置' },
+            { id: 176, name: 'Linux基础配置' },
+            { id: 177, name: 'Windows环境' },
+            { id: 178, name: 'macOS环境' },
+            { id: 179, name: '环境变量配置' },
+            { id: 180, name: '包管理器使用' },
+            { id: 181, name: '版本控制工具' },
+            { id: 182, name: 'Docker环境配置' },
+            { id: 183, name: 'Anaconda配置' }
         ],
         notes: [
             {
@@ -739,15 +766,64 @@ df.to_csv("output.csv", index=False)
 
 ## 应用场景
 
-- 批量生成成绩单、证书、邀请函
-- 批量打印工资条、准考证
+- 批量生成成绩单、毕业证书、邀请函
+- 批量打印工资条、准考证、录取通知书
+- 批量发送客户信件、合同文件
 
-## 操作步骤
+## 完整操作步骤
 
-1. 准备 Excel 数据源（第一行表头）
-2. 创建主文档，固定内容
-3. 邮件 → 选择收件人 → 使用现有列表
-4. 插入合并域 → 预览 → 完成并合并`,
+### 第一步：准备数据源
+1. 新建 Excel 表格，第一行为表头（姓名、学号、成绩等）
+2. 确保数据格式统一，无空行空列
+3. 保存为 .xlsx 文件
+
+### 第二步：创建主文档
+1. 新建 WPS 文字文档
+2. 输入固定内容（证书抬头、正文等）
+3. 预留需要变化的位置
+
+### 第三步：连接数据源
+1. 菜单「邮件」→「选择收件人」→「使用现有列表」
+2. 选择准备好的 Excel 文件
+3. 在弹出的"选取表格"对话框中选择对应工作表
+4. 勾选"第一行包含列标题"
+
+### 第四步：插入合并域
+1. 将光标放在需要变化的位置
+2. 点击「插入合并域」下拉按钮
+3. 选择对应字段（如姓名、成绩）
+4. 重复操作完成所有可变位置
+
+### 第五步：预览与完成
+1. 点击「预览结果」查看第一条记录
+2. 使用导航按钮逐条检查
+3. 确认无误后点击「完成并合并」
+4. 选择「编辑单个文档」保存全部结果
+
+## 高级技巧
+
+### 条件判断
+\`\`\`
+{ IF { MERGEFIELD 成绩 } > 60 "及格" "不及格" }
+\`\`\`
+
+### 分组显示
+- 使用「规则」→「记录编号」添加序号
+- 分组输出：按班级/部门分页
+
+### 标签打印
+1. 新建标签模板
+2. 设置行列数
+3. 批量填充数据
+4. 打印或导出 PDF
+
+## 常见问题
+| 问题 | 解决方案 |
+|------|----------|
+| 域显示代码而非值 | 按 Alt+F9 切换显示 |
+| 数据连接失败 | 检查 Excel 是否被占用 |
+| 合并结果乱码 | 确保数据源编码为 UTF-8 |
+| 图片不显示 | 使用「 IncludePicture 」域 |`,
                 difficulty: 3,
                 status: 'PUBLISHED',
                 categoryId: 6,
@@ -811,23 +887,92 @@ df.to_csv("output.csv", index=False)
                 summary: '掌握查找引用三大神器，让跨表数据匹配轻而易举。',
                 content: `# 高级查找函数
 
-## VLOOKUP
+## VLOOKUP 详解
 
-\`\`\`
-=VLOOKUP(查找值, 查找区域, 返回列号, 精确/模糊)
+### 基本语法
+\`\`\`excel
+=VLOOKUP(查找值, 查找区域, 返回列号, 匹配方式)
 \`\`\`
 
-## INDEX + MATCH
+### 参数说明
+- 查找值：要查找的内容（如 A2）
+- 查找区域：包含查找值和返回值的区域
+- 返回列号：从查找区域第一列算起的列序号
+- 匹配方式：FALSE(0)精确，TRUE(1)模糊
 
+### 实战示例
+\`\`\`excel
+'从商品表查找价格
+=VLOOKUP(A2, 商品表!A:D, 3, FALSE)
+
+'从员工表查找部门
+=VLOOKUP(B2, 员工表!A:F, 5, FALSE)
+
+'跨表多条件查找
+=VLOOKUP(A2&B2, IFERROR(商品表!A:A&商品表!B:B, ""), 3, FALSE)
 \`\`\`
-=INDEX(返回列, MATCH(查找值, 查找列, 0))
+
+### VLOOKUP 常见坑
+1. 查找值必须在查找区域的第一列
+2. 精确匹配用 FALSE/0，不要省略
+3. 支持通配符：*（任意字符）、?（单个字符）
+4. 大数据量时性能差，考虑用 INDEX+MATCH
+
+## INDEX + MATCH 组合
+
+### 基本语法
+\`\`\`excel
+=INDEX(返回区域, MATCH(查找值, 查找列, 0))
+\`\`\`
+
+### 优势
+- 查找列可以在返回列的左边或右边
+- 支持从下往上查找
+- 大数据量时更高效
+
+### 实战示例
+\`\`\`excel
+'基本查找
+=INDEX(C:C, MATCH(A2, A:A, 0))
+
+'多条件查找
+=INDEX(E:E, MATCH(1, (A:A=条件1)*(B:B=条件2), 0))
+
+'行列双查找
+=INDEX(数据区域, MATCH(行值, 行表头, 0), MATCH(列值, 列表头, 0))
 \`\`\`
 
 ## 其他查找函数
 
-- INDIRECT：动态引用
-- CHOOSE：按索引取值
-- SWITCH：多条件映射`,
+### INDIRECT 动态引用
+\`\`\`excel
+=INDIRECT("Sheet"&ROW()&"!A1")
+=INDIRECT(A1&"!B2")
+\`\`\`
+
+### CHOOSE 索引选择
+\`\`\`excel
+=CHOOSE(WEEKDAY(A1), "日", "一", "二", "三", "四", "五", "六")
+\`\`\`
+
+### SWITCH 多条件映射
+\`\`\`excel
+=SWITCH(MONTH(A1),
+    1,"一月",2,"二月",3,"三月",
+    4,"四月",5,"五月",6,"六月",
+    7,"七月",8,"八月",9,"九月",
+    10,"十月",11,"十一月",12,"十二月",
+    "未知")
+\`\`\`
+
+## 函数选择建议
+| 场景 | 推荐函数 |
+|------|----------|
+| 简单单列查找 | VLOOKUP |
+| 多条件查找 | INDEX+MATCH |
+| 动态引用 | INDIRECT |
+| 按索引取值 | CHOOSE |
+| 多值映射 | SWITCH / IFS |`,
                 difficulty: 3,
                 status: 'PUBLISHED',
                 categoryId: 6,
@@ -841,21 +986,91 @@ df.to_csv("output.csv", index=False)
                 summary: '用宏自动化重复操作，用 VBA 编写自定义函数。',
                 content: `# WPS 宏与 VBA
 
-## 显示开发工具
+## 前置准备
 
-文件 → 选项 → 自定义功能区 → 勾选「开发工具」
+### 显示开发工具
+1. 文件 → 选项 → 自定义功能区
+2. 勾选「开发工具」→ 确定
 
-## 录制宏
+### 宏安全设置
+1. 文件 → 选项 → 安全中心 → 宏设置
+2. 选择「禁用无数字签署的所有宏」
+3. 建议添加受信任位置
 
-\`\`\`
+## 宏录制与运行
+
+### 录制宏
 1. 开发工具 → 录制宏
-2. 设置宏名 + 快捷键
-3. 执行操作
-4. 停止录制
+2. 设置宏名（不能有空格和中文）
+3. 设置快捷键（可选）
+4. 选择保存位置
+5. 执行操作（所有操作会被记录）
+6. 点击「停止录制」
+
+### 运行宏
+\`\`\`
+方法1：开发工具 → 宏 → 选择宏 → 运行
+方法2：按设置的快捷键
+方法3：绑定到按钮/图形
 \`\`\`
 
-## VBA 基础
+### 编辑宏
+1. 打开 VBA 编辑器（Alt+F11）
+2. 在左侧项目资源管理器找到模块
+3. 双击模块打开代码窗口
+4. 修改代码后保存
 
+## VBA 基础语法
+
+### 变量与数据类型
+\`\`\`vba
+Dim name As String
+Dim age As Integer
+Dim price As Double
+Dim flag As Boolean
+Dim dateVal As Date
+\`\`\`
+
+### 条件与循环
+\`\`\`vba
+' If 判断
+If score >= 90 Then
+    grade = "A"
+ElseIf score >= 80 Then
+    grade = "B"
+Else
+    grade = "C"
+End If
+
+' For 循环
+For i = 1 To 100
+    Cells(i, 1).Value = i
+Next i
+
+' Do While 循环
+Do While Range("A1").Value <> ""
+    n = n + 1
+    Range("A" & n).Value = Range("A1").Value
+    Range("A1").Value = Range("A1").Value - 1
+Loop
+\`\`\`
+
+### 常用对象操作
+\`\`\`vba
+' 操作单元格
+Range("A1").Value = "Hello"
+Cells(1, 1).Font.Bold = True
+
+' 操作工作表
+Sheets("Sheet1").Name = "新名称"
+Sheets.Add After:=Sheets(Sheets.Count)
+
+' 操作当前工作表
+ActiveSheet.Name = "当前表"
+ActiveSheet.Cells.Font.Size = 12
+\`\`\`
+
+### 常用内置函数
 \`\`\`vba
 Sub HelloWorld()
     MsgBox "Hello, WPS!"
@@ -868,7 +1083,49 @@ Function Discount(price, level)
         Discount = price * 0.9
     End If
 End Function
-\`\`\``,
+
+Function CalcTax(amount As Double) As Double
+    CalcTax = amount * 0.13
+End Function
+\`\`\`
+
+## 实战案例
+
+### 批量处理数据
+\`\`\`vba
+Sub FormatData()
+    Dim lastRow As Long
+    Dim i As Integer
+    lastRow = Sheets("数据").Cells(Rows.Count, 1).End(xlUp).Row
+    
+    For i = 2 To lastRow
+        Cells(i, 2).Value = Cells(i, 1).Value * 1.1
+        Cells(i, 2).NumberFormat = "0.00"
+    Next i
+    
+    MsgBox "处理完成！"
+End Sub
+\`\`\`
+
+### 数据验证自动化
+\`\`\`vba
+Sub AddValidation()
+    With Range("A2:A100").Validation
+        .Delete
+        .Add Type:=xlValidateList, Formula1:="选项1,选项2,选项3"
+    End With
+End Sub
+\`\`\`
+
+## 调试技巧
+1. 断点：F9 在代码行设断点
+2. 单步执行：F8 逐行执行
+3. 查看变量：鼠标悬停或 Debug.Print
+4. 立即窗口：Ctrl+G 打开
+
+## 保存格式
+- 启用宏的工作簿：.xlsm / .etm
+- 普通工作簿：不支持宏，保存为 .xlsx`,
                 difficulty: 3,
                 status: 'PUBLISHED',
                 categoryId: 6,
@@ -882,24 +1139,79 @@ End Function
                 summary: 'WPS 云文档支持实时多人协作、评论、版本历史与权限控制。',
                 content: `# WPS 云文档协同
 
-## 分享文档
+## 开启云文档
+1. 打开 WPS → 点击左上角「新建」
+2. 选择「云文档」或「新建在线文档」
+3. 文档自动保存到云端
 
-- 链接分享：设置查看/编辑/评论权限
-- 指定人员：通过账号邀请
+## 分享与权限设置
 
-## 协作特色
+### 分享方式
+1. 点击右上角「分享」按钮
+2. 选择分享方式：
+   - 链接分享：生成链接，设置权限
+   - 邀请协作：输入 WPS 账号/手机号
 
-- 实时看到他人光标位置
-- 评论：选中文字 → 添加评论 → @某人
-- 版本历史：随时对比恢复
+### 权限等级
+| 角色 | 可查看 | 可编辑 | 可评论 | 可分享 | 可删除 |
+|------|--------|--------|--------|--------|--------|
+| 所有者 | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 管理员 | ✅ | ✅ | ✅ | ✅ | ❌ |
+| 编辑者 | ✅ | ✅ | ✅ | ❌ | ❌ |
+| 评论者 | ✅ | ❌ | ✅ | ❌ | ❌ |
+| 查看者 | ✅ | ❌ | ❌ | ❌ | ❌ |
 
-## 权限角色
+### 安全设置
+- 开启「仅指定成员可访问」
+- 设置有效期：7天/30天/自定义
+- 开启「禁止复制、导出、打印」
 
-| 角色 | 权限 |
-|------|------|
-| 所有者 | 全部权限 |
-| 可编辑 | 修改、评论、分享 |
-| 仅查看 | 只读 |`,
+## 实时协作
+
+### 多人同时编辑
+- 每位协作者有不同颜色的光标
+- 名字显示在光标旁
+- 正在编辑的段落有高亮边框
+
+### 评论功能
+\`\`\`
+1. 选中要评论的文字/单元格
+2. 点击「评论」按钮或按 Ctrl+Alt+M
+3. 输入评论内容
+4. @某人通知特定成员
+5. 解决评论：标记为已解决
+\`\`\`
+
+### 版本历史
+1. 点击右上角「文件」→「版本历史」
+2. 查看所有历史版本列表
+3. 对比差异：两个版本并排显示
+4. 恢复版本：选择历史版本 → 恢复
+
+## 团队协作技巧
+
+### 模板库
+- 创建常用文档模板（周报、会议纪要）
+- 团队模板共享
+
+### 文件夹管理
+- 创建团队文件夹，集中管理文档
+- 拖拽移动文件
+- 收藏常用文档
+
+### 通知设置
+- 文档更新通知
+- 评论/提及通知
+- 权限变更通知
+
+## 与本地文档对比
+| 功能 | 本地文档 | 云文档 |
+|------|----------|--------|
+| 存储 | 本地硬盘 | WPS云空间 |
+| 协作 | ❌ | ✅ 实时多人 |
+| 版本 | 手动备份 | 自动版本历史 |
+| 访问 | 仅本机 | 任何设备 |
+| 离线 | ✅ | 需联网（可离线编辑后同步） |`,
                 difficulty: 3,
                 status: 'PUBLISHED',
                 categoryId: 6,
@@ -913,32 +1225,126 @@ End Function
                 summary: '数组公式批量计算，SUMPRODUCT 多条件统计，突破普通函数局限。',
                 content: `# 数组公式与 SUMPRODUCT
 
-## 数组公式
+## 数组公式基础
 
-- 用 Ctrl+Shift+Enter 确认
-- 可以同时处理一组数据
+### 什么是数组公式
+- 可以同时处理一组（数组）数据的公式
+- 用 Ctrl+Shift+Enter 确认（数组公式会自动添加 { }）
+- 支持一维和二维数组运算
 
+### 基本运算
 \`\`\`excel
-# 批量求和
+' 批量求和
 {=SUM(A2:A10*B2:B10)}
+
+' 批量求平均
+{=AVERAGE(A2:A10*2)}
+
+' 条件求和
+{=SUM(IF(A2:A10>50, A2:A10, 0))}
 \`\`\`
 
-## SUMPRODUCT
-
+### 数组常量
 \`\`\`excel
-# 多条件计数
-=SUMPRODUCT((条件1)*(条件2))
+' 一维横向数组
+={1,2,3,4,5}
 
-# 多条件求和
-=SUMPRODUCT((条件1)*(条件2)*求和区域)
+' 一维纵向数组
+={1;2;3;4;5}
+
+' 二维数组
+={1,2,3;4,5,6;7,8,9}
 \`\`\`
 
-## 实战
-
+### TRANSPOSE 转置
 \`\`\`excel
-# 统计华东区销售额>100的订单
+' 将一行数据转为一列
+=TRANSPOSE(A1:E1)
+
+' 将一列数据转为一行
+=TRANSPOSE(A1:A5)
+\`\`\`
+
+## SUMPRODUCT 详解
+
+### 基本语法
+\`\`\`excel
+=SUMPRODUCT(数组1, [数组2], ...)
+\`\`\`
+
+### 核心功能
+- 多条件计数
+- 多条件求和
+- 加权平均
+- 跨表统计
+
+### 多条件计数
+\`\`\`excel
+' 单条件计数
+=SUMPRODUCT((A2:A100="华东")*1)
+
+' 多条件计数（AND关系）
 =SUMPRODUCT((A2:A100="华东")*(D2:D100>100))
-\`\`\``,
+
+' 多条件计数（OR关系）
+=SUMPRODUCT((A2:A100="华东")+(A2:A100="华南"))
+\`\`\`
+
+### 多条件求和
+\`\`\`excel
+' 单条件求和
+=SUMPRODUCT((A2:A100="华东")*C2:C100)
+
+' 多条件求和
+=SUMPRODUCT((A2:A100="华东")*(B2:B100="产品A")*D2:D100)
+
+' 排除空值
+=SUMPRODUCT((A2:A100<>"")*(B2:B100>0)*C2:C100)
+\`\`\`
+
+### 加权平均
+\`\`\`excel
+' 按数量加权计算平均单价
+=SUMPRODUCT(单价区域, 数量区域) / SUM(数量区域)
+
+' 示例
+=SUMPRODUCT(B2:B10, C2:C10) / SUM(C2:C10)
+\`\`\`
+
+## 实战案例
+
+### 案例1：销售数据分析
+\`\`\`excel
+' 统计华东区销售额>100的订单数
+=SUMPRODUCT((A2:A100="华东")*(D2:D100>100))
+
+' 计算各区域销售额
+=SUMPRODUCT((区域列="华东")*销售额列)
+=SUMPRODUCT((区域列="华南")*销售额列)
+
+' 计算产品A的平均售价
+=SUMPRODUCT((产品列="A")*售价列) / SUMPRODUCT((产品列="A")*1)
+\`\`\`
+
+### 案例2：成绩统计
+\`\`\`excel
+' 统计男生90分以上人数
+=SUMPRODUCT((性别列="男")*(成绩列>=90))
+
+' 计算女生平均分
+=SUMPRODUCT((性别列="女")*成绩列) / SUMPRODUCT((性别列="女")*1)
+
+' 统计各科都及格的人数
+=SUMPRODUCT((语文>=60)*(数学>=60)*(英语>=60))
+\`\`\`
+
+## 注意事项
+| 问题 | 解决方案 |
+|------|----------|
+| 数组公式不生效 | 确认用 Ctrl+Shift+Enter 结束 |
+| SUMPRODUCT 返回错误 | 检查数据范围是否等长 |
+| 大数组性能差 | 考虑用 PivotTable 或 VBA |
+| 文本数字混合 | 用 -- 或 *1 转为数值 |`,
                 difficulty: 3,
                 status: 'PUBLISHED',
                 categoryId: 6,
@@ -6373,6 +6779,1997 @@ SELECT id, name, price FROM products;
                 tagIds: [2, 3],
                 createdAt: Date.now() - 55 * 86400000,
                 updatedAt: Date.now() - 55 * 86400000
+            },
+            {
+                id: 1280,
+                title: '开发环境配置完全指南：从零搭建你的编程工作台',
+                summary: '涵盖 Windows / macOS / Linux 三平台开发环境搭建，一次搞定所有配置。',
+                content: `# 开发环境配置完全指南
+
+## 为什么要配置开发环境
+
+开发环境是编程的"地基"，包括：
+- 编程语言运行时（Python、Java、Node.js 等）
+- 代码编辑器/IDE
+- 版本控制工具
+- 调试工具与插件
+- 包管理器
+
+## Windows 平台配置
+
+### 必备工具清单
+| 工具 | 用途 | 下载地址 |
+|------|------|----------|
+| Git | 版本控制 | git-scm.com |
+| VS Code | 代码编辑器 | code.visualstudio.com |
+| Python | 编程语言 | python.org |
+| Node.js | JavaScript 运行时 | nodejs.org |
+| JDK | Java 开发包 | adoptium.net |
+
+### Windows 环境变量设置
+\`\`\`
+1. 右键「此电脑」→ 属性 → 高级系统设置
+2. 点击「环境变量」
+3. 在「系统变量」中找到 Path
+4. 点击「编辑」→「新建」
+5. 添加路径（如 C:\\Python312\\）
+\`\`\`
+
+### Windows Terminal + WSL2
+\`\`\`powershell
+# 以管理员身份运行 PowerShell
+wsl --install
+# 安装 Ubuntu 发行版
+# 重启后设置用户名密码
+\`\`\`
+
+## macOS 平台配置
+
+### 安装 Homebrew（包管理器）
+\`\`\`bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# 使用 Homebrew 安装软件
+brew install python node git
+brew install --cask visual-studio-code
+\`\`\`
+
+### macOS 环境变量配置
+\`\`\`bash
+# 编辑 ~/.zshrc 或 ~/.bash_profile
+export PATH="/usr/local/bin:$PATH"
+export JAVA_HOME=$(/usr/libexec/java_home)
+export MAVEN_HOME=/usr/local/apache-maven
+
+# 立即生效
+source ~/.zshrc
+\`\`\`
+
+## Linux 平台配置
+
+### Ubuntu/Debian
+\`\`\`bash
+# 更新系统
+sudo apt update && sudo apt upgrade -y
+
+# 安装开发工具
+sudo apt install -y git curl wget vim build-essential
+sudo apt install -y python3 python3-pip python3-venv
+sudo apt install -y nodejs npm
+
+# 设置 Python3 为默认
+sudo update-alternatives --install /usr/bin/python python /usr/bin/python3 1
+\`\`\`
+
+### CentOS/RHEL
+\`\`\`bash
+sudo yum update -y
+sudo yum groupinstall -y "Development Tools"
+sudo yum install -y git curl wget
+sudo yum install -y python3 python3-pip
+\`\`\`
+
+## IDE 配置建议
+
+### VS Code 必装插件
+| 插件 | 功能 |
+|------|------|
+| Chinese Language Pack | 中文语言包 |
+| Python | Python 开发 |
+| ESLint + Prettier | 代码规范 |
+| GitLens | Git 可视化 |
+| Remote SSH | 远程开发 |
+| Live Server | 实时预览 |
+
+### JetBrains 系列
+- PyCharm：Python 开发
+- IntelliJ IDEA：Java 开发
+- WebStorm：前端开发
+- CLion：C/C++ 开发
+- Rider：.NET 开发
+
+## 环境验证清单
+配置完成后，逐个验证：
+\`\`\`bash
+# Git 版本
+git --version
+
+# Python 版本
+python --version
+
+# Node.js 版本
+node --version
+
+# npm 版本
+npm --version
+
+# Java 版本
+java --version
+
+# 编译器
+gcc --version
+g++ --version
+\`\`\`
+
+## 常见问题
+| 问题 | 解决方案 |
+|------|----------|
+| 命令找不到 | 检查 PATH 环境变量 |
+| 版本冲突 | 使用版本管理器（pyenv、nvm、sdkman） |
+| 权限不足 | Linux/macOS 用 sudo，Windows 用管理员 |
+| 编码问题 | 设置 UTF-8：export LANG=en_US.UTF-8 |`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 13,
+                tagIds: [165, 166, 177, 178],
+                createdAt: Date.now() - 30 * 86400000,
+                updatedAt: Date.now() - 30 * 86400000
+            },
+            {
+                id: 1281,
+                title: 'Python 开发环境配置：从安装到虚拟环境',
+                summary: 'Python 多版本管理、虚拟环境、包管理器、Anaconda 完整配置指南。',
+                content: `# Python 开发环境配置
+
+## 安装 Python
+
+### 官方安装
+\`\`\`bash
+# Windows：下载安装包
+# 勾选 "Add Python to PATH"
+python.org/downloads
+
+# macOS / Linux
+brew install python@3.12
+sudo apt install python3 python3-pip python3-venv
+
+# 验证
+python --version
+# Python 3.12.x
+\`\`\`
+
+### 版本管理器 pyenv
+\`\`\`bash
+# 安装 pyenv
+curl https://pyenv.run | bash
+
+# 配置环境变量（添加到 ~/.zshrc）
+export PYENV_ROOT="$HOME/.pyenv"
+export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init -)"
+
+# 安装指定版本
+pyenv install 3.11.7
+pyenv install 3.12.0
+
+# 设置全局版本
+pyenv global 3.12.0
+
+# 设置项目版本
+cd my-project
+pyenv local 3.11.7
+\`\`\`
+
+## 虚拟环境
+
+### venv（内置）
+\`\`\`bash
+# 创建虚拟环境
+python -m venv venv
+
+# 激活
+# Windows: venv\\Scripts\\activate
+# macOS/Linux: source venv/bin/activate
+
+# 退出虚拟环境
+deactivate
+\`\`\`
+
+### virtualenv
+\`\`\`bash
+pip install virtualenv
+virtualenv -p python3 myenv
+source myenv/bin/activate
+\`\`\`
+
+### conda（Anaconda/Miniconda）
+\`\`\`bash
+# 创建环境
+conda create -n myenv python=3.11
+# 激活
+conda activate myenv
+# 安装包
+conda install numpy pandas
+# 或用 pip
+pip install requests flask
+# 查看所有环境
+conda env list
+\`\`\`
+
+## 包管理
+
+### pip 使用
+\`\`\`bash
+# 安装单个包
+pip install requests
+# 安装指定版本
+pip install django==4.2.0
+# 安装多个包
+pip install -r requirements.txt
+# 升级包
+pip install --upgrade package
+# 卸载
+pip uninstall package
+# 导出依赖
+pip freeze > requirements.txt
+\`\`\`
+
+### requirements.txt 文件
+\`\`\`txt
+# 生成
+pip freeze > requirements.txt
+
+# 安装
+pip install -r requirements.txt
+
+# 常用格式
+requests==2.31.0
+django>=4.2.0
+flask
+\`\`\`
+
+## IDE 配置
+
+### VS Code Python 配置
+1. 安装 Python 插件
+2. 选择解释器：Ctrl+Shift+P → "Python: Select Interpreter"
+3. 配置 settings.json：
+\`\`\`json
+{
+    "python.defaultInterpreterPath": "./venv/bin/python",
+    "python.testing.pytestEnabled": true,
+    "python.analysis.extraPaths": ["src"],
+    "editor.formatOnSave": true,
+    "python.linting.pylintEnabled": true
+}
+\`\`\`
+
+### PyCharm 配置
+1. File → Settings → Project → Python Interpreter
+2. 添加虚拟环境：Add → Virtualenv Environment
+3. 配置代码格式化：Black / isort
+4. 配置测试框架：pytest
+
+## 实战：从零创建项目
+\`\`\`bash
+# 1. 创建项目目录
+mkdir my-python-project && cd my-python-project
+
+# 2. 创建虚拟环境
+python -m venv venv
+
+# 3. 激活环境
+source venv/bin/activate
+
+# 4. 安装依赖
+pip install requests flask
+pip freeze > requirements.txt
+
+# 5. 创建项目结构
+mkdir src tests
+touch src/__init__.py src/main.py
+touch tests/__init__.py
+
+# 6. 编写代码
+# src/main.py
+\`\`\`python
+def hello(name: str) -> str:
+    return f"Hello, {name}!"
+
+if __name__ == "__main__":
+    print(hello("World"))
+\`\`\`
+
+# 7. 运行
+python src/main.py
+\`\`\`
+
+## 常见问题
+| 问题 | 解决方案 |
+|------|----------|
+| pip 安装速度慢 | 使用国内镜像：pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple |
+| 环境激活失败 | 检查脚本路径，Windows 可能需要 Set-ExecutionPolicy |
+| 多个 Python 版本 | 使用 pyenv 管理 |
+| conda 环境冲突 | 使用 conda env remove -n name 删除 |`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 14,
+                tagIds: [167, 183, 165],
+                createdAt: Date.now() - 28 * 86400000,
+                updatedAt: Date.now() - 28 * 86400000
+            },
+            {
+                id: 1282,
+                title: 'Java 开发环境配置：JDK、Maven、Gradle 全流程',
+                summary: 'JDK 安装、环境变量、构建工具、IDE 配置，完整 Java 开发环境搭建。',
+                content: `# Java 开发环境配置
+
+## JDK 安装
+
+### 选择 JDK 发行版
+| 发行版 | 特点 | 下载 |
+|--------|------|------|
+| Oracle JDK | 官方版本 | oracle.com/java |
+| OpenJDK | 开源免费 | openjdk.org |
+| Temurin (Eclipse) | 推荐开发 | adoptium.net |
+| Amazon Corretto | AWS 版本 | corretto.github.io |
+| Azul Zulu | 多平台 | azul.com |
+
+### 安装 JDK 17（LTS 推荐）
+\`\`\`bash
+# Windows：下载 .msi 安装包，默认路径安装
+
+# macOS
+brew install --cask temurin17
+
+# Linux
+# Ubuntu
+sudo apt install openjdk-17-jdk
+
+# CentOS
+sudo yum install java-17-openjdk
+
+# 验证
+java -version
+# openjdk version "17.0.x" ...
+javac -version
+\`\`\`
+
+## 环境变量配置
+
+### Windows
+\`\`\`
+JAVA_HOME = C:\\Program Files\\Java\\jdk-17
+Path 添加 %JAVA_HOME%\\bin
+\`\`\`
+
+### macOS / Linux
+\`\`\`bash
+# 添加到 ~/.zshrc 或 ~/.bashrc
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk
+export PATH=$JAVA_HOME/bin:$PATH
+export CLASSPATH=.:$JAVA_HOME/lib
+
+# 立即生效
+source ~/.zshrc
+
+# 验证
+echo $JAVA_HOME
+java -version
+\`\`\`
+
+## 构建工具配置
+
+### Maven 配置
+\`\`\`bash
+# 下载 Maven
+curl -LO https://dlcdn.apache.org/maven/maven-3/3.9.6/binaries/apache-maven-3.9.6-bin.tar.gz
+tar -xzf apache-maven-3.9.6-bin.tar.gz
+
+# 配置环境变量
+export MAVEN_HOME=/path/to/apache-maven-3.9.6
+export PATH=$MAVEN_HOME/bin:$PATH
+
+# 验证
+mvn --version
+
+# 配置国内镜像（~/.m2/settings.xml）
+\`\`\`xml
+<settings>
+  <mirrors>
+    <mirror>
+      <id>aliyun</id>
+      <mirrorOf>central</mirrorOf>
+      <url>https://maven.aliyun.com/repository/central</url>
+    </mirror>
+  </mirrors>
+</settings>
+\`\`\`
+
+### Gradle 配置
+\`\`\`bash
+# 安装
+brew install gradle
+# 或使用 Gradle Wrapper（推荐）
+gradle wrapper
+
+# 生成 gradlew 脚本
+./gradlew build
+./gradlew run
+\`\`\`
+
+## IDE 配置
+
+### IntelliJ IDEA
+1. 下载：jetbrains.com/idea
+2. 安装后配置 JDK：File → Project Structure → SDKs
+3. 配置 Maven：Settings → Build Tools → Maven
+4. 常用插件：Lombok、Key Promoter X、Rainbow Brackets
+
+### VS Code + Java 插件
+\`\`\`json
+// settings.json
+{
+    "java.configuration.runtimes": [
+        {
+            "name": "JavaSE-17",
+            "path": "/usr/lib/jvm/java-17-openjdk",
+            "default": true
+        }
+    ]
+}
+\`\`\`
+
+## 实战：创建第一个项目
+
+### Maven 项目
+\`\`\`bash
+# 生成项目
+mvn archetype:generate \\
+    -DgroupId=com.example \\
+    -DartifactId=hello-world \\
+    -Dversion=1.0.0 \\
+    -Dpackage=com.example.hello
+
+cd hello-world
+mvn compile
+mvn package
+java -jar target/hello-world-1.0.0.jar
+\`\`\`
+
+### 代码示例
+\`\`\`java
+package com.example.hello;
+
+public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, Java!");
+        
+        // Java 17 新特性：Switch 表达式
+        String day = "MONDAY";
+        String result = switch (day) {
+            case "MONDAY", "FRIDAY" -> "busy";
+            case "SUNDAY" -> "rest";
+            default -> "normal";
+        };
+        System.out.println(result);
+    }
+}
+\`\`\`
+
+## 常见问题
+| 问题 | 解决方案 |
+|------|----------|
+| JAVA_HOME 未设置 | 配置环境变量指向 JDK 根目录 |
+| Maven 下载慢 | 配置阿里云/华为云镜像 |
+| 版本冲突 | 使用 SDKMAN 管理多版本 |
+| IDEA 找不到 JDK | 在 Project Structure 中手动添加 |`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 15,
+                tagIds: [168, 179, 165],
+                createdAt: Date.now() - 27 * 86400000,
+                updatedAt: Date.now() - 27 * 86400000
+            },
+            {
+                id: 1283,
+                title: 'Node.js 前端环境配置与包管理器使用',
+                summary: 'Node.js 安装、npm/yarn/pnpm 对比、前端项目初始化、开发调试配置。',
+                content: `# Node.js 前端环境配置
+
+## Node.js 安装
+
+### 版本管理器 nvm（推荐）
+\`\`\`bash
+# 安装 nvm
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+
+# 配置环境变量（添加到 ~/.zshrc）
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \\. "$NVM_DIR/nvm.sh"
+
+# 常用命令
+nvm install 20        # 安装 Node.js 20
+nvm install 18        # 安装 Node.js 18
+nvm use 20            # 切换版本
+nvm alias default 20  # 设置默认版本
+nvm ls                # 查看已安装版本
+\`\`\`
+
+### 直接安装
+\`\`\`bash
+# macOS
+brew install node
+
+# Windows：nodejs.org 下载 LTS 版本
+
+# Ubuntu
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+sudo apt install nodejs
+
+# 验证
+node --version   # v20.x.x
+npm --version    # 10.x.x
+\`\`\`
+
+## 包管理器对比
+
+| 特性 | npm | yarn | pnpm |
+|------|-----|------|------|
+| 安装速度 | 慢 | 快 | 最快 |
+| 磁盘占用 | 高 | 高 | 低（硬链接） |
+| Monorepo | workspaces | workspaces | workspaces |
+| 自动 peer 依赖 | ❌ | ❌ | ✅ |
+| 锁文件 | package-lock.json | yarn.lock | pnpm-lock.yaml |
+
+### npm 使用
+\`\`\`bash
+# 初始化项目
+npm init -y
+
+# 安装依赖
+npm install              # 安装所有依赖
+npm install vue react    # 安装运行时依赖
+npm install -D typescript # 安装开发依赖
+npm install -g vite      # 全局安装
+
+# 其他命令
+npm update               # 更新所有包
+npm outdated             # 查看过期包
+npm run dev              # 运行脚本
+npm publish              # 发布到 npm
+\`\`\`
+
+### pnpm 使用（推荐）
+\`\`\`bash
+# 全局安装
+npm install -g pnpm
+
+# 常用命令
+pnpm install
+pnpm add vue
+pnpm add -D vite
+pnpm run dev
+
+# Monorepo
+pnpm workspace init
+pnpm add -w typescript  # 根目录安装
+\`\`\`
+
+## 前端项目初始化
+
+### Vite 创建项目
+\`\`\`bash
+# 创建 Vue 项目
+pnpm create vite my-vue-app --template vue
+# 创建 React 项目
+pnpm create vite my-react-app --template react-ts
+# 创建 Svelte 项目
+pnpm create vite my-svelte-app --template svelte
+
+cd my-vue-app
+pnpm install
+pnpm dev          # 启动开发服务器
+pnpm build        # 构建生产版本
+pnpm preview      # 预览生产版本
+\`\`\`
+
+### Next.js 创建项目
+\`\`\`bash
+npx create-next-app@latest my-app \\
+    --typescript \\
+    --tailwind \\
+    --app \\
+    --src-dir
+
+cd my-app
+npm run dev
+\`\`\`
+
+## 配置国内镜像
+\`\`\`bash
+# npm 镜像
+npm config set registry https://registry.npmmirror.com
+
+# pnpm 镜像
+pnpm config set registry https://registry.npmmirror.com
+
+# yarn 镜像
+yarn config set registry https://registry.npmmirror.com
+
+# 验证
+npm config get registry
+\`\`\`
+
+## 开发环境配置
+
+### ESLint + Prettier
+\`\`\`bash
+pnpm add -D eslint prettier
+pnpm eslint --init
+\`\`\`json
+// .eslintrc.json
+{
+    "extends": ["eslint:recommended", "plugin:vue/vue3-recommended"],
+    "rules": {
+        "no-unused-vars": "warn"
+    }
+}
+\`\`\`
+\`\`\`json
+// .prettierrc
+{
+    "semi": false,
+    "singleQuote": true,
+    "tabWidth": 2
+}
+\`\`\`
+
+### Git hooks（Husky）
+\`\`\`bash
+pnpm add -D husky lint-staged
+npx husky init
+echo "npx lint-staged" > .husky/pre-commit
+\`\`\`json
+// package.json
+{
+    "lint-staged": {
+        "*.{js,ts,vue}": ["eslint --fix", "prettier --write"]
+    }
+}
+\`\`\`
+
+## 常见问题
+| 问题 | 解决方案 |
+|------|----------|
+| npm install 卡死 | 切换到国内镜像 |
+| node-sass 编译失败 | 用 sass 替代 |
+| 端口被占用 | 修改 vite.config.js 的 server.port |
+| 依赖版本冲突 | 删除 node_modules 和 lock 文件重装 |`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 16,
+                tagIds: [169, 170, 180],
+                createdAt: Date.now() - 25 * 86400000,
+                updatedAt: Date.now() - 25 * 86400000
+            },
+            {
+                id: 1284,
+                title: 'C/C++ 开发环境配置：编译器、调试器、IDE',
+                summary: 'GCC/Clang 安装、CMake 配置、调试技巧，C/C++ 多平台开发环境搭建。',
+                content: `# C/C++ 开发环境配置
+
+## 编译器选择
+
+| 编译器 | 平台 | 特点 |
+|--------|------|------|
+| GCC | Linux/macOS | 开源、广泛使用 |
+| Clang | 全平台 | 错误提示友好 |
+| MSVC | Windows | 微软官方 |
+| MinGW | Windows | GCC 的 Windows 版 |
+
+## 安装编译器
+
+### Linux
+\`\`\`bash
+# Ubuntu/Debian
+sudo apt update
+sudo apt install -y build-essential
+# build-essential 包含 gcc、g++、make、libc
+
+# 验证
+gcc --version
+g++ --version
+make --version
+
+# 安装 Clang
+sudo apt install -y clang lldb
+\`\`\`
+
+### macOS
+\`\`\`bash
+# 安装 Xcode Command Line Tools
+xcode-select --install
+
+# 或用 Homebrew
+brew install gcc
+brew install cmake
+
+# 验证
+gcc --version
+clang --version
+\`\`\`
+
+### Windows
+\`\`\`
+方案1：安装 MinGW-w64
+1. 下载 winlibs.com/mingw/releases
+2. 解压到 C:\\mingw64
+3. 添加 C:\\mingw64\\bin 到 PATH
+
+方案2：安装 MSYS2
+1. 下载 msys2.org
+2. pacman -S mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake
+
+方案3：Visual Studio
+1. 下载 visualstudio.microsoft.com
+2. 安装时勾选 "使用 C++ 的桌面开发"
+\`\`\`
+
+## 构建系统
+
+### CMake（推荐）
+\`\`\`bash
+# 安装 CMake
+# Linux
+sudo apt install cmake
+# macOS
+brew install cmake
+# Windows：下载 cmake.org
+
+# 基本使用
+mkdir build && cd build
+cmake ..                    # 配置
+cmake --build .             # 编译
+cmake --install .          # 安装
+ctest                      # 运行测试
+\`\`\`
+
+### CMakeLists.txt 示例
+\`\`\`cmake
+cmake_minimum_required(VERSION 3.16)
+project(MyProject VERSION 1.0.0)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# 添加可执行文件
+add_executable(main src/main.cpp)
+
+# 添加库
+add_library(mylib src/mylib.cpp)
+target_include_directories(mylib PUBLIC include/)
+
+# 链接库
+target_link_libraries(main PRIVATE mylib)
+
+# 测试
+enable_testing()
+add_subdirectory(tests)
+\`\`\`
+
+### Make 基础
+\`\`\`makefile
+# Makefile 示例
+CC = gcc
+CFLAGS = -Wall -Wextra -O2
+SRCDIR = src
+BUILDDIR = build
+TARGET = main
+
+SOURCES = $(wildcard $(SRCDIR)/*.c)
+OBJECTS = $(patsubst $(SRCDIR)/%.c,$(BUILDDIR)/%.o,$(SOURCES))
+
+all: $(TARGET)
+
+$(TARGET): $(OBJECTS)
+	$(CC) $(CFLAGS) -o $@ $^
+
+$(BUILDDIR)/%.o: $(SRCDIR)/%.c
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+clean:
+	rm -rf $(BUILDDIR) $(TARGET)
+
+.PHONY: all clean
+\`\`\`
+
+## 调试器
+
+### GDB 使用
+\`\`\`bash
+# 编译时加调试信息
+gcc -g -o main main.c
+
+# 启动 GDB
+gdb ./main
+
+# 常用命令
+break main          # 在 main 设置断点
+run                 # 运行程序
+next                # 单步执行（不进入函数）
+step                # 单步执行（进入函数）
+print variable      # 打印变量值
+backtrace           # 查看调用栈
+frame 0             # 切换栈帧
+quit                # 退出 GDB
+\`\`\`
+
+### GDB 图形界面
+- DDD（Data Display Debugger）
+- VS Code CodeLLDB 插件
+- CLion 内置调试器
+
+## IDE 配置
+
+### VS Code
+1. 安装 C/C++ 插件（Microsoft）
+2. 安装 CMake Tools 插件
+3. 配置 c_cpp_properties.json：
+\`\`\`json
+{
+    "configurations": [{
+        "name": "Linux",
+        "includePath": ["\${workspaceFolder}/**"],
+        "compilerPath": "/usr/bin/g++",
+        "cStandard": "c17",
+        "cppStandard": "c++17",
+        "intelliSenseMode": "linux-gcc-x64"
+    }]
+}
+\`\`\`
+
+### CLion（推荐）
+1. 下载 jetbrains.com/clion
+2. 打开项目，CMake 自动配置
+3. 点击绿色三角编译运行
+4. 内置调试器，断点、变量查看一应俱全
+
+## 实战项目结构
+\`\`\`
+my-project/
+├── CMakeLists.txt
+├── include/
+│   └── mylib.h
+├── src/
+│   ├── main.cpp
+│   └── mylib.cpp
+├── tests/
+│   ├── test_main.cpp
+│   └── CMakeLists.txt
+└── README.md
+\`\`\`
+
+## 常见问题
+| 问题 | 解决方案 |
+|------|----------|
+| 编译找不到头文件 | 检查 include 路径 |
+| undefined reference | 检查是否链接了对应库 |
+| C++11 特性不可用 | 添加 -std=c++11 编译选项 |
+| Windows 中文乱码 | 代码文件保存为 UTF-8 |`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 13,
+                tagIds: [171, 166, 165],
+                createdAt: Date.now() - 24 * 86400000,
+                updatedAt: Date.now() - 24 * 86400000
+            },
+            {
+                id: 1285,
+                title: 'MySQL 数据库环境配置与初始化',
+                summary: 'MySQL 8.0 安装、配置文件、用户权限、字符集、常见问题处理。',
+                content: `# MySQL 数据库环境配置
+
+## 安装 MySQL 8.0
+
+### Linux 安装
+\`\`\`bash
+# Ubuntu/Debian
+sudo apt update
+sudo apt install -y mysql-server
+
+# 启动服务
+sudo systemctl start mysql
+sudo systemctl enable mysql
+
+# 查看状态
+sudo systemctl status mysql
+
+# CentOS/RHEL
+sudo yum install -y mysql-server
+sudo systemctl start mysqld
+\`\`\`
+
+### macOS 安装
+\`\`\`bash
+# 使用 Homebrew
+brew install mysql@8.0
+brew services start mysql
+
+# 或下载 dmg 安装包
+# dev.mysql.com/downloads/mysql
+\`\`\`
+
+### Windows 安装
+\`\`\`
+1. 下载 MySQL Installer（dev.mysql.com）
+2. 选择 "Server only" 或 "Developer Default"
+3. 配置类型：Developer
+4. 设置 root 密码（记住它！）
+5. 端口默认 3306
+6. 完成安装
+\`\`\`
+
+## 配置文件
+
+### 查找配置文件
+\`\`\`bash
+# 查找 my.cnf / my.ini
+mysql --help | grep my.cnf
+# Linux: /etc/mysql/my.cnf
+# macOS: /etc/my.cnf
+# Windows: C:\\ProgramData\\MySQL\\MySQL Server 8.0\\my.ini
+\`\`\`
+
+### 推荐配置（my.cnf）
+\`\`\`ini
+[mysqld]
+# 数据目录
+datadir=/var/lib/mysql
+
+# 端口
+port=3306
+
+# 字符集（必须 utf8mb4）
+character-set-server=utf8mb4
+collation-server=utf8mb4_unicode_ci
+
+# 最大连接数
+max_connections=500
+
+# InnoDB 缓冲池（建议物理内存的 70%）
+innodb_buffer_pool_size=1G
+
+# 日志
+log-error=/var/log/mysql/error.log
+general_log=OFF
+slow_query_log=ON
+long_query_time=2
+
+# 时区
+default-time-zone='+08:00'
+
+# 密码策略
+validate_password.policy=LOW
+validate_password.length=6
+
+[client]
+default-character-set=utf8mb4
+
+[mysql]
+default-character-set=utf8mb4
+\`\`\`
+
+## 初始化安全设置
+
+### 修改 root 密码
+\`\`\`sql
+-- 登录
+mysql -u root -p
+
+-- 修改密码
+ALTER USER 'root'@'localhost' IDENTIFIED BY 'your_password';
+
+-- 创建远程 root
+CREATE USER 'root'@'%' IDENTIFIED BY 'your_password';
+GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' WITH GRANT OPTION;
+FLUSH PRIVILEGES;
+\`\`\`
+
+### 创建普通用户
+\`\`\`sql
+-- 创建用户
+CREATE USER 'app_user'@'localhost' IDENTIFIED BY 'StrongPass123!';
+
+-- 授权
+GRANT SELECT, INSERT, UPDATE, DELETE ON app_db.* TO 'app_user'@'localhost';
+GRANT CREATE, ALTER, DROP ON app_db.* TO 'app_user'@'localhost';
+FLUSH PRIVILEGES;
+
+-- 查看权限
+SHOW GRANTS FOR 'app_user'@'localhost';
+
+-- 撤销权限
+REVOKE ALL PRIVILEGES ON app_db.* FROM 'app_user'@'localhost';
+\`\`\`
+
+## 数据库基础操作
+
+### 创建数据库和表
+\`\`\`sql
+-- 创建数据库
+CREATE DATABASE my_db
+    DEFAULT CHARACTER SET utf8mb4
+    DEFAULT COLLATE utf8mb4_unicode_ci;
+
+USE my_db;
+
+-- 创建表
+CREATE TABLE users (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    email VARCHAR(100) NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_username (username),
+    INDEX idx_email (email)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+\`\`\`
+
+### 常用工具命令
+\`\`\`bash
+# 备份数据库
+mysqldump -u root -p my_db > backup.sql
+
+# 恢复数据库
+mysql -u root -p my_db < backup.sql
+
+# 导入 CSV
+LOAD DATA INFILE 'data.csv' INTO TABLE users
+FIELDS TERMINATED BY ',' LINES TERMINATED BY '\\n'
+IGNORE 1 LINES;
+
+# 查看表大小
+SELECT
+    TABLE_NAME,
+    ROUND(DATA_LENGTH/1024/1024, 2) AS data_mb
+FROM information_schema.TABLES
+WHERE TABLE_SCHEMA = 'my_db';
+\`\`\`
+
+## 客户端工具
+| 工具 | 类型 | 说明 |
+|------|------|------|
+| MySQL Workbench | GUI | 官方工具 |
+| Navicat | GUI | 商业工具，功能强大 |
+| DBeaver | GUI | 免费开源，支持多种数据库 |
+| HeidiSQL | GUI | 免费轻量 |
+| mysql CLI | 命令行 | 内置 |
+
+## 常见问题
+| 问题 | 解决方案 |
+|------|----------|
+| 远程连接失败 | 检查 bind-address、防火墙、用户 host |
+| 中文乱码 | 设置 character-set=utf8mb4 |
+| 忘记 root 密码 | 用 skip-grant-tables 模式重启 |
+| 连接超时 | 检查 max_connections、wait_timeout |`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 17,
+                tagIds: [172, 173, 165],
+                createdAt: Date.now() - 23 * 86400000,
+                updatedAt: Date.now() - 23 * 86400000
+            },
+            {
+                id: 1286,
+                title: 'MongoDB + Redis 环境配置与使用',
+                summary: 'MongoDB 文档数据库和 Redis 缓存服务的安装、配置与基础使用。',
+                content: `# MongoDB + Redis 环境配置
+
+## MongoDB 配置
+
+### 安装 MongoDB 7.0
+
+#### Linux
+\`\`\`bash
+# Ubuntu
+curl -fsSL https://www.mongodb.org/static/pgp/server-7.0.asc | \\
+    sudo gpg --dearmor -o /usr/share/keyrings/mongodb-server-7.0.gpg
+
+echo "deb [ signed-by=/usr/share/keyrings/mongodb-server-7.0.gpg ] \\
+    http://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/7.0 multiverse" | \\
+    sudo tee /etc/apt/sources.list.d/mongodb-org-7.0.list
+
+sudo apt update
+sudo apt install -y mongodb-org
+
+sudo systemctl start mongod
+sudo systemctl enable mongod
+\`\`\`
+
+#### macOS
+\`\`\`bash
+brew tap mongodb/brew
+brew install mongodb-community@7.0
+brew services start mongodb-community@7.0
+\`\`\`
+
+#### Windows
+\`\`\`
+1. 下载 MongoDB Installer：mongodb.com/try/download/community
+2. 选择 "Complete" 安装
+3. 配置为 Windows 服务
+4. 安装 MongoDB Compass（GUI 工具）
+\`\`\`
+
+### MongoDB 配置文件
+\`\`\`yaml
+# /etc/mongod.conf
+systemLog:
+  destination: file
+  path: /var/log/mongodb/mongod.log
+  logAppend: true
+
+storage:
+  dbPath: /var/lib/mongodb
+  journal:
+    enabled: true
+
+net:
+  port: 27017
+  bindIp: 127.0.0.1  # 0.0.0.0 允许远程
+
+security:
+  authorization: enabled  # 开启认证
+\`\`\`
+
+### MongoDB 基础操作
+\`\`\`javascript
+// 连接
+mongosh
+
+// 创建数据库
+use my_db
+
+// 插入文档
+db.users.insertOne({
+    name: "张三",
+    email: "zhangsan@example.com",
+    age: 25,
+    tags: ["developer", "python"],
+    createdAt: new Date()
+})
+
+// 查询
+db.users.find()
+db.users.find({ age: { $gt: 20 } })
+db.users.findOne({ name: "张三" })
+
+// 更新
+db.users.updateOne(
+    { name: "张三" },
+    { $set: { age: 26 } }
+)
+
+// 删除
+db.users.deleteOne({ name: "张三" })
+
+// 聚合管道
+db.users.aggregate([
+    { $match: { age: { $gt: 20 } } },
+    { $group: { _id: "$tags", count: { $sum: 1 } } },
+    { $sort: { count: -1 } }
+])
+\`\`\`
+
+### 创建用户和权限
+\`\`\`javascript
+// 切换到 admin 数据库
+use admin
+
+// 创建管理员
+db.createUser({
+    user: "admin",
+    pwd: "Admin123!",
+    roles: [{ role: "root", db: "admin" }]
+})
+
+// 创建应用用户
+db.createUser({
+    user: "app_user",
+    pwd: "App123!",
+    roles: [
+        { role: "readWrite", db: "my_db" },
+        { role: "read", db: "my_db" }
+    ]
+})
+\`\`\`
+
+## Redis 配置
+
+### 安装 Redis 7
+\`\`\`bash
+# Linux
+sudo apt install -y redis-server
+
+# macOS
+brew install redis
+brew services start redis
+
+# Windows：使用 Memurai 或 WSL2
+# 或下载 Redis for Windows（非官方）
+
+# 验证
+redis-cli ping
+# 返回 PONG
+\`\`\`
+
+### Redis 配置文件
+\`\`\`conf
+# redis.conf
+# 绑定地址
+bind 127.0.0.1
+
+# 端口
+port 6379
+
+# 密码
+requirepass your_redis_password
+
+# 持久化 - RDB
+save 900 1
+save 300 10
+save 60 10000
+dbfilename dump.rdb
+dir /var/lib/redis
+
+# 持久化 - AOF
+appendonly yes
+appendfilename "appendonly.aof"
+appendfsync everysec
+
+# 内存管理
+maxmemory 256mb
+maxmemory-policy allkeys-lru
+
+# 日志
+loglevel notice
+logfile /var/log/redis/redis.log
+
+# 禁用危险命令
+rename-command FLUSHALL ""
+rename-command CONFIG "CONFIG_a1b2c3"
+\`\`\`
+
+### Redis 基础操作
+\`\`\`bash
+# 连接
+redis-cli -a your_password
+
+# 字符串操作
+SET name "张三"
+GET name
+SETNX counter 0           # 不存在才设置
+INCR counter              # 自增
+EXPIRE name 3600          # 设置过期时间
+
+# Hash 操作
+HSET user:1 name "张三" age 25 email "test@test.com"
+HGET user:1 name
+HGETALL user:1
+HKEYS user:1
+
+# List 操作
+LPUSH queue task1 task2
+RPUSH queue task3
+LRANGE queue 0 -1
+
+# Set 操作
+SADD tags python java go
+SMEMBERS tags
+SISMEMBER tags python
+
+# Sorted Set
+ZADD ranking 100 "张三" 95 "李四"
+ZRANGE ranking 0 -1 WITHSCORES
+ZREVRANGE ranking 0 9
+
+# Key 管理
+KEYS *                    # 列出所有键（生产禁用）
+SCAN 0                    # 游标遍历（推荐）
+EXISTS name
+DEL name
+TTL name                  # 查看剩余过期时间
+TYPE name
+\`\`\`
+
+### 常用 Redis 场景
+| 场景 | 数据结构 | 说明 |
+|------|----------|------|
+| 缓存 | String / Hash | 设置过期时间 |
+| 计数器 | String (INCR) | 原子操作 |
+| 排行榜 | Sorted Set | 游戏、比赛 |
+| 消息队列 | List | LPUSH + BRPOP |
+| 会话存储 | Hash | 用户登录状态 |
+| 限流 | String + EXPIRE | 滑动窗口 |
+| 布隆过滤器 | Bloom Filter | 存在性判断 |
+
+## 常见问题
+| 问题 | 解决方案 |
+|------|----------|
+| MongoDB 启动失败 | 检查数据目录权限 |
+| Redis 内存暴涨 | 设置 maxmemory 和淘汰策略 |
+| 连接超时 | 检查 bind 地址和防火墙 |
+| 持久化丢失 | 开启 AOF + everysec 策略 |`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 17,
+                tagIds: [174, 175, 165],
+                createdAt: Date.now() - 22 * 86400000,
+                updatedAt: Date.now() - 22 * 86400000
+            },
+            {
+                id: 1287,
+                title: 'Linux 服务器基础环境配置',
+                summary: 'Linux 系统初始化、用户管理、SSH、软件源、防火墙、定时任务配置。',
+                content: `# Linux 服务器基础环境配置
+
+## 系统初始化
+
+### 首次登录后必做
+\`\`\`bash
+# 1. 更新系统
+sudo apt update && sudo apt upgrade -y
+
+# 2. 设置时区
+timedatectl set-timezone Asia/Shanghai
+
+# 3. 设置主机名
+hostnamectl set-hostname my-server
+
+# 4. 配置 hosts
+echo "127.0.0.1 my-server" | sudo tee -a /etc/hosts
+
+# 5. 创建普通用户
+sudo useradd -m -s /bin/bash devuser
+sudo passwd devuser
+sudo usermod -aG sudo devuser
+\`\`\`
+
+### 软件源配置（国内加速）
+\`\`\`bash
+# Ubuntu 清华源
+sudo cp /etc/apt/sources.list /etc/apt/sources.list.bak
+sudo sed -i 's|archive.ubuntu.com|mirrors.tuna.tsinghua.edu.cn|g' /etc/apt/sources.list
+sudo apt update
+
+# CentOS 阿里源
+sudo yum install -y epel-release
+sudo yum install -y https://mirrors.aliyun.com/repo/epel-release-latest-8.noarch.rpm
+\`\`\`
+
+## SSH 配置
+
+### 密钥登录
+\`\`\`bash
+# 本地生成密钥
+ssh-keygen -t ed25519 -C "mykey"
+
+# 上传公钥到服务器
+ssh-copy-id -i ~/.ssh/id_ed25519.pub user@server-ip
+
+# 服务器端配置
+sudo mkdir -p /root/.ssh
+sudo chmod 700 /root/.ssh
+sudo vim /etc/ssh/sshd_config
+# PubkeyAuthentication yes
+# PasswordAuthentication no  # 禁用密码登录
+# Port 2222                     # 修改端口
+
+# 重启 SSH
+sudo systemctl restart sshd
+\`\`\`
+
+### SSH 安全加固
+\`\`\`bash
+# /etc/ssh/sshd_config
+Port 2222
+PermitRootLogin no
+PasswordAuthentication no
+MaxAuthTries 3
+ClientAliveInterval 300
+ClientAliveCountMax 2
+AllowUsers devuser deploy
+
+# 配置后测试新连接，确认成功再关闭旧连接！
+\`\`\`
+
+## 防火墙配置
+
+### UFW（Ubuntu）
+\`\`\`bash
+sudo ufw enable
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+
+# 允许 SSH
+sudo ufw allow 2222/tcp
+# 允许 HTTP/HTTPS
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+# 允许特定 IP
+sudo ufw allow from 192.168.1.0/24
+
+# 查看规则
+sudo ufw status verbose
+\`\`\`
+
+### firewalld（CentOS）
+\`\`\`bash
+sudo systemctl start firewalld
+sudo firewall-cmd --permanent --add-port=80/tcp
+sudo firewall-cmd --permanent --add-port=443/tcp
+sudo firewall-cmd --reload
+sudo firewall-cmd --list-all
+\`\`\`
+
+## 软件包管理
+
+### apt 常用命令
+\`\`\`bash
+sudo apt update              # 刷新包列表
+sudo apt upgrade             # 升级所有包
+sudo apt install package     # 安装包
+sudo apt remove package      # 卸载包
+sudo apt purge package       # 彻底删除（含配置）
+sudo apt autoremove          # 清理无用依赖
+sudo apt search keyword      # 搜索包
+sudo apt show package        # 查看包信息
+\`\`\`
+
+### rpm/yum/dnf
+\`\`\`bash
+# CentOS
+sudo yum install package
+sudo yum remove package
+sudo yum update
+
+# Fedora
+sudo dnf install package
+sudo dnf search keyword
+\`\`\`
+
+## 定时任务
+
+### crontab 配置
+\`\`\`bash
+# 编辑定时任务
+crontab -e
+
+# 格式：分 时 日 月 周 命令
+# 示例
+0 0 * * * /backup.sh          # 每天凌晨备份
+*/5 * * * * /health-check.sh   # 每5分钟检查
+0 9 * * 1 /weekly-report.sh    # 每周一早上9点
+
+# 查看当前 cron
+crontab -l
+
+# 删除 cron
+crontab -r
+\`\`\`
+
+### systemd timer（推荐）
+\`\`\`bash
+# 创建 timer 文件 /etc/systemd/system/myjob.timer
+[Unit]
+Description=Run my job daily
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+
+# 创建 service 文件 /etc/systemd/system/myjob.service
+[Unit]
+Description=My Job
+
+[Service]
+ExecStart=/path/to/script.sh
+\`\`\`
+
+## 系统监控
+\`\`\`bash
+# 实时查看进程
+top
+htop  # 更友好的 top
+
+# 内存使用
+free -h
+
+# 磁盘空间
+df -h
+du -sh /var/log/*
+
+# CPU 信息
+lscpu
+
+# 网络状态
+ss -tlnp       # 监听端口
+netstat -tlnp  # 传统命令
+\`\`\`
+
+## 常见问题
+| 问题 | 解决方案 |
+|------|----------|
+| SSH 连不上 | 检查端口、防火墙、密钥权限 |
+| apt 速度慢 | 换国内源 |
+| 磁盘满 | du 查找大文件，清理日志 |
+| 内存不足 | free -m 查看，kill 无用进程 |`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 18,
+                tagIds: [176, 165, 166],
+                createdAt: Date.now() - 20 * 86400000,
+                updatedAt: Date.now() - 20 * 86400000
+            },
+            {
+                id: 1288,
+                title: 'Git 版本控制工具安装与配置',
+                summary: 'Git 安装、配置、SSH 密钥、GitHub/GitLab 连接、常用工作流。',
+                content: `# Git 版本控制配置
+
+## 安装 Git
+
+### 各平台安装
+\`\`\`bash
+# Linux
+sudo apt install git     # Ubuntu
+sudo yum install git    # CentOS
+
+# macOS
+xcode-select --install  # 或 brew install git
+
+# Windows
+# 下载 git-scm.com，安装时保持默认选项
+
+# 验证
+git --version
+\`\`\`
+
+## 初始配置
+
+### 用户名和邮箱
+\`\`\`bash
+git config --global user.name "Your Name"
+git config --global user.email "your@email.com"
+
+# 查看配置
+git config --list
+\`\`\`
+
+### 其他配置
+\`\`\`bash
+# 默认编辑器
+git config --global core.editor "vim"  # 或 "code --wait"
+
+# 默认分支
+git config --global init.defaultBranch main
+
+# 换行符处理（Windows）
+git config --global core.autocrlf true
+
+# 颜色显示
+git config --global color.ui auto
+
+# 别名
+git config --global alias.st status
+git config --global alias.co checkout
+git config --global alias.br branch
+git config --global alias.ci commit
+git config --global alias.lg "log --oneline --graph --all"
+\`\`\`
+
+## SSH 密钥配置
+
+### 生成 SSH 密钥
+\`\`\`bash
+# 生成 ed25519 密钥（推荐）
+ssh-keygen -t ed25519 -C "your@email.com"
+
+# 或 RSA
+ssh-keygen -t rsa -b 4096 -C "your@email.com"
+
+# 查看公钥
+cat ~/.ssh/id_ed25519.pub
+\`\`\`
+
+### 配置 GitHub/GitLab
+1. 复制公钥内容
+2. GitHub → Settings → SSH and GPG keys → New SSH key
+3. GitLab → Preferences → SSH Keys
+4. 粘贴公钥，添加
+
+### 测试连接
+\`\`\`bash
+ssh -T git@github.com
+# Hi username! You've successfully authenticated...
+\`\`\`
+
+## 基础工作流
+
+### 初始化仓库
+\`\`\`bash
+# 创建新仓库
+git init
+git add .
+git commit -m "Initial commit"
+
+# 关联远程
+git remote add origin git@github.com:user/repo.git
+git push -u origin main
+\`\`\`
+
+### 日常提交流程
+\`\`\`bash
+# 查看状态
+git status
+
+# 添加修改
+git add file1 file2
+git add .          # 添加所有
+git add -p         # 交互式添加
+
+# 提交
+git commit -m "feat: add new feature"
+git commit -am "fix: quick fix"  # 跳过 add（仅限已追踪文件）
+
+# 推送
+git push origin main
+\`\`\`
+
+### 分支管理
+\`\`\`bash
+# 查看分支
+git branch              # 本地分支
+git branch -a           # 所有分支
+git branch -r           # 远程分支
+
+# 创建分支
+git branch feature/login
+git checkout -b feature/login  # 创建并切换
+
+# 合并分支
+git checkout main
+git merge feature/login
+git branch -d feature/login    # 删除已合并分支
+
+# 删除远程分支
+git push origin --delete feature/login
+\`\`\`
+
+### 撤销操作
+\`\`\`bash
+# 撤销 git add
+git reset HEAD file
+
+# 撤销 git commit（保留修改）
+git reset --soft HEAD^
+
+# 撤销 git commit（丢弃修改）
+git reset --hard HEAD^
+
+# 撤销 git push
+git revert <commit-hash>
+
+# 查看操作记录
+git reflog
+\`\`\`
+
+## .gitignore 配置
+\`\`\`gitignore
+# 依赖
+node_modules/
+__pycache__/
+vendor/
+
+# 编译产物
+*.exe
+*.dll
+*.so
+*.class
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 环境
+.env
+.env.local
+.venv/
+
+# 日志
+*.log
+npm-debug.log*
+\`\`\`
+
+## Git GUI 工具
+| 工具 | 平台 | 特点 |
+|------|------|------|
+| GitKraken | 全平台 | 界面漂亮 |
+| SourceTree | 全平台 | 免费 |
+| Git GUI | 全平台 | 官方工具 |
+| VS Code Git | 全平台 | 内置，够用 |
+| TortoiseGit | Windows | 右键操作 |
+
+## 常见问题
+| 问题 | 解决方案 |
+|------|----------|
+| push 被拒 | 先 git pull --rebase，再 push |
+| 合并冲突 | 手动解决后 git add + commit |
+| SSH 权限 | 检查 ~/.ssh 权限：chmod 700 |
+| 大文件提交 | 使用 Git LFS |`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 13,
+                tagIds: [181, 165],
+                createdAt: Date.now() - 19 * 86400000,
+                updatedAt: Date.now() - 19 * 86400000
+            },
+            {
+                id: 1289,
+                title: 'Docker 容器环境配置与使用',
+                summary: 'Docker 安装、镜像管理、容器操作、Dockerfile 编写、Compose 编排。',
+                content: `# Docker 容器环境配置
+
+## 安装 Docker
+
+### Linux 安装
+\`\`\`bash
+# Ubuntu
+curl -fsSL https://get.docker.com | sudo sh
+sudo usermod -aG docker $USER   # 当前用户免 sudo
+newgrp docker
+
+# 验证
+docker --version
+docker run hello-world
+\`\`\`
+
+### macOS 安装
+\`\`\`bash
+# 下载 Docker Desktop
+# docker.com/products/docker-desktop
+# 或用 Homebrew
+brew install --cask docker
+
+# 或用 Colima（轻量替代）
+brew install colima docker
+colima start
+\`\`\`
+
+### Windows 安装
+\`\`\`
+1. 下载 Docker Desktop：docker.com
+2. 启用 WSL2
+3. 安装时勾选 "Use WSL 2 instead of Hyper-V"
+4. 安装完成后重启
+\`\`\`
+
+## Docker 基础操作
+
+### 镜像管理
+\`\`\`bash
+# 搜索镜像
+docker search nginx
+
+# 拉取镜像
+docker pull nginx:latest
+docker pull python:3.12-slim
+
+# 查看本地镜像
+docker images
+
+# 删除镜像
+docker rmi nginx
+docker image prune  # 清理悬空镜像
+
+# 导出/导入
+docker save -o nginx.tar nginx:latest
+docker load -i nginx.tar
+\`\`\`
+
+### 容器操作
+\`\`\`bash
+# 运行容器
+docker run -d --name my-nginx -p 8080:80 nginx
+# 参数：-d 后台运行，--name 指定名称，-p 端口映射
+
+# 查看容器
+docker ps          # 运行中
+docker ps -a       # 所有（包括停止的）
+
+# 停止/启动
+docker stop my-nginx
+docker start my-nginx
+
+# 进入容器
+docker exec -it my-nginx bash
+
+# 查看日志
+docker logs -f my-nginx
+
+# 删除容器
+docker rm my-nginx
+docker rm -f my-nginx  # 强制删除运行中的
+\`\`\`
+
+## Dockerfile 编写
+
+### 基础模板
+\`\`\`dockerfile
+# 基础镜像
+FROM python:3.12-slim
+
+# 工作目录
+WORKDIR /app
+
+# 复制依赖文件
+COPY requirements.txt .
+
+# 安装依赖
+RUN pip install --no-cache-dir -r requirements.txt
+
+# 复制源代码
+COPY . .
+
+# 暴露端口
+EXPOSE 8000
+
+# 环境变量
+ENV PYTHONUNBUFFERED=1
+
+# 启动命令
+CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+\`\`\`
+
+### 多阶段构建（减小体积）
+\`\`\`dockerfile
+# 构建阶段
+FROM node:20 AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+# 运行阶段
+FROM nginx:alpine
+COPY --from=builder /app/dist /usr/share/nginx/html
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
+\`\`\`
+
+### 构建与运行
+\`\`\`bash
+# 构建镜像
+docker build -t my-app:1.0 .
+
+# 运行
+docker run -d -p 8080:8000 my-app:1.0
+
+# 查看
+docker images
+docker ps
+\`\`\`
+
+## Docker Compose
+
+### docker-compose.yml 示例
+\`\`\`yaml
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "8080:8000"
+    environment:
+      - DATABASE_URL=postgresql://postgres:password@db:5432/myapp
+    depends_on:
+      - db
+      - redis
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: myapp
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --requirepass redis_password
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+      - ./static:/usr/share/nginx/html
+
+volumes:
+  pgdata:
+\`\`\`
+
+### Compose 命令
+\`\`\`bash
+# 启动所有服务
+docker compose up -d
+
+# 查看状态
+docker compose ps
+
+# 查看日志
+docker compose logs -f web
+
+# 进入服务
+docker compose exec web bash
+
+# 停止并删除
+docker compose down
+
+# 重建
+docker compose up -d --build
+\`\`\`
+
+## 数据持久化
+\`\`\`bash
+# Volume（推荐）
+docker run -v mydata:/data my-app
+
+# Bind mount
+docker run -v /host/path:/container/path my-app
+
+# 查看 volumes
+docker volume ls
+docker volume inspect mydata
+\`\`\`
+
+## 常见问题
+| 问题 | 解决方案 |
+|------|----------|
+| 权限拒绝 | 当前用户加入 docker 组 |
+| 镜像拉取慢 | 配置镜像加速器 |
+| 端口冲突 | 换端口：-p 8081:80 |
+| 容器内时间不对 | 挂载 /etc/localtime |
+| 磁盘占满 | docker system prune -a |`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 13,
+                tagIds: [182, 165, 166],
+                createdAt: Date.now() - 18 * 86400000,
+                updatedAt: Date.now() - 18 * 86400000
             }
         ],
         errorLogs: [
