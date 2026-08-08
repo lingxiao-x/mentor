@@ -1,6 +1,6 @@
 const Store = {
     DB_KEY: 'mentor_data',
-    VERSION: '1.4',
+    VERSION: '1.5',
 
     defaultData: () => ({
         version: Store.VERSION,
@@ -156,7 +156,42 @@ const Store = {
             { id: 129, name: 'Go语言' },
             { id: 130, name: '微信开发' },
             { id: 131, name: '小程序开发' },
-            { id: 132, name: '鸿蒙开发' }
+            { id: 132, name: '鸿蒙开发' },
+            // AIGC 创作
+            { id: 133, name: 'AIGC' },
+            { id: 134, name: 'AI绘画' },
+            { id: 135, name: 'AI视频' },
+            { id: 136, name: 'AI音频/音乐' },
+            { id: 137, name: 'AI写作' },
+            { id: 138, name: 'Midjourney' },
+            { id: 139, name: 'Stable Diffusion' },
+            { id: 140, name: 'ComfyUI' },
+            { id: 141, name: 'Runway/Pika' },
+            { id: 142, name: 'Suno/Udio' },
+            { id: 143, name: '大语言模型' },
+            // 大模型技术
+            { id: 144, name: 'LLM训练' },
+            { id: 145, name: '模型微调' },
+            { id: 146, name: 'RAG检索增强' },
+            { id: 147, name: 'LangChain' },
+            { id: 148, name: 'Ollama本地部署' },
+            { id: 149, name: '模型量化' },
+            { id: 150, name: '多模态模型' },
+            // 计算机专业分类
+            { id: 151, name: '软件工程' },
+            { id: 152, name: '人工智能' },
+            { id: 153, name: '计算机科学' },
+            { id: 154, name: '网络工程' },
+            { id: 155, name: '信息安全' },
+            { id: 156, name: '数据科学' },
+            { id: 157, name: '物联网工程' },
+            { id: 158, name: '游戏开发' },
+            { id: 159, name: '区块链/Web3' },
+            { id: 160, name: '嵌入式开发' },
+            { id: 161, name: '云计算' },
+            { id: 162, name: 'DevOps' },
+            { id: 163, name: '微服务架构' },
+            { id: 164, name: '性能优化' }
         ],
         notes: [
             {
@@ -4666,6 +4701,742 @@ mise use python@3.12  # 当前目录
                 status: 'PUBLISHED',
                 categoryId: 2,
                 tagIds: [107, 106],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1288,
+                title: 'AIGC 概论：AI 创作全领域指南',
+                summary: 'AIGC 是什么、能做什么、主流工具一览、应用场景。',
+                content: `# AIGC（AI Generative Content）
+
+## 什么是 AIGC
+利用 AI 生成文本、图像、音频、视频、3D 等内容的技术。
+
+## 技术分类
+| 模态 | 代表模型 | 代表产品 |
+|------|---------|---------|
+| 文本 | GPT-4o / Claude 3 | ChatGPT / Claude |
+| 图像 | SDXL / DALL-E 3 | Midjourney / SD / DALL-E |
+| 视频 | Sora / Kling / Pika | Runway / Pika / 可灵 |
+| 音频 | AudioLDM / TTA | Suno / Udio / MusicGen |
+| 3D | Point-E / Shap-E | Meshy / Tripo / Rodin |
+| 代码 | Codex / StarCoder | GitHub Copilot / Cursor |
+
+## 核心能力
+- 文本生成：写作、对话、翻译、代码
+- 图像生成：插画、设计、概念图、风格迁移
+- 视频生成：故事板、特效、口型同步
+- 音乐生成：作曲、编曲、歌声合成
+- 代码生成：函数、调试、重构
+- 科学发现：蛋白质预测、药物设计
+
+## 学习路线
+1. 体验主流工具（免费 tier）
+2. 理解 Prompt Engineering
+3. 本地部署开源模型
+4. 微调专属模型
+5. 搭建完整 AI 应用`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 4,
+                tagIds: [133],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1289,
+                title: 'Midjourney AI 绘画从入门到精通',
+                summary: 'Midjourney 教程：订阅、Prompt、参数、进阶技巧。',
+                content: `# Midjourney 教程
+
+## 入门准备
+1. 注册 Discord
+2. 加入 Midjourney 服务器
+3. 订阅计划（$10-$60/月）
+
+## 基础命令
+/imagine prompt:描述 --ar 16:9 --v 6
+/settings /describe /blend /insight
+
+## Prompt 结构
+subject + style + medium + lighting + color + composition
+
+## 进阶技巧
+- 图片加权: --iw 2
+- 多图混合: /blend
+- 人物一致性: --cref
+- 高分辨率: /upscale
+- 种子锁定: --seed`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 4,
+                tagIds: [138, 134],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1290,
+                title: 'Stable Diffusion 本地部署完整教程',
+                summary: 'SD 安装、WebUI、模型下载、插件、ControlNet。',
+                content: `# Stable Diffusion 本地部署
+
+## 硬件要求
+GPU 4GB 显存起步，推荐 8GB+
+
+## 安装方式
+### Automatic1111 WebUI
+git clone github.com/AUTOMATIC1111/stable-diffusion-webui
+双击 webui-user.bat
+
+## 模型下载
+SD 1.5 / SDXL / SD 3 / FLUX.1 / LoRA
+
+## 必备插件
+- ControlNet：姿势/深度/线稿
+- LoRA Loader：风格模型
+- Inpainting：局部重绘
+
+## 核心功能
+文生图 / 图生图 / Inpainting / ControlNet / LoRA`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 4,
+                tagIds: [139, 134],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1291,
+                title: 'ComfyUI 工作流可视化创作',
+                summary: 'ComfyUI 节点式工作流：安装、节点、工作流分享。',
+                content: `# ComfyUI 教程
+
+## 为什么选 ComfyUI
+- 节点式可视化工作流
+- 批量处理高效
+- 可保存复用
+
+## 核心节点
+Load Checkpoint / CLIP Text Encode / KSampler / VAEDecode
+
+## 工作流示例
+文生图 / ControlNet / 批量生成 / 图像放大 / AnimateDiff`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 4,
+                tagIds: [140, 134],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1292,
+                title: 'AI 视频生成：Runway / Pika / Kling 对比',
+                summary: 'AI 视频生成工具全面对比：在线/本地。',
+                content: `# AI 视频生成
+
+## 在线工具
+| 工具 | 特点 |
+|------|------|
+| Runway Gen-3 | 最稳定 |
+| Pika 1.5 | 运动控制好 |
+| Kling (可灵) | 国产中文支持 |
+| Sora | 最佳质量 |
+| Vidu | 国产 |
+| Luma Dream Machine | 电影感 |
+
+## 本地开源
+AnimateDiff / deforum / Open-Sora / MiniMax
+
+## 工作流
+脚本 → 分镜图 → AI 生成片段 → 合成 → 后期 → 配音`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 4,
+                tagIds: [141, 135],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1293,
+                title: 'AI 音乐生成：Suno / Udio / MusicGen',
+                summary: 'AI 作曲、编曲、歌声合成工具。',
+                content: `# AI 音乐生成
+
+## 在线工具
+| 工具 | 特点 |
+|------|------|
+| Suno AI | 最强大，带人声 |
+| Udio | 音质好，编曲专业 |
+| AIVA | 古典/电影配乐 |
+| Soundraw | 风格化生成 |
+
+## 本地开源
+MusicGen / AudioLDM2 / Stable Audio / Riffusion
+
+## Suno 使用
+1. 访问 suno.com
+2. 输入 Prompt: 风格+主题+情绪
+3. 选择模式: 音乐/创意
+4. 生成并下载`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 4,
+                tagIds: [142, 136],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1294,
+                title: 'AI 写作工具：从对话到创作',
+                summary: 'AI 写作助手：主流工具对比与使用技巧。',
+                content: `# AI 写作工具
+
+## 主流工具
+| 工具 | 优势 |
+|------|------|
+| ChatGPT | 通用强大 |
+| Claude 3.5 | 长文本最佳 |
+| 豆包 | 中文最佳 |
+| 文心一言 | 中文优化 |
+| Perplexity | 研究型 |
+
+## 写作场景
+文章写作 / 社交媒体 / 商务邮件 / 技术文档 / 创意写作
+
+## RAG 增强
+上传知识库，让 AI 基于你的资料写作：
+Dify / FastGPT / Coze`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 4,
+                tagIds: [137, 143],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1295,
+                title: 'Ollama 本地大模型部署',
+                summary: 'Ollama 安装、模型下载、API 调用、Web UI。',
+                content: `# Ollama 本地部署
+
+## 安装
+macOS: brew install ollama
+Linux: curl -fsSL ollama.com/install.sh | sh
+
+## 常用模型
+llama3.2(2GB) / llama3.1(8GB) / qwen2.5(7GB) / deepseek-r1(7GB) / phi4(14GB)
+
+## 模型操作
+ollama pull llama3.1
+ollama run llama3.1
+ollama list / ollama rm
+
+## API 调用
+POST localhost:11434/api/generate
+
+## Web UI
+Open WebUI / LobeChat / Anything LLM / Continue.dev`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 4,
+                tagIds: [148, 143],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1296,
+                title: 'LangChain / LangGraph 应用开发',
+                summary: 'LangChain 基础、Chain、Agent、Memory、工具调用。',
+                content: `# LangChain 开发
+
+## 核心概念
+LLM / Chain / Agent / Memory / Tool / Retriever
+
+## 基础示例
+from langchain_ollama import ChatOllama
+llm = ChatOllama(model="qwen2.5")
+
+## 实战应用
+- 知识库问答（RAG）
+- 数据分析助手
+- 代码审查机器人
+- 多 Agent 协作`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 4,
+                tagIds: [147, 143],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1297,
+                title: '大模型微调：LoRA / SFT / RLHF',
+                summary: '大模型微调方法：全量/LoRA/QLoRA/SFT/RLHF。',
+                content: `# 大模型微调
+
+## 方法对比
+| 方法 | 显存 | 适用 |
+|------|------|------|
+| 全量微调 | 极大 | 大集群 |
+| LoRA | 小 | 个人/小团队 |
+| QLoRA | 极小 | 消费级 GPU |
+| SFT | 中 | 指令微调 |
+| DPO | 中 | 对齐 |
+
+## 微调工具
+Axolotl / LLaMA-Factory / Unsloth / PEFT
+
+## 数据集准备
+质量 > 数量，多样性覆盖`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 4,
+                tagIds: [145, 144],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1298,
+                title: 'RAG 检索增强：知识库问答系统',
+                summary: 'RAG 架构：嵌入、向量数据库、检索、生成。',
+                content: `# RAG（检索增强生成）
+
+## 架构
+文档 → 分块 → 嵌入 → 向量库 → 检索 → LLM → 答案
+
+## 核心组件
+- 文档加载: Unstructured / LlamaIndex
+- 文本分块: RecursiveCharacterTextSplitter
+- 嵌入模型: bge-large-zh / text-embedding-3-small
+- 向量数据库: Chroma / FAISS / Milvus / Qdrant
+
+## 框架
+Dify / FastGPT / Coze / Flowise / GraphRAG`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 4,
+                tagIds: [146, 147],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1299,
+                title: '大模型量化：4bit/8bit 部署优化',
+                summary: '模型量化技术：GPTQ/AWQ/GGUF。',
+                content: `# 模型量化
+
+## 为什么需要量化
+70B FP16 → 140GB → 35GB (4-bit)，可在 4090 运行
+
+## 量化方法
+| 方法 | 特点 |
+|------|------|
+| GPTQ | 后训练量化 |
+| AWQ | 激活感知 |
+| GGUF | llama.cpp 格式 |
+| EXL2 | 混合量化最佳 |
+
+## 部署工具
+llama.cpp / vLLM / LMDeploy / TGI`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 4,
+                tagIds: [149, 148],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1300,
+                title: '大语言模型训练：从零到分布式',
+                summary: 'LLM 训练流程：数据→架构→分布式→评估。',
+                content: `# LLM 训练
+
+## 训练流程
+数据采集 → 清洗 → 分词 → 预训练 → SFT → RLHF → 评估
+
+## 分布式训练
+Data Parallel / Model Parallel / Pipeline Parallel / ZeRO / FSDP
+
+## 训练工具
+Megatron-LM / Colossal-AI / DeepSpeed
+
+## 个人可行路线
+1. 从开源模型微调开始
+2. 使用 Colab/Kaggle 免费 GPU
+3. 小规模数据 + LoRA
+4. 参与开源项目`,
+                difficulty: 3,
+                status: 'PUBLISHED',
+                categoryId: 4,
+                tagIds: [144, 143],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1301,
+                title: '软件工程：从代码到产品',
+                summary: '软件工程核心：需求、设计、开发、测试、运维。',
+                content: `# 软件工程
+
+## 生命周期
+需求 → 设计 → 编码 → 测试 → 部署 → 运维
+
+## 核心知识域
+- 需求工程：用例图/原型
+- 系统设计：架构/数据库/接口
+- 编码实现：规范/版本控制/Code Review
+- 测试：单元/集成/系统/性能
+- DevOps：CI/CD/容器/监控`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 1,
+                tagIds: [151, 162],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1302,
+                title: '人工智能专业学习路线',
+                summary: 'AI 学习路径：数学→ML→DL→大模型。',
+                content: `# AI 学习路线
+
+## 阶段一：数学基础
+线性代数 / 微积分 / 概率统计 / 信息论
+
+## 阶段二：机器学习
+监督/无监督/强化学习
+
+## 阶段三：深度学习
+CNN / RNN / Transformer / GAN / Diffusion
+
+## 阶段四：大模型
+Transformer / 预训练 / 微调 / Agent / RAG
+
+## 必学框架
+PyTorch / TensorFlow / JAX / Hugging Face / LangChain`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 4,
+                tagIds: [152],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1303,
+                title: '网络工程：从布线到 SDN',
+                summary: '网络工程学习：路由→交换→安全→SDN。',
+                content: `# 网络工程
+
+## 路由交换
+VLAN / STP / OSPF / BGP / NAT
+
+## 网络安全
+防火墙 / VPN / IDS / DDoS / 零信任
+
+## 现代网络
+SDN / NFV / Service Mesh / 5G
+
+## 认证
+CCNA/CCNP/CCIE / HCIA/HCIP/HCIE
+
+## 实验工具
+GNS3 / EVE-NG / Packet Tracer / Wireshark`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 5,
+                tagIds: [154, 117],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1304,
+                title: '云计算：IaaS/PaaS/SaaS 实践',
+                summary: '云计算三层服务模型与主流平台对比。',
+                content: `# 云计算
+
+## 三层模型
+IaaS / PaaS / SaaS
+
+## 主流平台
+AWS / 阿里云 / 腾讯云 / 华为云 / Azure / GCP
+
+## 核心服务
+计算(EC2) / 存储(S3) / 数据库(RDS) / 网络(VPC) / 容器(EKS) / AI
+
+## 容器与编排
+Docker / Kubernetes / Service Mesh / Serverless`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [161],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1305,
+                title: '微服务架构设计实战',
+                summary: '微服务设计：拆分原则、通信模式、服务治理。',
+                content: `# 微服务架构
+
+## 服务拆分
+单一职责 / 领域驱动 / 数据隔离 / 松耦合
+
+## 通信模式
+RESTful / gRPC / 消息队列 / GraphQL
+
+## 服务治理
+Nacos / Sentinel / SkyWalking / Spring Cloud Gateway
+
+## 分布式问题
+事务 / 锁 / ID / 缓存一致性`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 1,
+                tagIds: [163, 161],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1306,
+                title: 'DevOps 文化与工具链',
+                summary: 'DevOps 理念、CI/CD 流水线、监控告警。',
+                content: `# DevOps
+
+## 工具链
+计划(Jira) → 开发(Git) → 构建(Maven) → CI(GitHub Actions) → CD(ArgoCD) → 部署(K8s) → 监控(Prometheus)
+
+## GitOps
+ArgoCD / Flux
+
+## DORA 指标
+部署频率 / 交付时间 / 变更失败率 / 恢复时间`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [162, 161],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1307,
+                title: '游戏开发：Unity / Unreal Engine 入门',
+                summary: '游戏引擎对比、Unity/UE 学习路线。',
+                content: `# 游戏开发
+
+## 引擎对比
+Unity(C#) / Unreal Engine(C++) / Godot(GDScript) / Cocos(TS)
+
+## Unity 学习
+C# → Editor → 组件 → 物理 → 动画 → UI → 资源管理 → 网络
+
+## UE 学习
+C++/蓝图 → 关卡 → 渲染 → 物理 → Niagara → 网络
+
+## 游戏管线
+设计 → 原型 → 开发 → 测试 → 发布 → 运营`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 3,
+                tagIds: [158],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1308,
+                title: '性能优化：从分析到极致',
+                summary: '性能分析方法论、CPU/内存/IO/网络优化。',
+                content: `# 性能优化
+
+## 方法论
+测量先行 → 瓶颈定位 → 80/20 → 基准测试
+
+## 分析工具
+CPU(perf) / 内存(valgrind) / IO(iostat) / 网络(Wireshark) / 火焰图
+
+## 前端优化
+CDN / 压缩 / 懒加载 / 虚拟滚动 / HTTP2
+
+## 后端优化
+缓存 / 索引 / 连接池 / 异步 / 负载均衡`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 1,
+                tagIds: [164],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1309,
+                title: '区块链/Web3 开发入门',
+                summary: '区块链基础、Solidity、智能合约、DApp。',
+                content: `# 区块链开发
+
+## 概念
+区块 / 链 / 共识 / 智能合约 / DApp / DeFi / NFT / DAO
+
+## 平台
+Ethereum(Solidity) / Solana(Rust) / Polygon / Hyperledger Fabric
+
+## 工具
+Hardhat / Truffle / Remix / MetaMask / Web3.js
+
+## 应用
+交易 / 溯源 / NFT / DAO / DeFi`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 1,
+                tagIds: [159],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1310,
+                title: '嵌入式开发：单片机到 RTOS',
+                summary: '嵌入式系统开发：单片机、驱动、RTOS。',
+                content: `# 嵌入式开发
+
+## 硬件平台
+51 / Arduino / STM32 / ESP32 / Raspberry Pi / Jetson Nano
+
+## 学习路线
+C → 数字电路 → 单片机 → 外设驱动 → RTOS → Linux 驱动
+
+## 工具
+Keil / CubeIDE / PlatformIO / OpenOCD
+
+## Linux 嵌入式
+Buildroot / Yocto / 交叉编译 / 设备驱动 / 设备树`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 1,
+                tagIds: [160],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1311,
+                title: '物联网工程：感知→传输→应用',
+                summary: '物联网架构：感知层、网络层、应用层。',
+                content: `# 物联网（IoT）
+
+## 三层架构
+感知层 → 网络层 → 应用层
+
+## 感知层
+RFID / 传感器 / 摄像头 / MEMS / NFC
+
+## 网络层
+WiFi / Bluetooth / Zigbee / LoRa / NB-IoT / 5G / MQTT
+
+## 应用层
+AWS IoT / 阿里云 IoT / EMQX / ThingsBoard
+
+## 应用场景
+智慧城市 / 智能制造 / 智慧农业 / 可穿戴 / 车联网`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 8,
+                tagIds: [157],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1312,
+                title: '多模态大模型：文本+图像+视频',
+                summary: '多模态模型架构：GPT-4o/Sora/VLM。',
+                content: `# 多模态大模型
+
+## 主流模型
+GPT-4o / Claude 3.5 / Gemini / Qwen-VL / LLaVA / Sora / FLUX
+
+## 技术架构
+Early Fusion / Late Fusion / Cross-Attention / Q-Former
+
+## 应用
+图像描述 / VQA / 文档理解 / OCR / 视频理解生成
+
+## 开发实践
+HuggingFace / LLaVA 部署 / Gradio Demo / Next.js 生产`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 4,
+                tagIds: [150, 134],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1313,
+                title: '信息安全专业：攻防对抗',
+                summary: '信息安全学习：密码→网络安全→渗透→逆向。',
+                content: `# 信息安全学习路线
+
+## 基础
+密码学 / 网络基础 / 操作系统 / C/Python
+
+## 进阶
+Web 安全 / 渗透测试 / 逆向工程 / 恶意代码
+
+## 认证
+CISSP / CISP / OSCP / CEH
+
+## 实战平台
+Hack The Box / TryHackMe / VulnHub / BUUCTF`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 5,
+                tagIds: [155],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1314,
+                title: '数据科学：统计分析到机器学习',
+                summary: '数据科学路线：统计→分析→ML→DL→部署。',
+                content: `# 数据科学学习路线
+
+## 技术栈
+Python / R / SQL / Jupyter
+
+## 核心库
+Pandas / NumPy / Matplotlib / scikit-learn / PyTorch
+
+## 流程
+业务→数据采集→清洗→EDA→特征工程→建模→评估→部署
+
+## 竞赛
+Kaggle / 天池 / DataFountain`,
+                difficulty: 2,
+                status: 'PUBLISHED',
+                categoryId: 4,
+                tagIds: [156],
+                createdAt: Date.now() - 1 * 86400000,
+                updatedAt: Date.now() - 1 * 86400000
+            },
+            {
+                id: 1315,
+                title: '计算机科学：CS 自学完整路线',
+                summary: 'CS 自学路线：算法→系统→网络→数据库。',
+                content: `# CS 自学路线
+
+## 核心课程
+数据结构与算法 / 操作系统 / 计算机网络 / 数据库 / 编译原理
+
+## 编程入门
+Python → 50+ 练习 → 2-3 项目 → 阅读开源代码
+
+## 系统学习
+进程/内存/文件 → TCP/IP → SQL/事务 → 分布式
+
+## 工程项目
+命令行工具 / Web 服务器 / 数据库 / 分布式 KV
+
+## 资源
+MIT OCW / Stanford / CSAPP / CLRS / GitHub`,
+                difficulty: 1,
+                status: 'PUBLISHED',
+                categoryId: 1,
+                tagIds: [153, 115],
                 createdAt: Date.now() - 1 * 86400000,
                 updatedAt: Date.now() - 1 * 86400000
             }
