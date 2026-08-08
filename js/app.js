@@ -216,7 +216,6 @@ const App = {
                                 <div class="error-message">${this.escapeHtml(e.errorMessage)}</div>
                                 ${e.solution ? `<div class="error-solution">💡 ${this.escapeHtml(e.solution)}</div>` : ''}
                                 <div style="display:flex;gap:8px;margin-top:12px;">
-                                    <button class="btn btn-sm btn-secondary" onclick="App.editError(${e.id})">编辑</button>
                                     <button class="btn btn-sm btn-danger" onclick="App.deleteError(${e.id})">删除</button>
                                 </div>
                             </div>
@@ -252,7 +251,7 @@ const App = {
                                         <div style="font-weight:600;">${this.escapeHtml(c.name)}</div>
                                         <div style="font-size:13px;color:var(--text-secondary);">${count} 篇笔记</div>
                                     </div>
-                                    <button class="btn btn-sm btn-secondary" onclick="App.editCategory(${c.id})">编辑</button>
+                                    <button class="btn btn-sm btn-danger" onclick="App.deleteCategory(${c.id})">删除</button>
                                 </div>
                             </div>
                         `;
@@ -386,7 +385,6 @@ const App = {
             </div>
 
             <div style="display:flex;gap:12px;margin-top:16px;">
-                <button class="btn btn-secondary" onclick="App.navigate('noteForm', {id: ${note.id}})">编辑</button>
                 <button class="btn btn-danger" onclick="App.deleteNote(${note.id})">删除</button>
             </div>
         `;
@@ -631,6 +629,13 @@ const App = {
         if (!color) return;
         Store.saveCategory({ ...category, name, color });
         this.showToast('分类已更新');
+        this.navigate('categories');
+    },
+
+    deleteCategory(id) {
+        if (!confirm('确定删除此分类？分类下的笔记将变为未分类。')) return;
+        Store.deleteCategory(id);
+        this.showToast('分类已删除');
         this.navigate('categories');
     },
 
