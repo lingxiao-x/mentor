@@ -9,11 +9,15 @@ import com.lingxiao.mentor.repository.TagRepository;
 import com.lingxiao.mentor.service.NoteService;
 import com.lingxiao.mentor.service.TagService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
+
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -25,6 +29,7 @@ public class NoteServiceImpl implements NoteService {
 
     private final NoteRepository noteRepository;
     private final CategoryRepository categoryRepository;
+    private final TagRepository tagRepository;
     private final TagService tagService;
 
     @Override
@@ -70,22 +75,40 @@ public class NoteServiceImpl implements NoteService {
         return noteRepository.findById(id);
     }
 
+    /**
+     * 使用 Pageable 动态查询指定数量，避免查 Top10 再截断浪费 IO
+     */
     @Override
     @Transactional(readOnly = true)
+    @Cacheable(value = "noteRecent", key = "#count")
     public List<Note> findRecent(int count) {
-        return noteRepository.findTop10ByOrderByCreatedAtDesc().stream().limit(count).collect(Collectors.toList());
+        if (count <= 0) {
+            return List.of();
+        }
+        return noteRepository.findRecent(PageRequest.of(0, count));
     }
 
     @Override
+    @CacheEvict(value = {"noteRecent", "dashboardStats"}, allEntries = true)
     public Note save(Note note) {
         if (note.getCategory() != null && note.getCategory().getId() != null) {
-            categoryRepository.findById(note.getCategory().getId()).ifPresent(note::setCategory);
+            Optional<Category> category = categoryRepository.findById(note.getCategory().getId());
+            category.ifPresent(note::setCategory);
+        } else {
+            note.setCategory(null);
         }
         if (note.getTags() != null) {
             List<Tag> managedTags = note.getTags().stream()
                 .map(t -> t.getId() != null
-                    ? tagService.findById(t.getId()).orElse(t)
-                    : tagService.getOrCreate(t.getName()))
+                    ? tagRepository.findById(t.getId()).orElseGet(() -> {
+                        // id 不存在但有 name，则按 name 查找或新建
+                        if (StringUtils.hasText(t.getName())) {
+                            return tagService.getOrCreate(t.getName().trim());
+                        }
+                        return null;
+                    })
+                    : tagService.getOrCreate(StringUtils.hasText(t.getName()) ? t.getName().trim() : ""))
+                .filter(java.util.Objects::nonNull)
                 .collect(Collectors.toList());
             note.setTags(managedTags);
         }
@@ -93,6 +116,7 @@ public class NoteServiceImpl implements NoteService {
     }
 
     @Override
+    @CacheEvict(value = {"noteRecent", "dashboardStats"}, allEntries = true)
     public Note update(Long id, Note note) {
         return noteRepository.findById(id)
             .map(existing -> {
@@ -109,7 +133,7 @@ public class NoteServiceImpl implements NoteService {
                 if (note.getTags() != null) {
                     List<Tag> managedTags = note.getTags().stream()
                         .map(t -> t.getId() != null
-                            ? tagService.findById(t.getId()).orElse(t)
+                            ? tagRepository.findById(t.getId()).orElse(t)
                             : tagService.getOrCreate(t.getName()))
                         .collect(Collectors.toList());
                     existing.setTags(managedTags);
@@ -120,6 +144,7 @@ public class NoteServiceImpl implements NoteService {
     }
 
     @Override
+    @CacheEvict(value = {"noteRecent", "dashboardStats"}, allEntries = true)
     public void deleteById(Long id) {
         noteRepository.deleteById(id);
     }
@@ -137,6 +162,7 @@ public class NoteServiceImpl implements NoteService {
     }
 
     @Override
+    @CacheEvict(value = {"noteRecent", "dashboardStats"}, allEntries = true)
     public Note publish(Long id) {
         return noteRepository.findById(id)
             .map(note -> {
@@ -147,6 +173,7 @@ public class NoteServiceImpl implements NoteService {
     }
 
     @Override
+    @CacheEvict(value = {"noteRecent", "dashboardStats"}, allEntries = true)
     public Note archive(Long id) {
         return noteRepository.findById(id)
             .map(note -> {

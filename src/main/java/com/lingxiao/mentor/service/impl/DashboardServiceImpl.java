@@ -1,13 +1,13 @@
 package com.lingxiao.mentor.service.impl;
 
-import com.lingxiao.mentor.entity.ErrorLog;
-import com.lingxiao.mentor.repository.CategoryRepository;
+import com.lingxiao.mentor.repository.DashboardRepository;
 import com.lingxiao.mentor.repository.ErrorLogRepository;
 import com.lingxiao.mentor.repository.NoteRepository;
 import com.lingxiao.mentor.service.DashboardService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import java.util.*;
 
 @Service
@@ -17,7 +17,8 @@ public class DashboardServiceImpl implements DashboardService {
 
     private final NoteRepository noteRepository;
     private final ErrorLogRepository errorLogRepository;
-    private final CategoryRepository categoryRepository;
+    /** 使用 DashboardRepository 的聚合查询，避免 N+1 问题 */
+    private final DashboardRepository dashboardRepository;
 
     @Override
     public long getNoteCount() {
@@ -39,28 +40,47 @@ public class DashboardServiceImpl implements DashboardService {
         return errorLogRepository.count();
     }
 
+    /**
+     * 使用数据库聚合查询替代全表加载 + 内存过滤
+     */
     @Override
     public long getSolvedErrorCount() {
-        return errorLogRepository.findAll().stream()
-            .filter(e -> e.getSolution() != null && !e.getSolution().isBlank())
-            .count();
+        return errorLogRepository.countSolved();
     }
 
+    /**
+     * 使用数据库聚合查询替代全表加载 + 内存过滤
+     */
     @Override
     public long getUnsolvedErrorCount() {
-        return errorLogRepository.findAll().stream()
-            .filter(e -> e.getSolution() == null || e.getSolution().isBlank())
-            .count();
+        return errorLogRepository.countUnsolved();
     }
 
+    /**
+     * 使用 DashboardRepository 的 JPQL 聚合查询，避免遍历 category.notes 的 N+1 懒加载问题
+     */
     @Override
     public List<Map<String, Object>> getCategoryStats() {
-        List<Object[]> results = categoryRepository.findAll().stream()
-            .map(c -> new Object[]{c.getName(), c.getNotes().size()})
-            .toList();
-        List<Map<String, Object>> stats = new ArrayList<>();
+        List<Object[]> results = dashboardRepository.countNotesByCategory();
+        List<Map<String, Object>> stats = new ArrayList<>(results.size());
         for (Object[] row : results) {
-            Map<String, Object> map = new LinkedHashMap<>();
+            Map<String, Object> map = new LinkedHashMap<>(4);
+            map.put("name", row[0]);
+            map.put("count", row[1]);
+            stats.add(map);
+        }
+        return stats;
+    }
+
+    /**
+     * 填补此前的空实现：使用 DashboardRepository 聚合查询
+     */
+    @Override
+    public List<Map<String, Object>> getTagStats() {
+        List<Object[]> results = dashboardRepository.countNotesByTag();
+        List<Map<String, Object>> stats = new ArrayList<>(results.size());
+        for (Object[] row : results) {
+            Map<String, Object> map = new LinkedHashMap<>(4);
             map.put("name", row[0]);
             map.put("count", row[1]);
             stats.add(map);
@@ -69,16 +89,11 @@ public class DashboardServiceImpl implements DashboardService {
     }
 
     @Override
-    public List<Map<String, Object>> getTagStats() {
-        return List.of();
-    }
-
-    @Override
     public List<Map<String, Object>> getSeverityStats() {
         List<Object[]> results = errorLogRepository.countBySeverity();
-        List<Map<String, Object>> stats = new ArrayList<>();
+        List<Map<String, Object>> stats = new ArrayList<>(results.size());
         for (Object[] row : results) {
-            Map<String, Object> map = new LinkedHashMap<>();
+            Map<String, Object> map = new LinkedHashMap<>(4);
             map.put("severity", row[0]);
             map.put("count", row[1]);
             stats.add(map);

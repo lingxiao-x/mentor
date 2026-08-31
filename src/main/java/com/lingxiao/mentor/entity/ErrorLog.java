@@ -1,6 +1,8 @@
 package com.lingxiao.mentor.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.*;
 import java.time.LocalDateTime;
 
@@ -17,6 +19,8 @@ public class ErrorLog {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "标题不能为空")
+    @Size(max = 200, message = "标题长度不能超过 {max} 个字符")
     @Column(nullable = false, length = 200)
     private String title;
 
@@ -29,6 +33,8 @@ public class ErrorLog {
     @Column(columnDefinition = "CLOB")
     private String solution;
 
+    @NotBlank(message = "严重级别不能为空")
+    @Size(max = 20, message = "严重级别长度不能超过 {max}")
     @Column(nullable = false, length = 20)
     @Builder.Default
     private String severity = SEVERITY_MEDIUM;
@@ -45,8 +51,9 @@ public class ErrorLog {
 
     @PrePersist
     protected void onCreate() {
-        createdAt = LocalDateTime.now();
-        updatedAt = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now();
+        createdAt = now;
+        updatedAt = now;
     }
 
     @PreUpdate

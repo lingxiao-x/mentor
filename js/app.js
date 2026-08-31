@@ -3,6 +3,10 @@ const App = {
     selectedCategory: null,
     selectedParent: null,
     searchKeyword: '',
+    /** 搜索防抖定时器（避免每次键盘输入都触发全量过滤+重渲） */
+    _searchDebounce: null,
+    /** 搜索防抖等待毫秒数 */
+    SEARCH_DEBOUNCE_MS: 200,
 
     init() {
         this.navigate('home');
@@ -622,14 +626,14 @@ const App = {
     },
 
     onSearch(val) {
-        this.searchKeyword = val;
-        if (val) {
-            const page = this.currentPage;
-            this.render(page);
-        } else {
-            const page = this.currentPage;
-            this.render(page);
+        if (this._searchDebounce) {
+            clearTimeout(this._searchDebounce);
         }
+        this._searchDebounce = setTimeout(() => {
+            this.searchKeyword = val;
+            this.render(this.currentPage);
+            this._searchDebounce = null;
+        }, this.SEARCH_DEBOUNCE_MS);
     },
 
     toggleTag(tagId, element) {

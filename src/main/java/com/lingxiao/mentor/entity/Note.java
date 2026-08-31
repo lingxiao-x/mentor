@@ -1,6 +1,10 @@
 package com.lingxiao.mentor.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -18,18 +22,25 @@ public class Note {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "标题不能为空")
+    @Size(max = 200, message = "标题长度不能超过 {max} 个字符")
     @Column(nullable = false, length = 200)
     private String title;
 
+    @Size(max = 500, message = "摘要长度不能超过 {max} 个字符")
     @Column(length = 500)
     private String summary;
 
     @Column(columnDefinition = "CLOB")
     private String content;
 
+    @Min(value = 0, message = "难度最小为 {value}")
+    @Max(value = 5, message = "难度最大为 {value}")
     @Builder.Default
     private Integer difficulty = 0;
 
+    @NotBlank(message = "状态不能为空")
+    @Size(max = 20, message = "状态长度不能超过 {max}")
     @Column(nullable = false, length = 20)
     @Builder.Default
     private String status = STATUS_DRAFT;
@@ -47,7 +58,7 @@ public class Note {
     @Builder.Default
     private List<Tag> tags = new ArrayList<>();
 
-    @OneToMany(mappedBy = "note", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "note", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private List<ErrorLog> errorLogs = new ArrayList<>();
 
@@ -59,8 +70,9 @@ public class Note {
 
     @PrePersist
     protected void onCreate() {
-        createdAt = LocalDateTime.now();
-        updatedAt = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now();
+        createdAt = now;
+        updatedAt = now;
     }
 
     @PreUpdate

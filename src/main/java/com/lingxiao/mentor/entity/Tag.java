@@ -1,6 +1,8 @@
 package com.lingxiao.mentor.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.*;
 import java.time.LocalDateTime;
 
@@ -12,6 +14,8 @@ public class Tag {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "标签名不能为空")
+    @Size(max = 30, message = "标签名长度不能超过 {max} 个字符")
     @Column(nullable = false, unique = true, length = 30)
     private String name;
 

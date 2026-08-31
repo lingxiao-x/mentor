@@ -6,16 +6,19 @@ import com.lingxiao.mentor.repository.ErrorLogRepository;
 import com.lingxiao.mentor.repository.NoteRepository;
 import com.lingxiao.mentor.service.ErrorLogService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -50,21 +53,33 @@ public class ErrorLogServiceImpl implements ErrorLogService {
         return errorLogRepository.findById(id);
     }
 
+    /**
+     * 使用 Pageable 动态查询指定数量，避免查 Top10 再截断浪费 IO
+     */
     @Override
     @Transactional(readOnly = true)
+    @Cacheable(value = "errorRecent", key = "#count")
     public List<ErrorLog> findRecent(int count) {
-        return errorLogRepository.findTop10ByOrderByCreatedAtDesc().stream().limit(count).collect(Collectors.toList());
+        if (count <= 0) {
+            return List.of();
+        }
+        return errorLogRepository.findRecent(PageRequest.of(0, count));
     }
 
     @Override
+    @CacheEvict(value = {"errorRecent", "dashboardStats"}, allEntries = true)
     public ErrorLog save(ErrorLog errorLog) {
         if (errorLog.getNote() != null && errorLog.getNote().getId() != null) {
-            noteRepository.findById(errorLog.getNote().getId()).ifPresent(errorLog::setNote);
+            Optional<Note> note = noteRepository.findById(errorLog.getNote().getId());
+            note.ifPresent(errorLog::setNote);
+        } else {
+            errorLog.setNote(null);
         }
         return errorLogRepository.save(errorLog);
     }
 
     @Override
+    @CacheEvict(value = {"errorRecent", "dashboardStats"}, allEntries = true)
     public ErrorLog update(Long id, ErrorLog errorLog) {
         return errorLogRepository.findById(id)
             .map(existing -> {
@@ -84,6 +99,7 @@ public class ErrorLogServiceImpl implements ErrorLogService {
     }
 
     @Override
+    @CacheEvict(value = {"errorRecent", "dashboardStats"}, allEntries = true)
     public void deleteById(Long id) {
         errorLogRepository.deleteById(id);
     }
@@ -98,7 +114,7 @@ public class ErrorLogServiceImpl implements ErrorLogService {
     @Transactional(readOnly = true)
     public Map<String, Long> countBySeverity() {
         List<Object[]> results = errorLogRepository.countBySeverity();
-        Map<String, Long> map = new HashMap<>();
+        Map<String, Long> map = new HashMap<>(results.size());
         for (Object[] row : results) {
             map.put((String) row[0], (Long) row[1]);
         }
@@ -106,6 +122,7 @@ public class ErrorLogServiceImpl implements ErrorLogService {
     }
 
     @Override
+    @CacheEvict(value = {"errorRecent", "dashboardStats"}, allEntries = true)
     public ErrorLog solve(Long id) {
         return errorLogRepository.findById(id)
             .map(log -> {
