@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout :: head"></head>
+<body>
+    <nav th:replace="layout :: nav"></nav>
+
+    <div class="container-fluid main-content py-4">
+        <!-- 消息提示 -->
+        <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle"></i> <span th:text="${success}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="关闭"></button>
+        </div>
+        <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle"></i> <span th:text="${error}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="关闭"></button>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+            <a th:href="@{/errors}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> 返回列表
+            </a>
+            <div class="d-flex gap-2">
+                <form th:if="${errorLog.solution == null or #strings.isEmpty(errorLog.solution)}"
+                      th:action="@{/errors/{id}/solve(id=${errorLog.id})}" method="post">
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-lightbulb"></i> 标记已解决
+                    </button>
+                </form>
+                <a th:href="@{/errors/{id}/edit(id=${errorLog.id})}"
+                   class="btn btn-primary"><i class="bi bi-pencil"></i> 编辑</a>
+                <form th:action="@{/errors/{id}/delete(id=${errorLog.id})}" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-outline-danger"
+                            onclick="return confirm('确定删除这个踩坑记录吗？这个操作无法撤销。')">
+                        <i class="bi bi-trash"></i> 删除
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- 头部标题卡片 -->
+        <div class="card mb-4 border-primary border-2">
+            <div class="card-body">
+                <div class="d-flex align-items-start gap-3 flex-wrap">
+                    <div class="flex-grow-1">
+                        <div class="d-flex align-items-center gap-2 flex-wrap mb-2">
+                            <h1 class="mb-0 me-2" th:text="${errorLog.title}"></h1>
+                            <span class="badge fs-6" th:classappend="'bg-' + ${errorLog.severity}"
+                                  th:text="${errorLog.severity}"></span>
+                            <span th:if="${errorLog.solution != null and !#strings.isEmpty(errorLog.solution)}"
+                                  class="badge bg-success fs-6">
+                                <i class="bi bi-check-circle"></i> 已解决
+                            </span>
+                            <span th:unless="${errorLog.solution != null and !#strings.isEmpty(errorLog.solution)}"
+                                  class="badge bg-warning text-dark fs-6">
+                                <i class="bi bi-exclamation-triangle"></i> 待解决
+                            </span>
+                        </div>
+                        <div class="text-muted small">
+                            <span>📅 创建于 <span th:text="${#temporals.format(errorLog.createdAt, 'yyyy-MM-dd HH:mm')}"></span></span>
+                            <span th:if="${errorLog.updatedAt != null}" class="ms-3">
+                                ✏️ 更新于 <span th:text="${#temporals.format(errorLog.updatedAt, 'yyyy-MM-dd HH:mm')}"></span>
+                            </span>
+                            <span th:if="${errorLog.note != null}" class="ms-3">
+                                📝 关联笔记：
+                                <a th:href="@{/notes/{id}(id=${errorLog.note.id})}" th:text="${errorLog.note.title}"></a>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- 左侧：错误信息 + 描述 + 解决方案 长文 -->
+            <div class="col-lg-8">
+                <div th:if="${errorLog.errorMessage != null and !#strings.isEmpty(errorLog.errorMessage)}" class="card mb-4">
+                    <div class="card-header text-bg-danger">
+                        <h5 class="mb-0"><i class="bi bi-exclamation-octagon"></i> 错误信息</h5>
+                    </div>
+                    <div class="card-body error-message-box md-render"
+                         th:data-md-content="${'```text\n' + errorLog.errorMessage + '\n```'}">
+                    </div>
+                </div>
+
+                <div th:if="${errorLog.description != null and !#strings.isEmpty(errorLog.description)}" class="card mb-4">
+                    <div class="card-header text-bg-light">
+                        <h5 class="mb-0"><i class="bi bi-card-text"></i> 问题描述 / 复现步骤</h5>
+                    </div>
+                    <div class="card-body md-render" th:data-md-content="${errorLog.description}"></div>
+                </div>
+
+                <div class="card mb-4"
+                     th:classappend="${(errorLog.solution != null and !#strings.isEmpty(errorLog.solution))} ? 'border-success' : 'border-warning border-3'">
+                    <div class="card-header"
+                         th:classappend="${(errorLog.solution != null and !#strings.isEmpty(errorLog.solution))} ? 'text-bg-success' : 'text-bg-warning'">
+                        <h5 class="mb-0">
+                            <i th:class="${(errorLog.solution != null and !#strings.isEmpty(errorLog.solution))} ? 'bi bi-lightbulb-fill' : 'bi bi-question-circle'"></i>
+                            <span th:if="${errorLog.solution != null and !#strings.isEmpty(errorLog.solution)}">解决方案</span>
+                            <span th:unless="${errorLog.solution != null and !#strings.isEmpty(errorLog.solution)}">解决方案（暂未填写 —— 解决后务必记录！）</span>
+                        </h5>
+                    </div>
+                    <div class="card-body md-render" th:data-md-content="${errorLog.solution}">
+                        <p class="text-muted" th:if="${errorLog.solution == null or #strings.isEmpty(errorLog.solution)}">
+                            💡 解决了吗？点右上角「编辑」或「标记已解决」，然后把：
+                            <strong>根因 → 复现路径 → 修复代码 → 回归验证 → 如何防止再发生</strong> 这 5 段写下来，
+                            下次再遇到一样的坑就能秒解。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：操作 & 元数据 -->
+            <div class="col-lg-4">
+                <div class="card mb-4">
+                    <div class="card-header"><h5 class="mb-0"><i class="bi bi-info-circle"></i> 快速信息</h5></div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span class="fw-bold">严重级别</span>
+                            <span class="badge" th:classappend="'bg-' + ${errorLog.severity}"
+                                  th:text="${errorLog.severity}"></span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span class="fw-bold">关联笔记</span>
+                            <span th:if="${errorLog.note != null}">
+                                <a th:href="@{/notes/{id}(id=${errorLog.note.id})}"
+                                   th:text="${#strings.abbreviate(errorLog.note.title, 20)}"></a>
+                            </span>
+                            <span th:unless="${errorLog.note != null}" class="text-muted">未关联</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span class="fw-bold">解决状态</span>
+                            <span th:if="${errorLog.solution != null and !#strings.isEmpty(errorLog.solution)}"
+                                  class="text-success fw-bold">已解决 ✅</span>
+                            <span th:unless="${errorLog.solution != null and !#strings.isEmpty(errorLog.solution)}"
+                                  class="text-warning-emphasis fw-bold">待解决 ⏳</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span class="fw-bold">字符长度</span>
+                            <span class="text-muted small"
+                                  th:text="'错误 ' + ${#strings.length(errorLog.errorMessage)} + ' · 描述 ' + ${#strings.length(errorLog.description)} + ' · 方案 ' + ${#strings.length(errorLog.solution)}"></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav th:replace="layout :: bottomNav"></nav>
+    <footer th:replace="layout :: footer"></footer>
+    <div th:replace="layout :: scripts"></div>
+</body>
+</html>

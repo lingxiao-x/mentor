@@ -51,8 +51,10 @@
 
                         <hr>
 
-                        <div class="note-content" th:utext="${note.content}">
-                            <pre th:text="${note.content}"></pre>
+                        <div class="note-content md-render"
+                             th:data-md-content="${note.content}">
+                            <!-- 渲染前：原始 MD 在 data-md-content 属性里，DOMContentLoaded 由 MentorMD.fillAll() 渲染后填充 -->
+                            <pre th:if="${false}" th:text="${note.content}"></pre>
                         </div>
                     </div>
                 </div>

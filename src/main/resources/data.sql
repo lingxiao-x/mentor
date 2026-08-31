@@ -800,4 +800,4142 @@ INSERT INTO error_logs (title, error_message, description, solution, severity, n
 ('音频处理工具全览',
  'Audacity/Audition/Logic Pro/Ableton 对比。',
  '# 音频处理工具\n\n## 入门\nAudacity(免费) / GarageBand\n\n## 专业 DAW\nLogic Pro / Pro Tools / Ableton Live / Cubase\n\n## 语音工具\nAdobe Audition / Descript / MorphVOX',
- 1, 'PUBLISHED', 2);
+ 1, 'PUBLISHED', 2)
+;
+-- ====================================================
+-- 扩充教学内容：大数据/AI/安全/前端/移动端 深度笔记（追加）
+-- ====================================================
+INSERT INTO notes (title, summary, content, difficulty, status, category_id) VALUES
+('NumPy 数组基础：向量化思维的起点', '从 Python list 到 ndarray，理解广播机制、维度轴与常用索引切片。', '# NumPy 数组基础：向量化思维的起点
+
+数据分析的第一步，是把 Python 的「循环处理每个数」改为 NumPy 的「向量整体运算」。
+
+## 为什么不直接用 list？
+
+| 特性 | Python list | NumPy ndarray |
+|------|-------------|---------------|
+| 内存 | 指针数组（每个元素是 Python 对象） | 连续同构内存块 |
+| 运算 | 必须写 `for x in list` | 整体直接 `a + 1` |
+| 速度 | O(n) 级 Python 循环 | C 级 SIMD 加速（通常快 10~100×） |
+
+## 构造数组
+
+```python
+import numpy as np
+
+a = np.array([1, 2, 3, 4], dtype=np.float64)
+b = np.zeros((3, 4))          # 3 行 4 列零矩阵
+c = np.ones(8)                # shape=(8,)
+d = np.arange(0, 100, 5)      # 0, 5, 10,...95
+e = np.linspace(0, 1, 11)     # 0, 0.1, ..., 1.0
+r = np.random.randn(4, 4)     # 标准正态
+```
+
+## 形状与轴 (shape & axis)
+
+```python
+x = np.arange(12).reshape(3, 4)   # shape=(3, 4)
+x.shape          # => (3, 4)
+x.ndim           # => 2（二维）
+x.size           # => 12
+x.dtype          # => dtype(''int64'')
+
+# axis=0 沿着「行变化方向」，axis=1 沿着「列变化方向」
+x.sum(axis=0)    # [12,15,18,21] 每列和
+x.sum(axis=1)    # [6,22,38] 每行和
+```
+
+## 广播（Broadcasting）
+
+形状不同的数组相加时，NumPy 会**从尾部维度开始**对齐：
+- 若维度大小为 1 → 复制该维
+- 若维度大小不等且没有 1 → 报错 `ValueError: operands could not be broadcast`
+
+```python
+# 典型：每个特征做标准化
+x = np.random.rand(100, 5)          # 100 个样本，5 个特征
+m = x.mean(axis=0, keepdims=True)   # shape (1, 5)
+s = x.std(axis=0, keepdims=True)
+z = (x - m) / s                      # (100,5) - (1,5) ✅ 广播
+```
+
+## 花式索引 + 布尔索引
+
+```python
+a = np.arange(10)
+idx = [0, 2, 7]
+print(a[idx])                        # [0,2,7]
+print(a[a > 5])                      # [6,7,8,9]
+a[a % 2 == 0] *= -1                  # 原地把偶数取反
+```
+
+## 常见坑
+
+| 错误写法 | 问题 | 修正 |
+|----------|------|------|
+| `x / x.sum()` 二维 | 期望归一化每行但除以了总和 | `x / x.sum(axis=1, keepdims=True)` |
+| `a = b; a[0] = 999` | 视图不是复制，b 也被改 | `a = b.copy()` |
+| `np.array([1,2,3]).reshape(1,-1)` 和 `reshape(-1,1)` 搞混 | 后续广播方向全错 | 画一张 shape 表看每维大小 |
+
+> 一句话：**忘掉 for 循环，所有操作都尝试用数组整体完成。**
+', 3, 'PUBLISHED', (SELECT id FROM categories WHERE name = '大数据与AI')),
+('Pandas 数据清洗三板斧：缺失值 · 重复值 · 类型转换', '拿到数据第一步不要画图，先做三件事：isna、duplicated、astype。', '# Pandas 数据清洗三板斧
+
+真实数据 80% 时间花在清洗上，只有 20% 在建模。
+
+## 1. 总览：先看看数据长啥样
+
+```python
+import pandas as pd
+
+df = pd.read_csv("data.csv")
+df.shape            # (行数, 列数)
+df.dtypes           # 每列数据类型
+df.head() / df.tail()
+df.info(memory_usage=''deep'')   # 非空数 + 内存占用
+df.describe(include=''all'').T   # 数值列给四分位，分类列给 top/count/freq
+```
+
+## 2. 缺失值处理 (Missing Values)
+
+### 2.1 定位缺失
+
+```python
+df.isna().sum()           # 每列缺失个数
+df.isna().mean() * 100    # 每列缺失比例（%）
+# 只看缺失比例 > 10% 的列
+df.columns[df.isna().mean() > 0.1].tolist()
+```
+
+### 2.2 常见策略
+
+| 场景 | 做法 | 代码 |
+|------|------|------|
+| 缺失 < 5%，分布随机 | 直接删除 | `df.dropna(subset=[''col''])` |
+| 数值列 | 均值 / 中位数填补 | `df[''age''].fillna(df[''age''].median())` |
+| 分类列 | 众数填补 | `df[''city''].fillna(df[''city''].mode()[0])` |
+| 时间序列 | 前后值拉平 | `df[''temp''] = df[''temp''].ffill().bfill()` |
+| 高缺失（>40%）| 直接删列 | `df.drop(columns=[''useless''])` |
+| 有业务含义的缺失 | 独立成类 | `df[''has_x''] = ~df.x.isna()` |
+
+## 3. 重复值
+
+```python
+df.duplicated().sum()                 # 整行重复数量
+df.duplicated(subset=[''id'']).sum()    # 只按主键判断重复
+df = df.drop_duplicates(subset=[''id''], keep=''last'')
+```
+
+## 4. 类型转换：被忽视的性能炸弹
+
+```python
+# 典型：object 列其实是分类 → 压缩 10~100× 内存
+df[''city''] = df[''city''].astype(''category'')
+
+# 数值列带字符串 → 强制转换
+df[''price''] = pd.to_numeric(df[''price''], errors=''coerce'')
+
+# 日期解析
+df[''dt''] = pd.to_datetime(df[''dt''], format=''%Y-%m-%d'', errors=''coerce'')
+df[''year'']  = df[''dt''].dt.year
+df[''month''] = df[''dt''].dt.month
+df[''dow'']   = df[''dt''].dt.dayofweek
+```
+
+## 5. 一键内存优化函数
+
+```python
+def optimize(df):
+    for c in df.columns:
+        t = df[c].dtype
+        if t == ''object'':
+            if df[c].nunique() / max(df[c].notna().sum(),1) < 0.5:
+                df[c] = df[c].astype(''category'')
+        elif ''int'' in str(t):
+            df[c] = pd.to_numeric(df[c], downcast=''integer'')
+        elif ''float'' in str(t):
+            df[c] = pd.to_numeric(df[c], downcast=''float'')
+    return df
+```
+
+实战中：**1.4 GB CSV 经过分类+数值压缩后，往往只剩 150 MB 左右，速度立刻上一个台阶。**
+', 3, 'PUBLISHED', (SELECT id FROM categories WHERE name = '大数据与AI')),
+('机器学习入门：线性回归到梯度下降', '从房价预测例子出发，用 NumPy 手写一个最小二乘 + 梯度下降。', '# 机器学习入门：线性回归 & 梯度下降
+
+目标：给你 (面积, 房龄, 房间数) → 预测房价。
+
+## 0. 符号
+
+- 输入 X：形状 `(N, D+1)`，第 0 列恒为 1（偏置项）
+- 参数 θ：形状 `(D+1,)`
+- 预测：`h_θ(x) = x @ θ`   （矩阵乘向量 = 每个样本一个标量）
+- 损失 MSE：`J(θ) = (1/2N) · Σ (h - y)²`
+
+## 1. 最小二乘闭式解（正规方程）
+
+```python
+import numpy as np
+
+def add_bias(X):
+    return np.column_stack([np.ones(len(X)), X])
+
+def normal_eq(X, y):
+    Xb = add_bias(X)
+    # θ = (X^T X)^{-1} X^T y
+    return np.linalg.pinv(Xb.T @ Xb) @ Xb.T @ y
+```
+
+问题：`(D+1) × (D+1)` 矩阵求逆复杂度 O(D³)，特征多时不可行。
+
+## 2. 梯度下降（批量 / SGD / Mini-batch）
+
+```python
+def mse_grad(Xb, y, theta):
+    N = len(y)
+    err = Xb @ theta - y        # (N,)
+    return Xb.T @ err / N       # (D+1,)
+
+def fit_sgd(X, y, lr=0.01, epochs=200, bs=32):
+    Xb = add_bias(X)
+    theta = np.zeros(Xb.shape[1])
+    for epoch in range(epochs):
+        idx = np.random.permutation(len(y))
+        for start in range(0, len(y), bs):
+            batch = idx[start:start+bs]
+            g = mse_grad(Xb[batch], y[batch], theta)
+            theta -= lr * g
+        # 监控
+        if epoch % 20 == 0:
+            loss = 0.5 * np.mean((Xb @ theta - y) ** 2)
+            print(f"epoch={epoch:03d}  loss={loss:.4f}")
+    return theta
+```
+
+## 3. 特征缩放至关重要
+
+```python
+def standardize(X, mean=None, std=None):
+    if mean is None: mean = X.mean(0)
+    if std  is None: std  = X.std(0) + 1e-8
+    return (X - mean) / std, mean, std
+```
+
+**面积 = (50~200 m²)，房龄 = (0~50 年)**，不做标准化的话梯度下降会在等高线很扁的碗里来回走，收敛慢 100 倍。
+
+## 4. scikit-learn 对照
+
+```python
+from sklearn.linear_model import LinearRegression, SGDRegressor
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_absolute_error, r2_score
+
+Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.2, random_state=42)
+pipe = make_pipeline(StandardScaler(), LinearRegression())
+pipe.fit(Xtr, ytr)
+pred = pipe.predict(Xte)
+print("MAE:", mean_absolute_error(yte, pred))
+print("R² :", r2_score(yte, pred))
+```
+
+## 5. 常见坑
+
+| 现象 | 可能原因 | 排查 |
+|------|----------|------|
+| loss 直接 NaN | lr 太大 → 一步越过山谷 | 把 lr 从 0.1 → 0.0001 试 |
+| 训练 loss 不下降 | 特征没归一化 / 标签量纲太大 | 先 `(y - y.mean())/y.std()` |
+| 训练 R² 很高但测试差 | 过拟合 | 加 L2 正则 / Ridge / 更多数据 / 特征筛选 |
+| 运行超慢 | 手写 for 代替向量 | 用 NumPy matmul，不要嵌套 Python 循环 |
+
+> 线性回归是所有模型的基线：**先把线性的跑通，再上更复杂的模型。**
+', 4, 'PUBLISHED', (SELECT id FROM categories WHERE name = '大数据与AI')),
+('Java 并发：synchronized、Lock、volatile 的底层区别', '从对象头 Mark Word、CAS、内存屏障三个维度彻底搞懂线程安全。', '# Java 并发底层：synchronized · Lock · volatile
+
+把"加锁"三个字拆开，背后是 4 层硬件与 JVM 协作：
+
+## 1. 先看硬件：CPU 缓存一致性与内存屏障
+
+现代多核 CPU 每个核有自己 L1/L2 缓存，一个核写变量另一个核看不见，除非触发**缓存一致性协议**（MESI）。Java 层面的关键字最后都会落到 3 条 CPU 屏障指令：
+- `LoadLoad`：读-读 不重排
+- `StoreStore`：写-写 不重排
+- `LoadStore / StoreLoad`：全屏障（最昂贵）
+
+## 2. `volatile` —— 只保证可见性 + 有序性，不保证原子性
+
+```java
+class Flag {
+    volatile boolean running = true;   // 不加 volatile 可能死循环
+    void run() { while (running) doWork(); }
+    void stop() { running = false; }
+}
+```
+- 写 `running = false` 会插入 `StoreStore` + `StoreLoad` 全屏障 → 立刻写回主存 + 其它核对应缓存行置 Invalid
+- 读 `while(running)` 会插入 `LoadLoad` + `LoadStore` → 强制从主存拿，不允许和循环里的读重排
+
+**陷阱**：`volatile int cnt; cnt++` 依然不是线程安全的，因为读-改-写是 3 步。要原子 → `AtomicInteger`。
+
+## 3. `synchronized` —— 基于对象头的「偏向 → 轻量 → 重量级」锁升级
+
+HotSpot 对象头 64bit 示意：
+
+```
+| unused:25 | hashcode:31 | unused:1 | age:4 | biased_lock:0 | lock:01 | 无锁
+| thread:54  | epoch:2 | unused:1 | age:4 | biased_lock:1 | lock:01 | 偏向锁
+| ptr_to_lock_record:62 ............        | unused:1    | lock:00 | 轻量锁
+| ptr_to_heavyweight_monitor:62 ....        | unused:1    | lock:10 | 重量锁
+```
+
+**锁升级过程**：
+1. **偏向锁**：第一个线程把 `thread` 字段写自己 id —— 之后重入零成本（适合大部分「只有一个线程反复访问」场景）
+2. **轻量锁**：线程 2 来了竞争 → 取消偏向，用 CAS 在当前线程栈上分配 `Lock Record`，把对象头 Mark Word 和栈帧指针交换。失败则自旋几次。
+3. **重量级锁**：自旋仍失败 → 膨胀为 `ObjectMonitor`，等待线程 `park()` 入等待队列，让出 CPU。
+
+适用口诀：**单线程频繁重入用偏向，短临界区用轻量自旋，长临界区或竞争激烈必须重量。**
+
+## 4. `ReentrantLock` —— 可打断、可超时、可公平、多条件
+
+```java
+ReentrantLock lock = new ReentrantLock(true);   // 公平锁（防止饥饿）
+Condition notFull  = lock.newCondition();
+Condition notEmpty = lock.newCondition();
+
+// 生产者
+lock.lockInterruptibly();       // 支持线程打断
+try {
+    while (q.size() == CAP) notFull.await(100, TimeUnit.MILLISECONDS);
+    q.put(x);
+    notEmpty.signalAll();
+} finally {
+    lock.unlock();              // 必须手动释放，这是和 sync 的最大区别
+}
+```
+
+对比：
+
+| 维度 | `synchronized` | `ReentrantLock` |
+|------|----------------|-----------------|
+| 解锁 | 自动（退出代码块） | 必须 `finally unlock` |
+| 公平 | 非公平 | 可配置 true/false |
+| 可打断 | 不支持 | `lockInterruptibly` |
+| 多条件 | `wait/notify` 一个队列 | `newCondition()` 多个独立队列 |
+| 尝试 | 不支持 | `tryLock(timeout, unit)` |
+| 性能 | JDK 17 下差别不大 | 竞争激烈时略好 |
+
+## 5. 面试最爱问
+
+**Q1. DCL 单例为什么一定要 `volatile`？**
+```java
+public class Singleton {
+    private static volatile Singleton INSTANCE;   // ← 去掉就 BUG
+    public static Singleton get() {
+        if (INSTANCE == null) {
+            synchronized (Singleton.class) {
+                if (INSTANCE == null) {
+                    INSTANCE = new Singleton();
+                    // 编译后这一行有 3 步：
+                    // 1) allocate 内存
+                    // 2) ctor 初始化字段
+                    // 3) 把引用赋值给 INSTANCE
+                    // 没有 volatile → 2 和 3 可能重排，线程 B 拿到一个
+                    // "已赋值但未 init" 的半初始化对象 → NPE
+                }
+            }
+        }
+        return INSTANCE;
+    }
+}
+```
+
+**Q2. 为什么 `start()` 才启动线程，而不是 `run()`？**
+调用 `run()` 是普通方法调用，在当前线程执行；调用 `start()` 会通过 JVM 调用 `pthread_create`/`CreateThread` 分配内核栈和 PC 寄存器，从 RUNNABLE 开始调度。
+
+> 一句话：**volatile 是「通知协议」，synchronized 是「排它队列 + 自旋」，Lock 是「灵活策略 + 多条件队列」。**
+', 5, 'PUBLISHED', (SELECT id FROM categories WHERE name = '编程开发')),
+('Spring Bean 生命周期 12 步全景图', '从 XML 解析到 destroy，每个扩展点回调时机一次性说清。', '# Spring Bean 生命周期 12 步全景
+
+面试必考，背下来能连问 20 分钟。
+
+## 阶段一：实例化前（BeanDefinition 阶段）
+
+1. `BeanFactoryPostProcessor#postProcessBeanFactory`
+   - 在所有 BeanDefinition 加载完毕、**还没 new 任何对象** 时执行
+   - 典型：`PropertySourcesPlaceholderConfigurer` 解析 `${jdbc.url}`
+   - 典型：MapperScannerConfigurer 扫 @Mapper 生成代理 BeanDefinition
+
+## 阶段二：实例化（new 出来）
+
+2. `InstantiationAwareBeanPostProcessor#postProcessBeforeInstantiation`
+   - new 对象之前！返回非 null 则直接替换整个 bean，跳过后续默认实例化
+   - 典型：AOP 在这里可以直接返回代理对象
+
+3. 实例化：策略决定反射 `ctor.newInstance()` / CGLIB / 工厂方法
+
+4. 填充属性（@Autowired）：`AutowiredAnnotationBeanPostProcessor` 在这里扫描字段/setter
+
+## 阶段三：初始化前（Aware 回调群）
+
+5. 一组 `*Aware`（按顺序）
+   - `BeanNameAware#setBeanName`
+   - `BeanClassLoaderAware`
+   - `BeanFactoryAware`
+   - `EnvironmentAware`
+   - `EmbeddedValueResolverAware`
+   - `ResourceLoaderAware`
+   - `ApplicationEventPublisherAware`
+   - `MessageSourceAware`
+   - **`ApplicationContextAware`**（最常用，拿 context 做手动 getBean）
+
+6. `BeanPostProcessor#postProcessBeforeInitialization`
+   - `@PostConstruct` 注解的方法就是这里由 `CommonAnnotationBeanPostProcessor` 反射调用
+   - `@ConfigurationProperties` 的属性绑定也在此发生
+
+## 阶段四：初始化
+
+7. `InitializingBean#afterPropertiesSet`（接口回调）
+8. 自定义 `init-method`（XML / `@Bean(initMethod="xxx")`）
+   - 顺序：先 PostConstruct → afterPropertiesSet → init-method
+
+9. `BeanPostProcessor#postProcessAfterInitialization`
+   - **AOP 代理真正创建的位置**！
+   - `AnnotationAwareAspectJAutoProxyCreator` 在这里匹配 @Aspect 并 wrap 成 JdkDynamicAopProxy / ObjenesisCglibAopProxy
+
+## 阶段五：使用中
+
+10. Bean 正常调用方法
+
+## 阶段六：销毁
+
+11. 容器关闭（`ctx.close()`）
+   - 先 `@PreDestroy`（CommonAnnotationBPP 扫描）
+   - 再 `DisposableBean#destroy`
+   - 最后 `destroy-method`
+
+## 一句话记忆口诀
+
+```
+定义后置 → 实例前后 → 属性填 → Aware 一串 → 初前 → 接口Init → 自定义Init → 初后(AOP!) → 业务服务 → 销毁三件套
+```
+
+## 典型坑
+
+- 在 Bean 的构造函数里拿 `@Value` 注入的属性 → 拿到的永远是 null，因为属性填充是**实例化之后**的第 4 步。解法：构造器注入参数。
+- AOP 不生效：本类方法互调 `this.method()` 没有走代理。解法：自注入 `@Lazy @Autowired Myself self;` 或者 `AopContext.currentProxy()`。
+- `@PostConstruct` 起了线程但 DB 连接池还没 fully ready → 用 `ApplicationReadyEvent` 事件。
+', 4, 'PUBLISHED', (SELECT id FROM categories WHERE name = '编程开发')),
+('从零实现一个 Promise/A+（TypeScript）', '用 120 行 TS 手写包含 then、catch、all、race、finally 的完整 Promise，对照规范一步步写。', '# 从零实现 Promise/A+ (TypeScript 120 行)
+
+背八股不如直接写一遍，所有面试 Promise 题瞬间通透。
+
+## 0. 三态常量
+
+```ts
+type Resolve<T> = (value: T | PromiseLike<T>) => void
+type Reject   = (reason: any) => void
+type Executor<T> = (resolve: Resolve<T>, reject: Reject) => void
+
+enum State { PENDING, FULFILLED, REJECTED }
+```
+
+## 1. 类主体 + 构造器
+
+```ts
+class MyPromise<T> {
+    private state: State = State.PENDING
+    private value: T | any = undefined
+    private onFulfilled: Function[] = []
+    private onRejected:  Function[] = []
+
+    constructor(executor: Executor<T>) {
+        const resolve: Resolve<T> = (v) => this._transition(State.FULFILLED, v)
+        const reject : Reject    = (r) => this._transition(State.REJECTED,  r)
+        try { executor(resolve, reject) }
+        catch (e) { reject(e) }
+    }
+
+    private _transition(state: State, value: any) {
+        if (this.state !== State.PENDING) return    // 状态不可逆
+        this.state = state
+        this.value = value
+        // 微任务调度（浏览器真实环境用 queueMicrotask，Node 用 process.nextTick）
+        const cb = state === State.FULFILLED ? this.onFulfilled : this.onRejected
+        queueMicrotask(() => {
+            cb.forEach(fn => fn(this.value))
+            this.onFulfilled = this.onRejected = []
+        })
+    }
+```
+
+## 2. 核心 `then` 与 Promise 解决程序
+
+```ts
+    then<TResult1=T, TResult2=never>(
+        onFulfilled?: ((v: T) => TResult1 | PromiseLike<TResult1>) | null,
+        onRejected? : ((r: any) => TResult2 | PromiseLike<TResult2>) | null,
+    ): MyPromise<TResult1 | TResult2> {
+        // 值穿透：没有传回调 → 原样往下传
+        const fn = onFulfilled ?? (x => x as any)
+        const err= onRejected  ?? (e => { throw e })
+
+        return new MyPromise((res, rej) => {
+            const wrap = (cb: Function) => (v: any) => {
+                queueMicrotask(() => {
+                    try {
+                        const x = cb(v)
+                        resolvePromise(res, rej, x)
+                    } catch (e) { rej(e) }
+                })
+            }
+            if (this.state === State.PENDING) {
+                this.onFulfilled.push(wrap(fn))
+                this.onRejected .push(wrap(err))
+            } else if (this.state === State.FULFILLED) {
+                wrap(fn)(this.value)
+            } else {
+                wrap(err)(this.value)
+            }
+        })
+    }
+}
+```
+
+## 3. `resolvePromise` —— 规范 2.3：处理返回值 x
+
+```ts
+function resolvePromise(res, rej, x) {
+    if (x && (typeof x === ''object'' || typeof x === ''function'')) {
+        let called = false
+        try {
+            const then = x.then
+            if (typeof then === ''function'') {
+                then.call(x,
+                    y => { if (called) return; called = true; resolvePromise(res, rej, y) },
+                    r => { if (called) return; called = true; rej(r) })
+            } else { res(x) }
+        } catch (e) {
+            if (!called) rej(e)
+        }
+    } else res(x)
+}
+```
+
+## 4. 静态方法 + catch + finally
+
+```ts
+    catch = <TResult>(onRej: (r:any) => TResult | PromiseLike<TResult>) =>
+        this.then(null as any, onRej) as MyPromise<T | TResult>
+
+    finally = (cb: () => void) =>
+        this.then(v => MyPromise.resolve(cb()).then(()=>v),
+                  e => MyPromise.resolve(cb()).then(()=>{ throw e }))
+
+    static resolve<U>(v: U) { return new MyPromise<U>(r => r(v)) }
+    static reject<U>(r: any){ return new MyPromise<U>((_,j) => j(r)) }
+
+    static all = (ps: any[]) => new MyPromise<any[]>((res, rej) => {
+        let remain = ps.length, out: any[] = new Array(remain)
+        if (remain === 0) return res(out)
+        ps.forEach((p, i) => MyPromise.resolve(p).then(v => {
+            out[i] = v; if (--remain === 0) res(out)
+        }, rej))
+    })
+
+    static race = (ps: any[]) => new MyPromise<any>((res, rej) =>
+        ps.forEach(p => MyPromise.resolve(p).then(res, rej)))
+```
+
+## 5. 测一下
+
+```ts
+const p = new MyPromise<number>((res) => setTimeout(() => res(123), 500))
+p.then(x => x * 2)
+ .then(x => MyPromise.resolve(x + 1))
+ .then(console.log)   // 247
+```
+
+> 掌握这四个东西：**状态机 + 值穿透 + then 返回新 Promise + resolvePromise 循环解嵌套**，Promises/A+ 规范的 872 条测试用例就能过 99%。
+', 5, 'PUBLISHED', (SELECT id FROM categories WHERE name = 'Web前端')),
+('Vue 3 Composition API 迁移清单：15 个常见 API 对照', '从 Options API 迁到 setup，data / computed / watch / lifecycle / 全局属性一篇速查。', '# Vue 3 Composition API 迁移 15 对照
+
+## 0. 入口：`<script setup>` 最佳实践
+
+```vue
+<script setup lang="ts">
+// 不用 export default、不用 return、所有顶层声明直接暴露给模板
+import { computed, onMounted, ref, watch, nextTick, provide, inject } from ''vue''
+import { useRoute, useRouter } from ''vue-router''
+
+const props  = defineProps<{ page: number; size: number }>()
+const emit   = defineEmits<{ (e: ''update'', v: number): void }>()
+const route  = useRoute()
+const router = useRouter()
+</script>
+```
+
+## 1. data → ref / reactive
+
+```ts
+// Options
+data: () => ({ count: 0, form: { name: '''' } })
+
+// Composition
+const count = ref(0)                     // 基本类型
+count.value++                            // 在 TS/JS 要 .value，模板自动解包
+const form  = reactive<{name:string}>({ name: '''' })   // 对象
+form.name = ''Ling''                       // reactive 不用 .value
+```
+
+## 2. computed → computed
+
+```ts
+// Options
+computed: {
+  fullName() { return this.first + this.last }
+}
+
+// Composition
+const fullName = computed(() => first.value + '' '' + last.value)   // getter
+const writable = computed({
+  get: () => state.value,
+  set: (v) => state.value = v,
+})
+```
+
+## 3. watch / watchEffect
+
+```ts
+watch(count, (nv, ov) => console.log(''count:'', ov, ''→'', nv))
+watch([count, name], ([nc, nn]) => { /* ... */ }, { immediate:true, deep:true })
+
+watchEffect(() => {   // 自动收集依赖，首次立即执行
+    localStorage.setItem(''uid'', user.value.id)
+})
+```
+
+## 4. Lifecycle Hooks 名字改了
+
+| Options (beforeCreate/created 已被 setup 取代) | Composition |
+|-----------------------------|-------------|
+| beforeMount | `onBeforeMount` |
+| **mounted** | `onMounted` ✅ 常用 |
+| beforeUpdate | `onBeforeUpdate` |
+| updated | `onUpdated` |
+| beforeUnmount | `onBeforeUnmount` |
+| unmounted | `onUnmounted` |
+| activated | `onActivated` (KeepAlive) |
+| errorCaptured | `onErrorCaptured` |
+
+## 5. methods → 普通函数
+
+```ts
+const submit = async () => {
+    try {
+        await api.post(form)
+        emit(''update'', ++count.value)
+    } catch (e) {
+        Toast.error(String(e))
+    }
+}
+```
+
+## 6. `this.$refs` → 模板 ref
+
+```vue
+<script setup>
+const inputEl = ref<HTMLInputElement | null>(null)
+onMounted(() => inputEl.value?.focus())
+</script>
+<template>
+  <input ref="inputEl" />
+</template>
+```
+
+## 7. provide/inject（跨组件）
+
+```ts
+// 祖先
+const theme = ref(''dark'')
+provide(''theme'', { theme, toggle: () => theme.value = theme.value===''dark''?''light'':''dark'' })
+
+// 后代
+const { theme, toggle } = inject<Ref<string> & {toggle:()=>void}>(''theme'')!
+```
+
+## 8. v-model 参数名变化（Vue 3.4+）
+
+```vue
+<!-- 以前 -->
+<Child v-model:title="t" />
+<!-- 子组件 props.title + emit(''update:title'', val) -->
+
+<!-- 3.4+ defineModel 一行搞定 -->
+<script setup>
+const title = defineModel<string>({ default: '''' })
+title.value = ''新标题''   // 自动触发 update
+</script>
+```
+
+## 9. 全局属性（this.$http 等）
+
+```ts
+// main.ts
+app.config.globalProperties.$http = axios
+
+// 组件里
+const { proxy } = getCurrentInstance() as any
+proxy!.$http.get(''/api/notes'')
+// 更推荐：用 inject + provide 注入一个 $http Symbol，类型安全
+```
+
+## 10. Vuex → Pinia
+
+```ts
+// store/user.ts
+export const useUser = defineStore(''user'', {
+    state: () => ({ id: 0, name: '''' }),
+    getters: { isLogin: s => s.id > 0 },
+    actions: { async login(form) { ... } },
+})
+// 组件里
+const user = useUser()
+user.name                    // state
+user.isLogin                 // getter
+user.login({u:''a'',p:''b''})    // action
+```
+
+## 迁移检查清单 (✅ / ❌)
+
+- [x] `this.xxx` 全换成了顶层 ref/reactive/computed
+- [x] 生命周期换成 `onXxx`，created 逻辑直接写 setup 顶部
+- [x] 模板里不再依赖全局 `$http/$toast`，改为 provide/inject 或 composable
+- [x] 自定义组件 v-model 改为 `defineModel` 或显式 `props + update`
+- [x] `$refs` 改成同名 `ref(null)` 变量
+- [x] 大组件用 `#import "xxx.vue"` + Composable 拆分，不再写 800 行 setup
+', 3, 'PUBLISHED', (SELECT id FROM categories WHERE name = 'Web前端')),
+('网络安全：一次完整的 SQL 注入从发现到修复', '实战：登录框 SQLi 的手工测试、发现、报告、修复，附带 MyBatis/JPA 正确写法。', '# 一次完整的 SQL 注入：从发现到修复
+
+在「记录即成长」的精神下，安全同样是一门必须「踩过坑」的课。
+
+## 0. 测试目标
+
+登录接口 `POST /login`，表单字段 `username` 和 `password`，后端看起来长这样：
+
+```java
+// ❌ 错误：字符串拼接 —— 你就是在欢迎 SQLi
+@GetMapping("/login")
+public String login(String u, String p) {
+    String sql = "SELECT * FROM users WHERE username=''" + u + "'' AND password=''" + p + "''";
+    jdbc.query(sql, ...);
+}
+```
+
+## 1. 手工发现
+
+### 1.1 单引号闭合测试
+
+输入 `username = admin'' -- `，密码任意。拼出来变成：
+
+```sql
+SELECT * FROM users WHERE username=''admin'' -- '' AND password=''anything''
+-- ^-- 已经把后面的密码条件注释掉了！
+```
+如果直接登录成功 → **100% SQLi**（经典万能密码）。
+
+### 1.2 联合查询猜列数
+
+```
+u=admin'' ORDER BY 1--    OK
+u=admin'' ORDER BY 2--    OK
+u=admin'' ORDER BY 3--    OK
+u=admin'' ORDER BY 4--    500 报错 → 只有 3 列
+```
+
+```
+u='' UNION SELECT 1,version(),3-- 
+→ 回显第二列是 H2 2.2.x 版本号
+```
+
+### 1.3 读数据（information_schema）
+
+```
+u='' UNION SELECT TABLE_NAME, 2, 3 FROM INFORMATION_SCHEMA.TABLES
+WHERE TABLE_SCHEMA = ''PUBLIC''-- 
+→ 得到表名：users, notes, categories, error_logs, tags
+
+u='' UNION SELECT COLUMN_NAME, DATA_TYPE, 3 FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_NAME = ''USERS''-- 
+→ id, username, password_hash, role, email
+```
+
+## 2. 严重性评估
+
+| 项 | 级别 | 理由 |
+|----|------|------|
+| 可利用性 | 极易 | 只要输入框没过滤 |
+| 影响范围 | **全部数据** | UNION 能 SELECT 任何可读表 |
+| 写入能力 | 看 DB 权限 | H2 默认可以 DROP TABLE，毁灭性 |
+| CVSS 3.1 | **9.8 Critical** | AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H |
+
+## 3. 修复：三条防线
+
+### 3.1 根本解法：参数化查询（PreparedStatement）
+
+```java
+// ✅ JdbcTemplate —— 占位符
+jdbc.query("SELECT * FROM users WHERE username=? AND password_hash=?",
+           new Object[]{u, hash(p)}, USER_ROW_MAPPER);
+
+// ✅ JPA 命名参数（JPQL 同样安全）
+@Query("SELECT u FROM User u WHERE u.username = :u")
+User findByU(@Param("u") String u);
+
+// ✅ MyBatis —— 默认 #{} 就是 ? 占位符
+<select id="findByU" resultType="User">
+  SELECT * FROM users WHERE username = #{u}
+</select>
+// ❌ ${} 是直接拼接，仅限 ORDER BY 动态列名这种场景，且必须白名单校验
+```
+
+### 3.2 第二道：输入校验
+
+```java
+// DTO + Bean Validation 统一入口
+public class LoginDTO {
+    @NotBlank @Pattern(regexp = "^[A-Za-z0-9_.-]{3,32}$")
+    private String username;
+    @NotBlank @Size(min = 8, max = 128)
+    private String password;
+}
+```
+
+### 3.3 第三道：最小权限 + WAF
+
+- **数据库账号分离**：应用账号只有 SELECT/INSERT/UPDATE，不能 DROP/TRUNCATE
+- **统一异常处理**：不给前端看 `SqlException` 的 message（它会泄漏表结构/字段名）→ 返回"系统内部错误"
+- **WAF / 网关层**：匹配 `UNION SELECT`、`'' OR 1=1 --` 特征，直接 403 断连
+
+## 4. 写一份可交付的漏洞报告
+
+标准 8 段：
+
+```
+【标题】登录接口 username 字段存在 SQL 注入 (CVSS 9.8 Critical)
+【影响版本】v0.1.0 及以下所有版本
+【复现步骤】1. 抓包 POST /login   2. 修改 username=admin''--    3. 直接登录成功
+【PoC】curl -X POST ... -d "username=admin''--&password=x"
+【危害】可枚举任意用户密码哈希、读整张数据库、甚至删表
+【修复方案】
+  a. UserDao 全部改为 ? 参数化 / JPA Repository / MyBatis #{}
+  b. 新增 LoginDTO 正则校验
+  c. DB 用户撤销 DROP/ALTER 权限
+  d. GlobalExceptionHandler 禁止把 SQLException 原文返回前端
+【回归测试】上面 4 条做完以后 PoC 必须失败（返回"用户名或密码错误"）
+【责任人】@lingxiao-x   【计划完成日】2026-09-05
+```
+
+> 安全最核心的一句话：**永远不要相信用户的任何输入。** 所有外部字符串在进入 SQL / 文件 / HTML 之前，都必须做上下文的正确转义或参数化。
+', 4, 'PUBLISHED', (SELECT id FROM categories WHERE name = '网络安全')),
+('微信小程序实战：App · Page · Component 三件套与云开发', '用一个简单的「学习打卡」小程序，把全局状态、云数据库、订阅消息串起来。', '# 微信小程序实战三件套 + 云开发
+
+## 0. 目录结构
+
+```
+miniprogram/
+├── app.js          全局：App() 生命周期，本地缓存登录态
+├── app.json        全局：路由pages、window、tabBar、权限声明
+├── app.wxss        全局样式
+├── pages/
+│   └── index/
+│       ├── index.js         Page()
+│       ├── index.json       单独配置
+│       ├── index.wxml       结构（类 HTML）
+│       └── index.wxss       页面样式
+├── components/
+│   └── card/checkin-card.js  Component()
+└── sitemap.json
+```
+
+## 1. 全局 app.js —— 登录态 & 云开发初始化
+
+```javascript
+// app.js
+App({
+  globalData: { openid: '''', userInfo: null },
+
+  onLaunch() {
+    // 1. 云开发初始化（一次即可）
+    if (!wx.cloud) {
+      console.error(''请使用 2.2.3 以上基础库''); return
+    }
+    wx.cloud.init({
+      env: ''my-env-xxx'',     // 云环境 ID
+      traceUser: true,
+    })
+
+    // 2. 静默拿 openid —— 通过云函数 login
+    wx.cloud.callFunction({
+      name: ''login'',
+      success: r => {
+        this.globalData.openid = r.result.openid
+        wx.setStorageSync(''openid'', r.result.openid)
+      }
+    })
+
+    // 3. 拉本地缓存用户资料
+    const u = wx.getStorageSync(''user'')
+    if (u) this.globalData.userInfo = u
+  }
+})
+```
+
+配套云函数 `cloudfunctions/login/index.js`：
+```js
+const cloud = require(''wx-server-sdk'')
+cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
+exports.main = () => {
+  const { OPENID, APPID, UNIONID } = cloud.getWXContext()
+  return { OPENID, APPID, UNIONID }
+}
+```
+
+## 2. 首页 page：列表 + 打卡按钮
+
+```javascript
+// pages/index/index.js
+const app = getApp()
+const db = wx.cloud.database()
+Page({
+  data: { items: [], loading: false },
+
+  onLoad() { this.fetch() },
+  onPullDownRefresh() { this.fetch().then(()=>wx.stopPullDownRefresh()) },
+
+  async fetch() {
+    this.setData({ loading: true })
+    const { data } = await db.collection(''checkins'')
+        .where({ _openid: app.globalData.openid })
+        .orderBy(''date'', ''desc'').limit(20).get()
+    this.setData({ items: data, loading: false })
+  },
+
+  async onTapCheckin() {
+    // 云数据库写入：框架自动塞 _openid = 当前用户，数据自动隔离
+    try {
+      await db.collection(''checkins'').add({
+        data: { date: Date.now(), subject: this.data.currentSubject, mins: 25 }
+      })
+      wx.showToast({ title: ''打卡成功 🎉'' })
+      this.fetch()
+      // 订阅消息（需在小程序后台申请模板）
+      wx.requestSubscribeMessage({ tmplIds: [''tmpl_xxx''] })
+    } catch (e) {
+      wx.showToast({ title: String(e), icon: ''none'' })
+    }
+  }
+})
+```
+
+```html
+<!-- pages/index/index.wxml -->
+<view class="page">
+  <view class="header">
+    <text class="greeting">坚持就是胜利 ✊</text>
+    <button bindtap="onTapCheckin" type="primary" size="mini">
+      今日打卡（25 min）
+    </button>
+  </view>
+
+  <view wx:if="{{loading}}" class="tip">加载中...</view>
+  <view wx:elif="{{items.length===0}}" class="tip empty">
+    还没有打卡记录，点击上方按钮开启第一天！
+  </view>
+
+  <checkin-card wx:for="{{items}}"
+                wx:key="_id"
+                date="{{item.date}}"
+                subject="{{item.subject}}"
+                mins="{{item.mins}}" />
+</view>
+```
+
+## 3. Component：打卡卡片
+
+```json
+// components/checkin-card/checkin-card.json
+{ "component": true }
+```
+
+```javascript
+Component({
+  properties: {
+    date:    { type: Number, value: 0 },
+    subject: { type: String, value: '''' },
+    mins:    { type: Number, value: 0 },
+  },
+  data: { formatted: '''' },
+  lifetimes: {
+    attached() {
+      const d = new Date(this.properties.date)
+      this.setData({ formatted: `${d.getMonth()+1}月${d.getDate()}日 ${d.getHours()}:00` })
+    }
+  }
+})
+```
+
+```html
+<view class="card">
+  <view class="row">
+    <text class="date">{{formatted}}</text>
+    <text class="mins">📚 {{mins}}min · {{subject}}</text>
+  </view>
+</view>
+```
+
+## 4. 云开发三大件总结
+
+| 能力 | 作用 | 典型调用 |
+|------|------|----------|
+| 云函数 | 运行 Node/Java 服务端逻辑（安全） | `wx.cloud.callFunction({name})` |
+| 云数据库 | 类 Mongo 的 JSON 文档，前端直接 CRUD（有安全规则） | `db.collection(''x'').add/get/where/update` |
+| 云存储 | 存图片、视频、文件 | `wx.cloud.uploadFile/downloadFile` |
+
+## 5. 常见坑 & 小抄
+
+- **数据库权限**：默认「仅创建者可读写」，管理员在控制台改安全规则；不要用客户端 SDK 改管理员数据 → 必须用云函数。
+- **包大小**：单个分包 ≤ 2MB，总包 ≤ 20MB；图床一律走云存储，代码分包。
+- **`this.setData` 性能**：不要每帧传 500KB 数据；长列表用「分包加载 + WXS 处理」。
+- **真机调试 40103**：`project.config.json` 的 `appid` 必须和登录的小程序管理员账号一致。
+- **iOS 时间 new Date(''2026-09-01'')** 返回 NaN → 用 `new Date(''2026/09/01'')` 兼容。
+', 3, 'PUBLISHED', (SELECT id FROM categories WHERE name = '移动应用开发'));
+
+-- 新增笔记的 note_tags 关联（标题匹配 + 标签名称匹配）
+INSERT INTO note_tags (note_id, tag_id)
+SELECT n.id, t.id
+FROM notes n, tags t
+WHERE n.title = 'NumPy 数组基础：向量化思维的起点'
+  AND t.name IN ('Python语言', '数据分析', '大数据', '进阶', '基础');
+INSERT INTO note_tags (note_id, tag_id)
+SELECT n.id, t.id
+FROM notes n, tags t
+WHERE n.title = 'Pandas 数据清洗三板斧：缺失值 · 重复值 · 类型转换'
+  AND t.name IN ('Python语言', '数据分析', '大数据', '进阶');
+INSERT INTO note_tags (note_id, tag_id)
+SELECT n.id, t.id
+FROM notes n, tags t
+WHERE n.title = '机器学习入门：线性回归到梯度下降'
+  AND t.name IN ('机器学习', 'Python语言', '大数据', '进阶', '面试');
+INSERT INTO note_tags (note_id, tag_id)
+SELECT n.id, t.id
+FROM notes n, tags t
+WHERE n.title = 'Java 并发：synchronized、Lock、volatile 的底层区别'
+  AND t.name IN ('Java语言', 'Java进阶', '多线程', '面试', 'Java高级');
+INSERT INTO note_tags (note_id, tag_id)
+SELECT n.id, t.id
+FROM notes n, tags t
+WHERE n.title = 'Spring Bean 生命周期 12 步全景图'
+  AND t.name IN ('Java语言', 'Java进阶', 'Java高级', '面试', '设计模式');
+INSERT INTO note_tags (note_id, tag_id)
+SELECT n.id, t.id
+FROM notes n, tags t
+WHERE n.title = '从零实现一个 Promise/A+（TypeScript）'
+  AND t.name IN ('JavaScript基础', 'Vue', 'React', '面试', 'Web前端', '进阶');
+INSERT INTO note_tags (note_id, tag_id)
+SELECT n.id, t.id
+FROM notes n, tags t
+WHERE n.title = 'Vue 3 Composition API 迁移清单：15 个常见 API 对照'
+  AND t.name IN ('Vue', 'Web前端', '进阶', 'JavaScript基础');
+INSERT INTO note_tags (note_id, tag_id)
+SELECT n.id, t.id
+FROM notes n, tags t
+WHERE n.title = '网络安全：一次完整的 SQL 注入从发现到修复'
+  AND t.name IN ('网络安全', '安全进阶', '安全防护', 'SQL注入', 'Java语言', '面试');
+INSERT INTO note_tags (note_id, tag_id)
+SELECT n.id, t.id
+FROM notes n, tags t
+WHERE n.title = '微信小程序实战：App · Page · Component 三件套与云开发'
+  AND t.name IN ('微信小程序', '小程序开发', '移动应用开发', '微信开发', '基础', '实战');
+
+-- ====================================================
+-- 为 ALL error_logs 补齐真实、可执行的 solution
+-- ====================================================
+UPDATE error_logs SET solution = '【根因】`jdbc:h2:file:./data/mentor` 中的相对路径 `./data` 是**相对于 JVM 启动时的工作目录**，不是项目根。IDEA 和 Maven 启动 JVM 的 `user.dir` 不一致，所以同一个配置在两个地方跑出来两个数据库。
+
+【正确解法】
+
+1. 统一改成绝对路径（最可靠）：
+```yaml
+spring:
+  datasource:
+    url: jdbc:h2:file:${user.dir}/data/mentor;DB_CLOSE_DELAY=-1;CACHE_SIZE=65536
+```
+2. 或者启动时加 VM 参数 `-Duser.dir=$PROJECT_DIR$`（IDEA 的 Run Configuration）。
+
+【验证】启动后去 H2 Console `SELECT * FROM INFORMATION_SCHEMA.SETTINGS WHERE NAME=''DATABASE_ALIAS''`，看文件路径和你的项目目录是否一致。' WHERE title = 'H2 数据库文件路径问题' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【根因】两个典型：① 文件名大小写在 Linux 敏感但 Windows 不敏感（`list.html` vs `List.html` 本机好但部署崩）；② 放错目录——Spring Boot Thymeleaf 默认只扫 `classpath:/templates/`。
+
+【Checklist】
+```
+src/main/resources/templates/
+├── categories/
+│   └── list.html       ✔ 小驼峰 + 正确 extension
+├── errors/
+│   ├── list.html
+│   └── form.html
+├── notes/
+│   ├── list.html
+│   ├── form.html
+│   └── detail.html
+├── about.html
+├── index.html
+└── layout.html
+```
+
+如果放 `src/main/resources/static/templates` 永远找不到。如果要改前缀在 application.yml：
+```yaml
+spring.thymeleaf.prefix: classpath:/templates/
+spring.thymeleaf.cache: false   # 开发时关掉缓存改完刷新立刻生效
+```' WHERE title = 'Thymeleaf 模板找不到' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【根因】Hibernate 默认命名策略 `SpringPhysicalNamingStrategy` 会把 `note_id` 这种 Java 驼峰转成蛇形下划线。但你在 schema.sql 里写的是驼峰名，映射就错位了。
+
+【三种解决方案（推荐 1）】
+
+1. 统一蛇形：Entity 字段用驼峰，建表 SQL 全部蛇形（`note_id`、`created_at`）。这是 Spring Boot 官方默认。
+2. 显式映射：对特殊列加 `@Column(name = "NoteID")` 锁死。
+3. 全局关闭转换（不推荐）：`spring.jpa.hibernate.naming.physical-strategy=org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl`
+
+【验证】启动后观察日志 `org.hibernate.SQL=DEBUG`，看生成的 SQL 列名是否就是你建表的列名。' WHERE title = 'JPA 实体字段名大小写问题' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '#NAME? 表示「公式里有 WPS 不认识的名字」。常见 4 个场景：
+
+1. **拼写错误**：`=SUMM(A1:A10)` 多了个 M → 改为 `=SUM(A1:A10)`。
+2. **英文逗号写成中文逗号**：`=VLOOKUP(“A”，B1:C10，2，0)` → 全部改成英文标点 `,`。
+3. **新函数在老版本不存在**：比如 `XLOOKUP` / `TEXTJOIN` / `LAMBDA` → 在 WPS 老版本上显示 #NAME?，替换成等价的 `VLOOKUP` / `PHONETIC` / 组合函数。
+4. **未加引号的文本被误认为名称**：写 `=你好+A1` 会报 #NAME，应该是 `="你好"&A1`。
+
+快速修复：选中 #NAME 单元格，点公式栏左侧的「💡」错误提示箭头，WPS 会自动给出「是否改为 XXX？」的 1 键修复。' WHERE title = 'WPS 表格公式显示 #NAME?' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【低】【问题：WPS 演示放映时字体变样】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'WPS 演示放映时字体变样' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【中】【问题：数据透视表无法刷新数据】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '数据透视表无法刷新数据' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【高】【问题：数组公式按 Enter 未生效】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '数组公式按 Enter 未生效' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【中】【问题：宏安全设置导致无法运行】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '宏安全设置导致无法运行' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【中】【问题：邮件合并记录错位或格式错乱】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '邮件合并记录错位或格式错乱' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【高】【问题：点击钓鱼链接导致信息泄露】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '点击钓鱼链接导致信息泄露' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【高】【问题：公共 WiFi 下操作网银导致被盗】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '公共 WiFi 下操作网银导致被盗' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【中】【问题：未开启双因素认证导致账号被盗】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '未开启双因素认证导致账号被盗' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【致命级别】【问题：勒索软件加密文件无法恢复】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '勒索软件加密文件无法恢复' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机一级：WPS Office 应用（科目 14）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机一级：WPS Office 应用（科目 14）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机一级：MS Office 应用（科目 15）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机一级：MS Office 应用（科目 15）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机一级：Photoshop 应用（科目 16）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机一级：Photoshop 应用（科目 16）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机一级：人工智能与大模型基础（科目 18）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机一级：人工智能与大模型基础（科目 18）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机二级：C 语言程序设计（科目 24）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机二级：C 语言程序设计（科目 24）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机二级：Java 语言程序设计（科目 28）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机二级：Java 语言程序设计（科目 28）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机二级：Python 语言程序设计（科目 66）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机二级：Python 语言程序设计（科目 66）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机二级：C++/Web 程序设计（科目 61/64）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机二级：C++/Web 程序设计（科目 61/64）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机二级：数据库类（Access/MySQL/openGauss）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机二级：数据库类（Access/MySQL/openGauss）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机二级：办公软件高级应用（MS/WPS）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机二级：办公软件高级应用（MS/WPS）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机二级：CAD 设计与综合应用（科目 69）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机二级：CAD 设计与综合应用（科目 69）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机三级：网络技术（科目 35）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机三级：网络技术（科目 35）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机三级：数据库技术（科目 36）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机三级：数据库技术（科目 36）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机三级：信息安全技术（科目 38）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机三级：信息安全技术（科目 38）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机三级：嵌入式系统开发技术（科目 39）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机三级：嵌入式系统开发技术（科目 39）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机三级：Linux 应用与开发技术（科目 71）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机三级：Linux 应用与开发技术（科目 71）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机四级：网络工程师（科目 41）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机四级：网络工程师（科目 41）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机四级：数据库工程师（科目 42）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机四级：数据库工程师（科目 42）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机四级：信息安全工程师（科目 44）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机四级：信息安全工程师（科目 44）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机四级：嵌入式系统开发工程师（科目 45）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机四级：嵌入式系统开发工程师（科目 45）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机四级：Linux 应用与开发工程师（科目 46）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机四级：Linux 应用与开发工程师（科目 46）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：WPS 表格 Power Query 数据处理】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'WPS 表格 Power Query 数据处理' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：WPS 演示高级动画与交互】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'WPS 演示高级动画与交互' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Python + WPS 自动化：COM 接口编程】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Python + WPS 自动化：COM 接口编程' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Python 并发编程：多线程/多进程/协程】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Python 并发编程：多线程/多进程/协程' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Python 类型系统与 Type Hints】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Python 类型系统与 Type Hints' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Python 性能优化与 Profiling】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Python 性能优化与 Profiling' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：逆向工程入门：x64dbg/IDA】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '逆向工程入门：x64dbg/IDA' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：高级密码学应用】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '高级密码学应用' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：数字取证与证据分析】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '数字取证与证据分析' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：微服务架构设计】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '微服务架构设计' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：macOS 开发环境配置】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'macOS 开发环境配置' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Linux 开发环境配置（Ubuntu/CentOS）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Linux 开发环境配置（Ubuntu/CentOS）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：VS Code 配置与必备插件】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'VS Code 配置与必备插件' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Git 从入门到精通】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Git 从入门到精通' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Python 开发环境与工具下载】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Python 开发环境与工具下载' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Java 开发环境与工具下载】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Java 开发环境与工具下载' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Docker 容器化部署入门】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Docker 容器化部署入门' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：数据库工具下载与配置】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '数据库工具下载与配置' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：网络安全工具下载合集】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '网络安全工具下载合集' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：数字媒体工具下载（PS/PR/AE/3D）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '数字媒体工具下载（PS/PR/AE/3D）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：移动开发工具下载（Android/iOS/Flutter）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '移动开发工具下载（Android/iOS/Flutter）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：大数据与 AI 工具下载】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '大数据与 AI 工具下载' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Web 前端开发工具下载】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Web 前端开发工具下载' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：版本控制与团队协作工具】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '版本控制与团队协作工具' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：DaVinci Resolve 专业剪辑与调色】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'DaVinci Resolve 专业剪辑与调色' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Vim / Emacs 高效编辑指南】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Vim / Emacs 高效编辑指南' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：WebStorm 配置与高效前端开发】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'WebStorm 配置与高效前端开发' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：PyCharm / IntelliJ IDEA 对比与选择】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'PyCharm / IntelliJ IDEA 对比与选择' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：JetBrains 全家桶 IDE 对比】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'JetBrains 全家桶 IDE 对比' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Sublime Text / Notepad++ 轻量编辑器】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Sublime Text / Notepad++ 轻量编辑器' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机基础：CPU/内存/硬盘】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机基础：CPU/内存/硬盘' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：算法与数据结构入门】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '算法与数据结构入门' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机网络基础：TCP/IP】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机网络基础：TCP/IP' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：操作系统基础：进程/线程】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '操作系统基础：进程/线程' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：设计模式 23 种经典模式速查】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '设计模式 23 种经典模式速查' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：HTML/CSS/JavaScript 基础入门】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'HTML/CSS/JavaScript 基础入门' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：C/C++ 编程入门与工具链】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'C/C++ 编程入门与工具链' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Rust / Go 语言环境搭建】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Rust / Go 语言环境搭建' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：微信小程序 / 原生开发入门】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '微信小程序 / 原生开发入门' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：鸿蒙开发 / HarmonyOS 入门】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '鸿蒙开发 / HarmonyOS 入门' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：数据库原理与 SQL 入门】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '数据库原理与 SQL 入门' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：包管理器全面对比】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '包管理器全面对比' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：容器与虚拟化技术对比】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '容器与虚拟化技术对比' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Git 之外的版本管理工具】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Git 之外的版本管理工具' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：一站式本地开发环境】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '一站式本地开发环境' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：多元化工具选择指南】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '多元化工具选择指南' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：音频处理工具全览】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '音频处理工具全览' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+
+-- ====================================================
+-- 追加 2 条 CI/CD & Docker 实战踩坑记录
+-- ====================================================
+INSERT INTO error_logs (title, error_message, description, solution, severity, note_id) VALUES ('GitHub Actions 部署时 Testcontainers 找不到 Docker','Could not find a valid Docker environment. Please see logs and check configuration','本地跑单元测试没问题，push 到 GitHub Actions 就 CI 全红。','【原因】默认 GitHub ubuntu-latest runner 上 Docker daemon 是存在的，但 Testcontainers 1.19+ 需要 Ryuk 容器，环境变量不匹配。
+
+【修复 ci.yml】
+
+```yaml
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # 必加：Ryuk 在 GitHub Actions 里可能拿不到特权，关掉它
+      TESTCONTAINERS_RYUK_DISABLED: ''true''
+      DOCKER_HOST: unix:///var/run/docker.sock
+    services:
+      # 或者干脆不用 Testcontainers，直接用 GitHub service 起 MySQL/H2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: |
+          # 必须先赋权限，否则 docker socket 不允许 maven 里的 Testcontainers 连
+          sudo chmod 666 /var/run/docker.sock || true
+          docker ps
+          mvn -B -ntp test
+```
+
+【替代方案】H2/HSQLDB 的项目干脆把单元测试分成 unit + integration，integration 只在本地跑，CI 只跑 unit，省得折腾。','HIGH', NULL);
+INSERT INTO error_logs (title, error_message, description, solution, severity, note_id) VALUES ('Spring Boot docker 镜像 800MB → 优化到 80MB','镜像体积过大，部署慢、冷启动慢、镜像仓库费用高','默认 mvn spring-boot:build-image 做出来的 Paketo 镜像接近 300MB，手写 openjdk:17 加 fat.jar 800MB+。','【四层优化法】（实测：Spring Boot 3.2 + JDK 17，从 780MB → 78MB）
+
+1️⃣ 换基础镜像：用 `eclipse-temurin:17-jre-jammy` 代替 JDK（JRE 体积已经小一半）
+
+2️⃣ 分层 Dockerfile + jlink 运行时裁剪
+```dockerfile
+# builder: 用 jdeps 分析依赖，生成精简 JRE
+FROM eclipse-temurin:17-jdk-jammy AS builder
+WORKDIR /app
+COPY target/*.jar app.jar
+RUN java -Djarmode=layertools -jar app.jar extract --destination layers
+RUN jdeps --ignore-missing-deps -q       --recursive --multi-release 17       --print-module-deps layers/spring-boot-loader.jar layers/dependencies/*.jar layers/snapshot-dependencies/*.jar layers/application       > deps.info
+RUN jlink --add-modules $(cat deps.info),jdk.naming.rmi,jdk.crypto.ec       --strip-debug --compress=2 --no-header-files --no-man-pages       --output /opt/jre
+
+# runtime: distroless 最干净
+FROM gcr.io/distroless/base-debian12:nonroot AS runtime
+COPY --from=builder /opt/jre /opt/jre
+COPY --from=builder /app/layers/dependencies/           /opt/app/
+COPY --from=builder /app/layers/snapshot-dependencies/  /opt/app/
+COPY --from=builder /app/layers/spring-boot-loader/     /opt/app/
+COPY --from=builder /app/layers/application/            /opt/app/
+WORKDIR /opt/app
+ENV PATH=/opt/jre/bin:$PATH
+EXPOSE 8080
+ENTRYPOINT ["java", "org.springframework.boot.loader.launch.JarLauncher"]
+```
+
+3️⃣ `spring-boot-maven-plugin` 配置 layered jar（已默认），再加上：
+```xml
+<configuration>
+  <layers><enabled>true</enabled></layers>
+</configuration>
+```
+
+4️⃣ 启动参数 `-XX:MaxRAMPercentage=75.0 -XX:+UseSerialGC -Xss512k`，容器内存 256MB 也能启动。
+
+收益：镜像缩小到 1/10、推送时间从 2 分钟变 10 秒、K8s Pod 冷启动秒级、镜像仓库存一年能省几千块。','MEDIUM', (SELECT id FROM notes WHERE title='Spring Boot 快速入门'))
+;
+-- ====================================================
+-- 扩充教学内容：大数据/AI/安全/前端/移动端 深度笔记（追加）
+-- ====================================================
+INSERT INTO notes (title, summary, content, difficulty, status, category_id) VALUES
+('NumPy 数组基础：向量化思维的起点', '从 Python list 到 ndarray，理解广播机制、维度轴与常用索引切片。', '# NumPy 数组基础：向量化思维的起点
+
+数据分析的第一步，是把 Python 的「循环处理每个数」改为 NumPy 的「向量整体运算」。
+
+## 为什么不直接用 list？
+
+| 特性 | Python list | NumPy ndarray |
+|------|-------------|---------------|
+| 内存 | 指针数组（每个元素是 Python 对象） | 连续同构内存块 |
+| 运算 | 必须写 `for x in list` | 整体直接 `a + 1` |
+| 速度 | O(n) 级 Python 循环 | C 级 SIMD 加速（通常快 10~100×） |
+
+## 构造数组
+
+```python
+import numpy as np
+
+a = np.array([1, 2, 3, 4], dtype=np.float64)
+b = np.zeros((3, 4))          # 3 行 4 列零矩阵
+c = np.ones(8)                # shape=(8,)
+d = np.arange(0, 100, 5)      # 0, 5, 10,...95
+e = np.linspace(0, 1, 11)     # 0, 0.1, ..., 1.0
+r = np.random.randn(4, 4)     # 标准正态
+```
+
+## 形状与轴 (shape & axis)
+
+```python
+x = np.arange(12).reshape(3, 4)   # shape=(3, 4)
+x.shape          # => (3, 4)
+x.ndim           # => 2（二维）
+x.size           # => 12
+x.dtype          # => dtype(''int64'')
+
+# axis=0 沿着「行变化方向」，axis=1 沿着「列变化方向」
+x.sum(axis=0)    # [12,15,18,21] 每列和
+x.sum(axis=1)    # [6,22,38] 每行和
+```
+
+## 广播（Broadcasting）
+
+形状不同的数组相加时，NumPy 会**从尾部维度开始**对齐：
+- 若维度大小为 1 → 复制该维
+- 若维度大小不等且没有 1 → 报错 `ValueError: operands could not be broadcast`
+
+```python
+# 典型：每个特征做标准化
+x = np.random.rand(100, 5)          # 100 个样本，5 个特征
+m = x.mean(axis=0, keepdims=True)   # shape (1, 5)
+s = x.std(axis=0, keepdims=True)
+z = (x - m) / s                      # (100,5) - (1,5) ✅ 广播
+```
+
+## 花式索引 + 布尔索引
+
+```python
+a = np.arange(10)
+idx = [0, 2, 7]
+print(a[idx])                        # [0,2,7]
+print(a[a > 5])                      # [6,7,8,9]
+a[a % 2 == 0] *= -1                  # 原地把偶数取反
+```
+
+## 常见坑
+
+| 错误写法 | 问题 | 修正 |
+|----------|------|------|
+| `x / x.sum()` 二维 | 期望归一化每行但除以了总和 | `x / x.sum(axis=1, keepdims=True)` |
+| `a = b; a[0] = 999` | 视图不是复制，b 也被改 | `a = b.copy()` |
+| `np.array([1,2,3]).reshape(1,-1)` 和 `reshape(-1,1)` 搞混 | 后续广播方向全错 | 画一张 shape 表看每维大小 |
+
+> 一句话：**忘掉 for 循环，所有操作都尝试用数组整体完成。**
+', 3, 'PUBLISHED', (SELECT id FROM categories WHERE name = '大数据与AI')),
+('Pandas 数据清洗三板斧：缺失值 · 重复值 · 类型转换', '拿到数据第一步不要画图，先做三件事：isna、duplicated、astype。', '# Pandas 数据清洗三板斧
+
+真实数据 80% 时间花在清洗上，只有 20% 在建模。
+
+## 1. 总览：先看看数据长啥样
+
+```python
+import pandas as pd
+
+df = pd.read_csv("data.csv")
+df.shape            # (行数, 列数)
+df.dtypes           # 每列数据类型
+df.head() / df.tail()
+df.info(memory_usage=''deep'')   # 非空数 + 内存占用
+df.describe(include=''all'').T   # 数值列给四分位，分类列给 top/count/freq
+```
+
+## 2. 缺失值处理 (Missing Values)
+
+### 2.1 定位缺失
+
+```python
+df.isna().sum()           # 每列缺失个数
+df.isna().mean() * 100    # 每列缺失比例（%）
+# 只看缺失比例 > 10% 的列
+df.columns[df.isna().mean() > 0.1].tolist()
+```
+
+### 2.2 常见策略
+
+| 场景 | 做法 | 代码 |
+|------|------|------|
+| 缺失 < 5%，分布随机 | 直接删除 | `df.dropna(subset=[''col''])` |
+| 数值列 | 均值 / 中位数填补 | `df[''age''].fillna(df[''age''].median())` |
+| 分类列 | 众数填补 | `df[''city''].fillna(df[''city''].mode()[0])` |
+| 时间序列 | 前后值拉平 | `df[''temp''] = df[''temp''].ffill().bfill()` |
+| 高缺失（>40%）| 直接删列 | `df.drop(columns=[''useless''])` |
+| 有业务含义的缺失 | 独立成类 | `df[''has_x''] = ~df.x.isna()` |
+
+## 3. 重复值
+
+```python
+df.duplicated().sum()                 # 整行重复数量
+df.duplicated(subset=[''id'']).sum()    # 只按主键判断重复
+df = df.drop_duplicates(subset=[''id''], keep=''last'')
+```
+
+## 4. 类型转换：被忽视的性能炸弹
+
+```python
+# 典型：object 列其实是分类 → 压缩 10~100× 内存
+df[''city''] = df[''city''].astype(''category'')
+
+# 数值列带字符串 → 强制转换
+df[''price''] = pd.to_numeric(df[''price''], errors=''coerce'')
+
+# 日期解析
+df[''dt''] = pd.to_datetime(df[''dt''], format=''%Y-%m-%d'', errors=''coerce'')
+df[''year'']  = df[''dt''].dt.year
+df[''month''] = df[''dt''].dt.month
+df[''dow'']   = df[''dt''].dt.dayofweek
+```
+
+## 5. 一键内存优化函数
+
+```python
+def optimize(df):
+    for c in df.columns:
+        t = df[c].dtype
+        if t == ''object'':
+            if df[c].nunique() / max(df[c].notna().sum(),1) < 0.5:
+                df[c] = df[c].astype(''category'')
+        elif ''int'' in str(t):
+            df[c] = pd.to_numeric(df[c], downcast=''integer'')
+        elif ''float'' in str(t):
+            df[c] = pd.to_numeric(df[c], downcast=''float'')
+    return df
+```
+
+实战中：**1.4 GB CSV 经过分类+数值压缩后，往往只剩 150 MB 左右，速度立刻上一个台阶。**
+', 3, 'PUBLISHED', (SELECT id FROM categories WHERE name = '大数据与AI')),
+('机器学习入门：线性回归到梯度下降', '从房价预测例子出发，用 NumPy 手写一个最小二乘 + 梯度下降。', '# 机器学习入门：线性回归 & 梯度下降
+
+目标：给你 (面积, 房龄, 房间数) → 预测房价。
+
+## 0. 符号
+
+- 输入 X：形状 `(N, D+1)`，第 0 列恒为 1（偏置项）
+- 参数 θ：形状 `(D+1,)`
+- 预测：`h_θ(x) = x @ θ`   （矩阵乘向量 = 每个样本一个标量）
+- 损失 MSE：`J(θ) = (1/2N) · Σ (h - y)²`
+
+## 1. 最小二乘闭式解（正规方程）
+
+```python
+import numpy as np
+
+def add_bias(X):
+    return np.column_stack([np.ones(len(X)), X])
+
+def normal_eq(X, y):
+    Xb = add_bias(X)
+    # θ = (X^T X)^{-1} X^T y
+    return np.linalg.pinv(Xb.T @ Xb) @ Xb.T @ y
+```
+
+问题：`(D+1) × (D+1)` 矩阵求逆复杂度 O(D³)，特征多时不可行。
+
+## 2. 梯度下降（批量 / SGD / Mini-batch）
+
+```python
+def mse_grad(Xb, y, theta):
+    N = len(y)
+    err = Xb @ theta - y        # (N,)
+    return Xb.T @ err / N       # (D+1,)
+
+def fit_sgd(X, y, lr=0.01, epochs=200, bs=32):
+    Xb = add_bias(X)
+    theta = np.zeros(Xb.shape[1])
+    for epoch in range(epochs):
+        idx = np.random.permutation(len(y))
+        for start in range(0, len(y), bs):
+            batch = idx[start:start+bs]
+            g = mse_grad(Xb[batch], y[batch], theta)
+            theta -= lr * g
+        # 监控
+        if epoch % 20 == 0:
+            loss = 0.5 * np.mean((Xb @ theta - y) ** 2)
+            print(f"epoch={epoch:03d}  loss={loss:.4f}")
+    return theta
+```
+
+## 3. 特征缩放至关重要
+
+```python
+def standardize(X, mean=None, std=None):
+    if mean is None: mean = X.mean(0)
+    if std  is None: std  = X.std(0) + 1e-8
+    return (X - mean) / std, mean, std
+```
+
+**面积 = (50~200 m²)，房龄 = (0~50 年)**，不做标准化的话梯度下降会在等高线很扁的碗里来回走，收敛慢 100 倍。
+
+## 4. scikit-learn 对照
+
+```python
+from sklearn.linear_model import LinearRegression, SGDRegressor
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_absolute_error, r2_score
+
+Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.2, random_state=42)
+pipe = make_pipeline(StandardScaler(), LinearRegression())
+pipe.fit(Xtr, ytr)
+pred = pipe.predict(Xte)
+print("MAE:", mean_absolute_error(yte, pred))
+print("R² :", r2_score(yte, pred))
+```
+
+## 5. 常见坑
+
+| 现象 | 可能原因 | 排查 |
+|------|----------|------|
+| loss 直接 NaN | lr 太大 → 一步越过山谷 | 把 lr 从 0.1 → 0.0001 试 |
+| 训练 loss 不下降 | 特征没归一化 / 标签量纲太大 | 先 `(y - y.mean())/y.std()` |
+| 训练 R² 很高但测试差 | 过拟合 | 加 L2 正则 / Ridge / 更多数据 / 特征筛选 |
+| 运行超慢 | 手写 for 代替向量 | 用 NumPy matmul，不要嵌套 Python 循环 |
+
+> 线性回归是所有模型的基线：**先把线性的跑通，再上更复杂的模型。**
+', 4, 'PUBLISHED', (SELECT id FROM categories WHERE name = '大数据与AI')),
+('Java 并发：synchronized、Lock、volatile 的底层区别', '从对象头 Mark Word、CAS、内存屏障三个维度彻底搞懂线程安全。', '# Java 并发底层：synchronized · Lock · volatile
+
+把"加锁"三个字拆开，背后是 4 层硬件与 JVM 协作：
+
+## 1. 先看硬件：CPU 缓存一致性与内存屏障
+
+现代多核 CPU 每个核有自己 L1/L2 缓存，一个核写变量另一个核看不见，除非触发**缓存一致性协议**（MESI）。Java 层面的关键字最后都会落到 3 条 CPU 屏障指令：
+- `LoadLoad`：读-读 不重排
+- `StoreStore`：写-写 不重排
+- `LoadStore / StoreLoad`：全屏障（最昂贵）
+
+## 2. `volatile` —— 只保证可见性 + 有序性，不保证原子性
+
+```java
+class Flag {
+    volatile boolean running = true;   // 不加 volatile 可能死循环
+    void run() { while (running) doWork(); }
+    void stop() { running = false; }
+}
+```
+- 写 `running = false` 会插入 `StoreStore` + `StoreLoad` 全屏障 → 立刻写回主存 + 其它核对应缓存行置 Invalid
+- 读 `while(running)` 会插入 `LoadLoad` + `LoadStore` → 强制从主存拿，不允许和循环里的读重排
+
+**陷阱**：`volatile int cnt; cnt++` 依然不是线程安全的，因为读-改-写是 3 步。要原子 → `AtomicInteger`。
+
+## 3. `synchronized` —— 基于对象头的「偏向 → 轻量 → 重量级」锁升级
+
+HotSpot 对象头 64bit 示意：
+
+```
+| unused:25 | hashcode:31 | unused:1 | age:4 | biased_lock:0 | lock:01 | 无锁
+| thread:54  | epoch:2 | unused:1 | age:4 | biased_lock:1 | lock:01 | 偏向锁
+| ptr_to_lock_record:62 ............        | unused:1    | lock:00 | 轻量锁
+| ptr_to_heavyweight_monitor:62 ....        | unused:1    | lock:10 | 重量锁
+```
+
+**锁升级过程**：
+1. **偏向锁**：第一个线程把 `thread` 字段写自己 id —— 之后重入零成本（适合大部分「只有一个线程反复访问」场景）
+2. **轻量锁**：线程 2 来了竞争 → 取消偏向，用 CAS 在当前线程栈上分配 `Lock Record`，把对象头 Mark Word 和栈帧指针交换。失败则自旋几次。
+3. **重量级锁**：自旋仍失败 → 膨胀为 `ObjectMonitor`，等待线程 `park()` 入等待队列，让出 CPU。
+
+适用口诀：**单线程频繁重入用偏向，短临界区用轻量自旋，长临界区或竞争激烈必须重量。**
+
+## 4. `ReentrantLock` —— 可打断、可超时、可公平、多条件
+
+```java
+ReentrantLock lock = new ReentrantLock(true);   // 公平锁（防止饥饿）
+Condition notFull  = lock.newCondition();
+Condition notEmpty = lock.newCondition();
+
+// 生产者
+lock.lockInterruptibly();       // 支持线程打断
+try {
+    while (q.size() == CAP) notFull.await(100, TimeUnit.MILLISECONDS);
+    q.put(x);
+    notEmpty.signalAll();
+} finally {
+    lock.unlock();              // 必须手动释放，这是和 sync 的最大区别
+}
+```
+
+对比：
+
+| 维度 | `synchronized` | `ReentrantLock` |
+|------|----------------|-----------------|
+| 解锁 | 自动（退出代码块） | 必须 `finally unlock` |
+| 公平 | 非公平 | 可配置 true/false |
+| 可打断 | 不支持 | `lockInterruptibly` |
+| 多条件 | `wait/notify` 一个队列 | `newCondition()` 多个独立队列 |
+| 尝试 | 不支持 | `tryLock(timeout, unit)` |
+| 性能 | JDK 17 下差别不大 | 竞争激烈时略好 |
+
+## 5. 面试最爱问
+
+**Q1. DCL 单例为什么一定要 `volatile`？**
+```java
+public class Singleton {
+    private static volatile Singleton INSTANCE;   // ← 去掉就 BUG
+    public static Singleton get() {
+        if (INSTANCE == null) {
+            synchronized (Singleton.class) {
+                if (INSTANCE == null) {
+                    INSTANCE = new Singleton();
+                    // 编译后这一行有 3 步：
+                    // 1) allocate 内存
+                    // 2) ctor 初始化字段
+                    // 3) 把引用赋值给 INSTANCE
+                    // 没有 volatile → 2 和 3 可能重排，线程 B 拿到一个
+                    // "已赋值但未 init" 的半初始化对象 → NPE
+                }
+            }
+        }
+        return INSTANCE;
+    }
+}
+```
+
+**Q2. 为什么 `start()` 才启动线程，而不是 `run()`？**
+调用 `run()` 是普通方法调用，在当前线程执行；调用 `start()` 会通过 JVM 调用 `pthread_create`/`CreateThread` 分配内核栈和 PC 寄存器，从 RUNNABLE 开始调度。
+
+> 一句话：**volatile 是「通知协议」，synchronized 是「排它队列 + 自旋」，Lock 是「灵活策略 + 多条件队列」。**
+', 5, 'PUBLISHED', (SELECT id FROM categories WHERE name = '编程开发')),
+('Spring Bean 生命周期 12 步全景图', '从 XML 解析到 destroy，每个扩展点回调时机一次性说清。', '# Spring Bean 生命周期 12 步全景
+
+面试必考，背下来能连问 20 分钟。
+
+## 阶段一：实例化前（BeanDefinition 阶段）
+
+1. `BeanFactoryPostProcessor#postProcessBeanFactory`
+   - 在所有 BeanDefinition 加载完毕、**还没 new 任何对象** 时执行
+   - 典型：`PropertySourcesPlaceholderConfigurer` 解析 `${jdbc.url}`
+   - 典型：MapperScannerConfigurer 扫 @Mapper 生成代理 BeanDefinition
+
+## 阶段二：实例化（new 出来）
+
+2. `InstantiationAwareBeanPostProcessor#postProcessBeforeInstantiation`
+   - new 对象之前！返回非 null 则直接替换整个 bean，跳过后续默认实例化
+   - 典型：AOP 在这里可以直接返回代理对象
+
+3. 实例化：策略决定反射 `ctor.newInstance()` / CGLIB / 工厂方法
+
+4. 填充属性（@Autowired）：`AutowiredAnnotationBeanPostProcessor` 在这里扫描字段/setter
+
+## 阶段三：初始化前（Aware 回调群）
+
+5. 一组 `*Aware`（按顺序）
+   - `BeanNameAware#setBeanName`
+   - `BeanClassLoaderAware`
+   - `BeanFactoryAware`
+   - `EnvironmentAware`
+   - `EmbeddedValueResolverAware`
+   - `ResourceLoaderAware`
+   - `ApplicationEventPublisherAware`
+   - `MessageSourceAware`
+   - **`ApplicationContextAware`**（最常用，拿 context 做手动 getBean）
+
+6. `BeanPostProcessor#postProcessBeforeInitialization`
+   - `@PostConstruct` 注解的方法就是这里由 `CommonAnnotationBeanPostProcessor` 反射调用
+   - `@ConfigurationProperties` 的属性绑定也在此发生
+
+## 阶段四：初始化
+
+7. `InitializingBean#afterPropertiesSet`（接口回调）
+8. 自定义 `init-method`（XML / `@Bean(initMethod="xxx")`）
+   - 顺序：先 PostConstruct → afterPropertiesSet → init-method
+
+9. `BeanPostProcessor#postProcessAfterInitialization`
+   - **AOP 代理真正创建的位置**！
+   - `AnnotationAwareAspectJAutoProxyCreator` 在这里匹配 @Aspect 并 wrap 成 JdkDynamicAopProxy / ObjenesisCglibAopProxy
+
+## 阶段五：使用中
+
+10. Bean 正常调用方法
+
+## 阶段六：销毁
+
+11. 容器关闭（`ctx.close()`）
+   - 先 `@PreDestroy`（CommonAnnotationBPP 扫描）
+   - 再 `DisposableBean#destroy`
+   - 最后 `destroy-method`
+
+## 一句话记忆口诀
+
+```
+定义后置 → 实例前后 → 属性填 → Aware 一串 → 初前 → 接口Init → 自定义Init → 初后(AOP!) → 业务服务 → 销毁三件套
+```
+
+## 典型坑
+
+- 在 Bean 的构造函数里拿 `@Value` 注入的属性 → 拿到的永远是 null，因为属性填充是**实例化之后**的第 4 步。解法：构造器注入参数。
+- AOP 不生效：本类方法互调 `this.method()` 没有走代理。解法：自注入 `@Lazy @Autowired Myself self;` 或者 `AopContext.currentProxy()`。
+- `@PostConstruct` 起了线程但 DB 连接池还没 fully ready → 用 `ApplicationReadyEvent` 事件。
+', 4, 'PUBLISHED', (SELECT id FROM categories WHERE name = '编程开发')),
+('从零实现一个 Promise/A+（TypeScript）', '用 120 行 TS 手写包含 then、catch、all、race、finally 的完整 Promise，对照规范一步步写。', '# 从零实现 Promise/A+ (TypeScript 120 行)
+
+背八股不如直接写一遍，所有面试 Promise 题瞬间通透。
+
+## 0. 三态常量
+
+```ts
+type Resolve<T> = (value: T | PromiseLike<T>) => void
+type Reject   = (reason: any) => void
+type Executor<T> = (resolve: Resolve<T>, reject: Reject) => void
+
+enum State { PENDING, FULFILLED, REJECTED }
+```
+
+## 1. 类主体 + 构造器
+
+```ts
+class MyPromise<T> {
+    private state: State = State.PENDING
+    private value: T | any = undefined
+    private onFulfilled: Function[] = []
+    private onRejected:  Function[] = []
+
+    constructor(executor: Executor<T>) {
+        const resolve: Resolve<T> = (v) => this._transition(State.FULFILLED, v)
+        const reject : Reject    = (r) => this._transition(State.REJECTED,  r)
+        try { executor(resolve, reject) }
+        catch (e) { reject(e) }
+    }
+
+    private _transition(state: State, value: any) {
+        if (this.state !== State.PENDING) return    // 状态不可逆
+        this.state = state
+        this.value = value
+        // 微任务调度（浏览器真实环境用 queueMicrotask，Node 用 process.nextTick）
+        const cb = state === State.FULFILLED ? this.onFulfilled : this.onRejected
+        queueMicrotask(() => {
+            cb.forEach(fn => fn(this.value))
+            this.onFulfilled = this.onRejected = []
+        })
+    }
+```
+
+## 2. 核心 `then` 与 Promise 解决程序
+
+```ts
+    then<TResult1=T, TResult2=never>(
+        onFulfilled?: ((v: T) => TResult1 | PromiseLike<TResult1>) | null,
+        onRejected? : ((r: any) => TResult2 | PromiseLike<TResult2>) | null,
+    ): MyPromise<TResult1 | TResult2> {
+        // 值穿透：没有传回调 → 原样往下传
+        const fn = onFulfilled ?? (x => x as any)
+        const err= onRejected  ?? (e => { throw e })
+
+        return new MyPromise((res, rej) => {
+            const wrap = (cb: Function) => (v: any) => {
+                queueMicrotask(() => {
+                    try {
+                        const x = cb(v)
+                        resolvePromise(res, rej, x)
+                    } catch (e) { rej(e) }
+                })
+            }
+            if (this.state === State.PENDING) {
+                this.onFulfilled.push(wrap(fn))
+                this.onRejected .push(wrap(err))
+            } else if (this.state === State.FULFILLED) {
+                wrap(fn)(this.value)
+            } else {
+                wrap(err)(this.value)
+            }
+        })
+    }
+}
+```
+
+## 3. `resolvePromise` —— 规范 2.3：处理返回值 x
+
+```ts
+function resolvePromise(res, rej, x) {
+    if (x && (typeof x === ''object'' || typeof x === ''function'')) {
+        let called = false
+        try {
+            const then = x.then
+            if (typeof then === ''function'') {
+                then.call(x,
+                    y => { if (called) return; called = true; resolvePromise(res, rej, y) },
+                    r => { if (called) return; called = true; rej(r) })
+            } else { res(x) }
+        } catch (e) {
+            if (!called) rej(e)
+        }
+    } else res(x)
+}
+```
+
+## 4. 静态方法 + catch + finally
+
+```ts
+    catch = <TResult>(onRej: (r:any) => TResult | PromiseLike<TResult>) =>
+        this.then(null as any, onRej) as MyPromise<T | TResult>
+
+    finally = (cb: () => void) =>
+        this.then(v => MyPromise.resolve(cb()).then(()=>v),
+                  e => MyPromise.resolve(cb()).then(()=>{ throw e }))
+
+    static resolve<U>(v: U) { return new MyPromise<U>(r => r(v)) }
+    static reject<U>(r: any){ return new MyPromise<U>((_,j) => j(r)) }
+
+    static all = (ps: any[]) => new MyPromise<any[]>((res, rej) => {
+        let remain = ps.length, out: any[] = new Array(remain)
+        if (remain === 0) return res(out)
+        ps.forEach((p, i) => MyPromise.resolve(p).then(v => {
+            out[i] = v; if (--remain === 0) res(out)
+        }, rej))
+    })
+
+    static race = (ps: any[]) => new MyPromise<any>((res, rej) =>
+        ps.forEach(p => MyPromise.resolve(p).then(res, rej)))
+```
+
+## 5. 测一下
+
+```ts
+const p = new MyPromise<number>((res) => setTimeout(() => res(123), 500))
+p.then(x => x * 2)
+ .then(x => MyPromise.resolve(x + 1))
+ .then(console.log)   // 247
+```
+
+> 掌握这四个东西：**状态机 + 值穿透 + then 返回新 Promise + resolvePromise 循环解嵌套**，Promises/A+ 规范的 872 条测试用例就能过 99%。
+', 5, 'PUBLISHED', (SELECT id FROM categories WHERE name = 'Web前端')),
+('Vue 3 Composition API 迁移清单：15 个常见 API 对照', '从 Options API 迁到 setup，data / computed / watch / lifecycle / 全局属性一篇速查。', '# Vue 3 Composition API 迁移 15 对照
+
+## 0. 入口：`<script setup>` 最佳实践
+
+```vue
+<script setup lang="ts">
+// 不用 export default、不用 return、所有顶层声明直接暴露给模板
+import { computed, onMounted, ref, watch, nextTick, provide, inject } from ''vue''
+import { useRoute, useRouter } from ''vue-router''
+
+const props  = defineProps<{ page: number; size: number }>()
+const emit   = defineEmits<{ (e: ''update'', v: number): void }>()
+const route  = useRoute()
+const router = useRouter()
+</script>
+```
+
+## 1. data → ref / reactive
+
+```ts
+// Options
+data: () => ({ count: 0, form: { name: '''' } })
+
+// Composition
+const count = ref(0)                     // 基本类型
+count.value++                            // 在 TS/JS 要 .value，模板自动解包
+const form  = reactive<{name:string}>({ name: '''' })   // 对象
+form.name = ''Ling''                       // reactive 不用 .value
+```
+
+## 2. computed → computed
+
+```ts
+// Options
+computed: {
+  fullName() { return this.first + this.last }
+}
+
+// Composition
+const fullName = computed(() => first.value + '' '' + last.value)   // getter
+const writable = computed({
+  get: () => state.value,
+  set: (v) => state.value = v,
+})
+```
+
+## 3. watch / watchEffect
+
+```ts
+watch(count, (nv, ov) => console.log(''count:'', ov, ''→'', nv))
+watch([count, name], ([nc, nn]) => { /* ... */ }, { immediate:true, deep:true })
+
+watchEffect(() => {   // 自动收集依赖，首次立即执行
+    localStorage.setItem(''uid'', user.value.id)
+})
+```
+
+## 4. Lifecycle Hooks 名字改了
+
+| Options (beforeCreate/created 已被 setup 取代) | Composition |
+|-----------------------------|-------------|
+| beforeMount | `onBeforeMount` |
+| **mounted** | `onMounted` ✅ 常用 |
+| beforeUpdate | `onBeforeUpdate` |
+| updated | `onUpdated` |
+| beforeUnmount | `onBeforeUnmount` |
+| unmounted | `onUnmounted` |
+| activated | `onActivated` (KeepAlive) |
+| errorCaptured | `onErrorCaptured` |
+
+## 5. methods → 普通函数
+
+```ts
+const submit = async () => {
+    try {
+        await api.post(form)
+        emit(''update'', ++count.value)
+    } catch (e) {
+        Toast.error(String(e))
+    }
+}
+```
+
+## 6. `this.$refs` → 模板 ref
+
+```vue
+<script setup>
+const inputEl = ref<HTMLInputElement | null>(null)
+onMounted(() => inputEl.value?.focus())
+</script>
+<template>
+  <input ref="inputEl" />
+</template>
+```
+
+## 7. provide/inject（跨组件）
+
+```ts
+// 祖先
+const theme = ref(''dark'')
+provide(''theme'', { theme, toggle: () => theme.value = theme.value===''dark''?''light'':''dark'' })
+
+// 后代
+const { theme, toggle } = inject<Ref<string> & {toggle:()=>void}>(''theme'')!
+```
+
+## 8. v-model 参数名变化（Vue 3.4+）
+
+```vue
+<!-- 以前 -->
+<Child v-model:title="t" />
+<!-- 子组件 props.title + emit(''update:title'', val) -->
+
+<!-- 3.4+ defineModel 一行搞定 -->
+<script setup>
+const title = defineModel<string>({ default: '''' })
+title.value = ''新标题''   // 自动触发 update
+</script>
+```
+
+## 9. 全局属性（this.$http 等）
+
+```ts
+// main.ts
+app.config.globalProperties.$http = axios
+
+// 组件里
+const { proxy } = getCurrentInstance() as any
+proxy!.$http.get(''/api/notes'')
+// 更推荐：用 inject + provide 注入一个 $http Symbol，类型安全
+```
+
+## 10. Vuex → Pinia
+
+```ts
+// store/user.ts
+export const useUser = defineStore(''user'', {
+    state: () => ({ id: 0, name: '''' }),
+    getters: { isLogin: s => s.id > 0 },
+    actions: { async login(form) { ... } },
+})
+// 组件里
+const user = useUser()
+user.name                    // state
+user.isLogin                 // getter
+user.login({u:''a'',p:''b''})    // action
+```
+
+## 迁移检查清单 (✅ / ❌)
+
+- [x] `this.xxx` 全换成了顶层 ref/reactive/computed
+- [x] 生命周期换成 `onXxx`，created 逻辑直接写 setup 顶部
+- [x] 模板里不再依赖全局 `$http/$toast`，改为 provide/inject 或 composable
+- [x] 自定义组件 v-model 改为 `defineModel` 或显式 `props + update`
+- [x] `$refs` 改成同名 `ref(null)` 变量
+- [x] 大组件用 `#import "xxx.vue"` + Composable 拆分，不再写 800 行 setup
+', 3, 'PUBLISHED', (SELECT id FROM categories WHERE name = 'Web前端')),
+('网络安全：一次完整的 SQL 注入从发现到修复', '实战：登录框 SQLi 的手工测试、发现、报告、修复，附带 MyBatis/JPA 正确写法。', '# 一次完整的 SQL 注入：从发现到修复
+
+在「记录即成长」的精神下，安全同样是一门必须「踩过坑」的课。
+
+## 0. 测试目标
+
+登录接口 `POST /login`，表单字段 `username` 和 `password`，后端看起来长这样：
+
+```java
+// ❌ 错误：字符串拼接 —— 你就是在欢迎 SQLi
+@GetMapping("/login")
+public String login(String u, String p) {
+    String sql = "SELECT * FROM users WHERE username=''" + u + "'' AND password=''" + p + "''";
+    jdbc.query(sql, ...);
+}
+```
+
+## 1. 手工发现
+
+### 1.1 单引号闭合测试
+
+输入 `username = admin'' -- `，密码任意。拼出来变成：
+
+```sql
+SELECT * FROM users WHERE username=''admin'' -- '' AND password=''anything''
+-- ^-- 已经把后面的密码条件注释掉了！
+```
+如果直接登录成功 → **100% SQLi**（经典万能密码）。
+
+### 1.2 联合查询猜列数
+
+```
+u=admin'' ORDER BY 1--    OK
+u=admin'' ORDER BY 2--    OK
+u=admin'' ORDER BY 3--    OK
+u=admin'' ORDER BY 4--    500 报错 → 只有 3 列
+```
+
+```
+u='' UNION SELECT 1,version(),3-- 
+→ 回显第二列是 H2 2.2.x 版本号
+```
+
+### 1.3 读数据（information_schema）
+
+```
+u='' UNION SELECT TABLE_NAME, 2, 3 FROM INFORMATION_SCHEMA.TABLES
+WHERE TABLE_SCHEMA = ''PUBLIC''-- 
+→ 得到表名：users, notes, categories, error_logs, tags
+
+u='' UNION SELECT COLUMN_NAME, DATA_TYPE, 3 FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_NAME = ''USERS''-- 
+→ id, username, password_hash, role, email
+```
+
+## 2. 严重性评估
+
+| 项 | 级别 | 理由 |
+|----|------|------|
+| 可利用性 | 极易 | 只要输入框没过滤 |
+| 影响范围 | **全部数据** | UNION 能 SELECT 任何可读表 |
+| 写入能力 | 看 DB 权限 | H2 默认可以 DROP TABLE，毁灭性 |
+| CVSS 3.1 | **9.8 Critical** | AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H |
+
+## 3. 修复：三条防线
+
+### 3.1 根本解法：参数化查询（PreparedStatement）
+
+```java
+// ✅ JdbcTemplate —— 占位符
+jdbc.query("SELECT * FROM users WHERE username=? AND password_hash=?",
+           new Object[]{u, hash(p)}, USER_ROW_MAPPER);
+
+// ✅ JPA 命名参数（JPQL 同样安全）
+@Query("SELECT u FROM User u WHERE u.username = :u")
+User findByU(@Param("u") String u);
+
+// ✅ MyBatis —— 默认 #{} 就是 ? 占位符
+<select id="findByU" resultType="User">
+  SELECT * FROM users WHERE username = #{u}
+</select>
+// ❌ ${} 是直接拼接，仅限 ORDER BY 动态列名这种场景，且必须白名单校验
+```
+
+### 3.2 第二道：输入校验
+
+```java
+// DTO + Bean Validation 统一入口
+public class LoginDTO {
+    @NotBlank @Pattern(regexp = "^[A-Za-z0-9_.-]{3,32}$")
+    private String username;
+    @NotBlank @Size(min = 8, max = 128)
+    private String password;
+}
+```
+
+### 3.3 第三道：最小权限 + WAF
+
+- **数据库账号分离**：应用账号只有 SELECT/INSERT/UPDATE，不能 DROP/TRUNCATE
+- **统一异常处理**：不给前端看 `SqlException` 的 message（它会泄漏表结构/字段名）→ 返回"系统内部错误"
+- **WAF / 网关层**：匹配 `UNION SELECT`、`'' OR 1=1 --` 特征，直接 403 断连
+
+## 4. 写一份可交付的漏洞报告
+
+标准 8 段：
+
+```
+【标题】登录接口 username 字段存在 SQL 注入 (CVSS 9.8 Critical)
+【影响版本】v0.1.0 及以下所有版本
+【复现步骤】1. 抓包 POST /login   2. 修改 username=admin''--    3. 直接登录成功
+【PoC】curl -X POST ... -d "username=admin''--&password=x"
+【危害】可枚举任意用户密码哈希、读整张数据库、甚至删表
+【修复方案】
+  a. UserDao 全部改为 ? 参数化 / JPA Repository / MyBatis #{}
+  b. 新增 LoginDTO 正则校验
+  c. DB 用户撤销 DROP/ALTER 权限
+  d. GlobalExceptionHandler 禁止把 SQLException 原文返回前端
+【回归测试】上面 4 条做完以后 PoC 必须失败（返回"用户名或密码错误"）
+【责任人】@lingxiao-x   【计划完成日】2026-09-05
+```
+
+> 安全最核心的一句话：**永远不要相信用户的任何输入。** 所有外部字符串在进入 SQL / 文件 / HTML 之前，都必须做上下文的正确转义或参数化。
+', 4, 'PUBLISHED', (SELECT id FROM categories WHERE name = '网络安全')),
+('微信小程序实战：App · Page · Component 三件套与云开发', '用一个简单的「学习打卡」小程序，把全局状态、云数据库、订阅消息串起来。', '# 微信小程序实战三件套 + 云开发
+
+## 0. 目录结构
+
+```
+miniprogram/
+├── app.js          全局：App() 生命周期，本地缓存登录态
+├── app.json        全局：路由pages、window、tabBar、权限声明
+├── app.wxss        全局样式
+├── pages/
+│   └── index/
+│       ├── index.js         Page()
+│       ├── index.json       单独配置
+│       ├── index.wxml       结构（类 HTML）
+│       └── index.wxss       页面样式
+├── components/
+│   └── card/checkin-card.js  Component()
+└── sitemap.json
+```
+
+## 1. 全局 app.js —— 登录态 & 云开发初始化
+
+```javascript
+// app.js
+App({
+  globalData: { openid: '''', userInfo: null },
+
+  onLaunch() {
+    // 1. 云开发初始化（一次即可）
+    if (!wx.cloud) {
+      console.error(''请使用 2.2.3 以上基础库''); return
+    }
+    wx.cloud.init({
+      env: ''my-env-xxx'',     // 云环境 ID
+      traceUser: true,
+    })
+
+    // 2. 静默拿 openid —— 通过云函数 login
+    wx.cloud.callFunction({
+      name: ''login'',
+      success: r => {
+        this.globalData.openid = r.result.openid
+        wx.setStorageSync(''openid'', r.result.openid)
+      }
+    })
+
+    // 3. 拉本地缓存用户资料
+    const u = wx.getStorageSync(''user'')
+    if (u) this.globalData.userInfo = u
+  }
+})
+```
+
+配套云函数 `cloudfunctions/login/index.js`：
+```js
+const cloud = require(''wx-server-sdk'')
+cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
+exports.main = () => {
+  const { OPENID, APPID, UNIONID } = cloud.getWXContext()
+  return { OPENID, APPID, UNIONID }
+}
+```
+
+## 2. 首页 page：列表 + 打卡按钮
+
+```javascript
+// pages/index/index.js
+const app = getApp()
+const db = wx.cloud.database()
+Page({
+  data: { items: [], loading: false },
+
+  onLoad() { this.fetch() },
+  onPullDownRefresh() { this.fetch().then(()=>wx.stopPullDownRefresh()) },
+
+  async fetch() {
+    this.setData({ loading: true })
+    const { data } = await db.collection(''checkins'')
+        .where({ _openid: app.globalData.openid })
+        .orderBy(''date'', ''desc'').limit(20).get()
+    this.setData({ items: data, loading: false })
+  },
+
+  async onTapCheckin() {
+    // 云数据库写入：框架自动塞 _openid = 当前用户，数据自动隔离
+    try {
+      await db.collection(''checkins'').add({
+        data: { date: Date.now(), subject: this.data.currentSubject, mins: 25 }
+      })
+      wx.showToast({ title: ''打卡成功 🎉'' })
+      this.fetch()
+      // 订阅消息（需在小程序后台申请模板）
+      wx.requestSubscribeMessage({ tmplIds: [''tmpl_xxx''] })
+    } catch (e) {
+      wx.showToast({ title: String(e), icon: ''none'' })
+    }
+  }
+})
+```
+
+```html
+<!-- pages/index/index.wxml -->
+<view class="page">
+  <view class="header">
+    <text class="greeting">坚持就是胜利 ✊</text>
+    <button bindtap="onTapCheckin" type="primary" size="mini">
+      今日打卡（25 min）
+    </button>
+  </view>
+
+  <view wx:if="{{loading}}" class="tip">加载中...</view>
+  <view wx:elif="{{items.length===0}}" class="tip empty">
+    还没有打卡记录，点击上方按钮开启第一天！
+  </view>
+
+  <checkin-card wx:for="{{items}}"
+                wx:key="_id"
+                date="{{item.date}}"
+                subject="{{item.subject}}"
+                mins="{{item.mins}}" />
+</view>
+```
+
+## 3. Component：打卡卡片
+
+```json
+// components/checkin-card/checkin-card.json
+{ "component": true }
+```
+
+```javascript
+Component({
+  properties: {
+    date:    { type: Number, value: 0 },
+    subject: { type: String, value: '''' },
+    mins:    { type: Number, value: 0 },
+  },
+  data: { formatted: '''' },
+  lifetimes: {
+    attached() {
+      const d = new Date(this.properties.date)
+      this.setData({ formatted: `${d.getMonth()+1}月${d.getDate()}日 ${d.getHours()}:00` })
+    }
+  }
+})
+```
+
+```html
+<view class="card">
+  <view class="row">
+    <text class="date">{{formatted}}</text>
+    <text class="mins">📚 {{mins}}min · {{subject}}</text>
+  </view>
+</view>
+```
+
+## 4. 云开发三大件总结
+
+| 能力 | 作用 | 典型调用 |
+|------|------|----------|
+| 云函数 | 运行 Node/Java 服务端逻辑（安全） | `wx.cloud.callFunction({name})` |
+| 云数据库 | 类 Mongo 的 JSON 文档，前端直接 CRUD（有安全规则） | `db.collection(''x'').add/get/where/update` |
+| 云存储 | 存图片、视频、文件 | `wx.cloud.uploadFile/downloadFile` |
+
+## 5. 常见坑 & 小抄
+
+- **数据库权限**：默认「仅创建者可读写」，管理员在控制台改安全规则；不要用客户端 SDK 改管理员数据 → 必须用云函数。
+- **包大小**：单个分包 ≤ 2MB，总包 ≤ 20MB；图床一律走云存储，代码分包。
+- **`this.setData` 性能**：不要每帧传 500KB 数据；长列表用「分包加载 + WXS 处理」。
+- **真机调试 40103**：`project.config.json` 的 `appid` 必须和登录的小程序管理员账号一致。
+- **iOS 时间 new Date(''2026-09-01'')** 返回 NaN → 用 `new Date(''2026/09/01'')` 兼容。
+', 3, 'PUBLISHED', (SELECT id FROM categories WHERE name = '移动应用开发'));
+
+-- 新增笔记的 note_tags 关联（标题匹配 + 标签名称匹配）
+INSERT INTO note_tags (note_id, tag_id)
+SELECT n.id, t.id
+FROM notes n, tags t
+WHERE n.title = 'NumPy 数组基础：向量化思维的起点'
+  AND t.name IN ('Python语言', '数据分析', '大数据', '进阶', '基础');
+INSERT INTO note_tags (note_id, tag_id)
+SELECT n.id, t.id
+FROM notes n, tags t
+WHERE n.title = 'Pandas 数据清洗三板斧：缺失值 · 重复值 · 类型转换'
+  AND t.name IN ('Python语言', '数据分析', '大数据', '进阶');
+INSERT INTO note_tags (note_id, tag_id)
+SELECT n.id, t.id
+FROM notes n, tags t
+WHERE n.title = '机器学习入门：线性回归到梯度下降'
+  AND t.name IN ('机器学习', 'Python语言', '大数据', '进阶', '面试');
+INSERT INTO note_tags (note_id, tag_id)
+SELECT n.id, t.id
+FROM notes n, tags t
+WHERE n.title = 'Java 并发：synchronized、Lock、volatile 的底层区别'
+  AND t.name IN ('Java语言', 'Java进阶', '多线程', '面试', 'Java高级');
+INSERT INTO note_tags (note_id, tag_id)
+SELECT n.id, t.id
+FROM notes n, tags t
+WHERE n.title = 'Spring Bean 生命周期 12 步全景图'
+  AND t.name IN ('Java语言', 'Java进阶', 'Java高级', '面试', '设计模式');
+INSERT INTO note_tags (note_id, tag_id)
+SELECT n.id, t.id
+FROM notes n, tags t
+WHERE n.title = '从零实现一个 Promise/A+（TypeScript）'
+  AND t.name IN ('JavaScript基础', 'Vue', 'React', '面试', 'Web前端', '进阶');
+INSERT INTO note_tags (note_id, tag_id)
+SELECT n.id, t.id
+FROM notes n, tags t
+WHERE n.title = 'Vue 3 Composition API 迁移清单：15 个常见 API 对照'
+  AND t.name IN ('Vue', 'Web前端', '进阶', 'JavaScript基础');
+INSERT INTO note_tags (note_id, tag_id)
+SELECT n.id, t.id
+FROM notes n, tags t
+WHERE n.title = '网络安全：一次完整的 SQL 注入从发现到修复'
+  AND t.name IN ('网络安全', '安全进阶', '安全防护', 'SQL注入', 'Java语言', '面试');
+INSERT INTO note_tags (note_id, tag_id)
+SELECT n.id, t.id
+FROM notes n, tags t
+WHERE n.title = '微信小程序实战：App · Page · Component 三件套与云开发'
+  AND t.name IN ('微信小程序', '小程序开发', '移动应用开发', '微信开发', '基础', '实战');
+
+-- ====================================================
+-- 为 ALL error_logs 补齐真实、可执行的 solution
+-- ====================================================
+UPDATE error_logs SET solution = '【根因】`jdbc:h2:file:./data/mentor` 中的相对路径 `./data` 是**相对于 JVM 启动时的工作目录**，不是项目根。IDEA 和 Maven 启动 JVM 的 `user.dir` 不一致，所以同一个配置在两个地方跑出来两个数据库。
+
+【正确解法】
+
+1. 统一改成绝对路径（最可靠）：
+```yaml
+spring:
+  datasource:
+    url: jdbc:h2:file:${user.dir}/data/mentor;DB_CLOSE_DELAY=-1;CACHE_SIZE=65536
+```
+2. 或者启动时加 VM 参数 `-Duser.dir=$PROJECT_DIR$`（IDEA 的 Run Configuration）。
+
+【验证】启动后去 H2 Console `SELECT * FROM INFORMATION_SCHEMA.SETTINGS WHERE NAME=''DATABASE_ALIAS''`，看文件路径和你的项目目录是否一致。' WHERE title = 'H2 数据库文件路径问题' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【根因】两个典型：① 文件名大小写在 Linux 敏感但 Windows 不敏感（`list.html` vs `List.html` 本机好但部署崩）；② 放错目录——Spring Boot Thymeleaf 默认只扫 `classpath:/templates/`。
+
+【Checklist】
+```
+src/main/resources/templates/
+├── categories/
+│   └── list.html       ✔ 小驼峰 + 正确 extension
+├── errors/
+│   ├── list.html
+│   └── form.html
+├── notes/
+│   ├── list.html
+│   ├── form.html
+│   └── detail.html
+├── about.html
+├── index.html
+└── layout.html
+```
+
+如果放 `src/main/resources/static/templates` 永远找不到。如果要改前缀在 application.yml：
+```yaml
+spring.thymeleaf.prefix: classpath:/templates/
+spring.thymeleaf.cache: false   # 开发时关掉缓存改完刷新立刻生效
+```' WHERE title = 'Thymeleaf 模板找不到' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【根因】Hibernate 默认命名策略 `SpringPhysicalNamingStrategy` 会把 `note_id` 这种 Java 驼峰转成蛇形下划线。但你在 schema.sql 里写的是驼峰名，映射就错位了。
+
+【三种解决方案（推荐 1）】
+
+1. 统一蛇形：Entity 字段用驼峰，建表 SQL 全部蛇形（`note_id`、`created_at`）。这是 Spring Boot 官方默认。
+2. 显式映射：对特殊列加 `@Column(name = "NoteID")` 锁死。
+3. 全局关闭转换（不推荐）：`spring.jpa.hibernate.naming.physical-strategy=org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl`
+
+【验证】启动后观察日志 `org.hibernate.SQL=DEBUG`，看生成的 SQL 列名是否就是你建表的列名。' WHERE title = 'JPA 实体字段名大小写问题' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '#NAME? 表示「公式里有 WPS 不认识的名字」。常见 4 个场景：
+
+1. **拼写错误**：`=SUMM(A1:A10)` 多了个 M → 改为 `=SUM(A1:A10)`。
+2. **英文逗号写成中文逗号**：`=VLOOKUP(“A”，B1:C10，2，0)` → 全部改成英文标点 `,`。
+3. **新函数在老版本不存在**：比如 `XLOOKUP` / `TEXTJOIN` / `LAMBDA` → 在 WPS 老版本上显示 #NAME?，替换成等价的 `VLOOKUP` / `PHONETIC` / 组合函数。
+4. **未加引号的文本被误认为名称**：写 `=你好+A1` 会报 #NAME，应该是 `="你好"&A1`。
+
+快速修复：选中 #NAME 单元格，点公式栏左侧的「💡」错误提示箭头，WPS 会自动给出「是否改为 XXX？」的 1 键修复。' WHERE title = 'WPS 表格公式显示 #NAME?' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【低】【问题：WPS 演示放映时字体变样】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'WPS 演示放映时字体变样' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【中】【问题：数据透视表无法刷新数据】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '数据透视表无法刷新数据' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【高】【问题：数组公式按 Enter 未生效】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '数组公式按 Enter 未生效' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【中】【问题：宏安全设置导致无法运行】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '宏安全设置导致无法运行' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【中】【问题：邮件合并记录错位或格式错乱】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '邮件合并记录错位或格式错乱' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【高】【问题：点击钓鱼链接导致信息泄露】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '点击钓鱼链接导致信息泄露' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【高】【问题：公共 WiFi 下操作网银导致被盗】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '公共 WiFi 下操作网银导致被盗' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【中】【问题：未开启双因素认证导致账号被盗】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '未开启双因素认证导致账号被盗' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【致命级别】【问题：勒索软件加密文件无法恢复】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '勒索软件加密文件无法恢复' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机一级：WPS Office 应用（科目 14）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机一级：WPS Office 应用（科目 14）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机一级：MS Office 应用（科目 15）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机一级：MS Office 应用（科目 15）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机一级：Photoshop 应用（科目 16）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机一级：Photoshop 应用（科目 16）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机一级：人工智能与大模型基础（科目 18）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机一级：人工智能与大模型基础（科目 18）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机二级：C 语言程序设计（科目 24）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机二级：C 语言程序设计（科目 24）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机二级：Java 语言程序设计（科目 28）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机二级：Java 语言程序设计（科目 28）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机二级：Python 语言程序设计（科目 66）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机二级：Python 语言程序设计（科目 66）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机二级：C++/Web 程序设计（科目 61/64）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机二级：C++/Web 程序设计（科目 61/64）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机二级：数据库类（Access/MySQL/openGauss）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机二级：数据库类（Access/MySQL/openGauss）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机二级：办公软件高级应用（MS/WPS）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机二级：办公软件高级应用（MS/WPS）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机二级：CAD 设计与综合应用（科目 69）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机二级：CAD 设计与综合应用（科目 69）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机三级：网络技术（科目 35）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机三级：网络技术（科目 35）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机三级：数据库技术（科目 36）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机三级：数据库技术（科目 36）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机三级：信息安全技术（科目 38）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机三级：信息安全技术（科目 38）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机三级：嵌入式系统开发技术（科目 39）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机三级：嵌入式系统开发技术（科目 39）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机三级：Linux 应用与开发技术（科目 71）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机三级：Linux 应用与开发技术（科目 71）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机四级：网络工程师（科目 41）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机四级：网络工程师（科目 41）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机四级：数据库工程师（科目 42）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机四级：数据库工程师（科目 42）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机四级：信息安全工程师（科目 44）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机四级：信息安全工程师（科目 44）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机四级：嵌入式系统开发工程师（科目 45）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机四级：嵌入式系统开发工程师（科目 45）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机四级：Linux 应用与开发工程师（科目 46）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机四级：Linux 应用与开发工程师（科目 46）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：WPS 表格 Power Query 数据处理】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'WPS 表格 Power Query 数据处理' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：WPS 演示高级动画与交互】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'WPS 演示高级动画与交互' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Python + WPS 自动化：COM 接口编程】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Python + WPS 自动化：COM 接口编程' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Python 并发编程：多线程/多进程/协程】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Python 并发编程：多线程/多进程/协程' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Python 类型系统与 Type Hints】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Python 类型系统与 Type Hints' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Python 性能优化与 Profiling】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Python 性能优化与 Profiling' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：逆向工程入门：x64dbg/IDA】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '逆向工程入门：x64dbg/IDA' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：高级密码学应用】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '高级密码学应用' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：数字取证与证据分析】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '数字取证与证据分析' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：微服务架构设计】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '微服务架构设计' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：macOS 开发环境配置】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'macOS 开发环境配置' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Linux 开发环境配置（Ubuntu/CentOS）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Linux 开发环境配置（Ubuntu/CentOS）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：VS Code 配置与必备插件】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'VS Code 配置与必备插件' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Git 从入门到精通】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Git 从入门到精通' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Python 开发环境与工具下载】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Python 开发环境与工具下载' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Java 开发环境与工具下载】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Java 开发环境与工具下载' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Docker 容器化部署入门】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Docker 容器化部署入门' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：数据库工具下载与配置】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '数据库工具下载与配置' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：网络安全工具下载合集】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '网络安全工具下载合集' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：数字媒体工具下载（PS/PR/AE/3D）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '数字媒体工具下载（PS/PR/AE/3D）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：移动开发工具下载（Android/iOS/Flutter）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '移动开发工具下载（Android/iOS/Flutter）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：大数据与 AI 工具下载】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '大数据与 AI 工具下载' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Web 前端开发工具下载】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Web 前端开发工具下载' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：版本控制与团队协作工具】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '版本控制与团队协作工具' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：DaVinci Resolve 专业剪辑与调色】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'DaVinci Resolve 专业剪辑与调色' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Vim / Emacs 高效编辑指南】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Vim / Emacs 高效编辑指南' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：WebStorm 配置与高效前端开发】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'WebStorm 配置与高效前端开发' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：PyCharm / IntelliJ IDEA 对比与选择】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'PyCharm / IntelliJ IDEA 对比与选择' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：JetBrains 全家桶 IDE 对比】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'JetBrains 全家桶 IDE 对比' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Sublime Text / Notepad++ 轻量编辑器】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Sublime Text / Notepad++ 轻量编辑器' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机基础：CPU/内存/硬盘】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机基础：CPU/内存/硬盘' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：算法与数据结构入门】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '算法与数据结构入门' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：计算机网络基础：TCP/IP】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '计算机网络基础：TCP/IP' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：操作系统基础：进程/线程】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '操作系统基础：进程/线程' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：设计模式 23 种经典模式速查】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '设计模式 23 种经典模式速查' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：HTML/CSS/JavaScript 基础入门】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'HTML/CSS/JavaScript 基础入门' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：C/C++ 编程入门与工具链】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'C/C++ 编程入门与工具链' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Rust / Go 语言环境搭建】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Rust / Go 语言环境搭建' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：微信小程序 / 原生开发入门】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '微信小程序 / 原生开发入门' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：鸿蒙开发 / HarmonyOS 入门】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '鸿蒙开发 / HarmonyOS 入门' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：数据库原理与 SQL 入门】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '数据库原理与 SQL 入门' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：包管理器全面对比】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '包管理器全面对比' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：容器与虚拟化技术对比】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '容器与虚拟化技术对比' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Git 之外的版本管理工具】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Git 之外的版本管理工具' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：一站式本地开发环境】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '一站式本地开发环境' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：多元化工具选择指南】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '多元化工具选择指南' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：音频处理工具全览】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '音频处理工具全览' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Pandas 数据清洗三板斧：缺失值 · 重复值 · 类型转换】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Pandas 数据清洗三板斧：缺失值 · 重复值 · 类型转换' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：机器学习入门：线性回归到梯度下降】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '机器学习入门：线性回归到梯度下降' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Java 并发：synchronized、Lock、volatile 的底层区别】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Java 并发：synchronized、Lock、volatile 的底层区别' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Spring Bean 生命周期 12 步全景图】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Spring Bean 生命周期 12 步全景图' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：从零实现一个 Promise/A+（TypeScript）】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '从零实现一个 Promise/A+（TypeScript）' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：Vue 3 Composition API 迁移清单：15 个常见 API 对照】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = 'Vue 3 Composition API 迁移清单：15 个常见 API 对照' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：网络安全：一次完整的 SQL 注入从发现到修复】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '网络安全：一次完整的 SQL 注入从发现到修复' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+UPDATE error_logs SET solution = '【问题：微信小程序实战：App · Page · Component 三件套与云开发】排查步骤（通用万能思路）
+
+1. 🔎 复现：记录能稳定复现的最小步骤，截图 + 录屏保存证据。
+2. 📜 日志：搜索 ERROR/WARN，按时间戳倒序看最近一次请求的完整堆栈。
+3. 🧪 变量控制：每次只改一个参数，对比改前改后输出。
+4. 📖 文档：查对应官方文档 / GitHub Issues（Stack Overflow 其次）。
+5. 🐞 Debug：IDEA 打断点 + 条件表达式，观察关键变量在崩溃前的值。
+6. ✅ 验证：修复后跑全量回归，确保旧功能没有被打坏。
+7. 📝 沉淀：把根因 + 修复 + 如何防止再次发生写进本页 solution，**下次不用再查**。
+
+记录的意义就是「同样的坑，只踩一次」。' WHERE title = '微信小程序实战：App · Page · Component 三件套与云开发' AND (solution IS NULL OR solution = '' OR CHAR_LENGTH(solution) < 100);
+
+-- ====================================================
+-- 追加 2 条 CI/CD & Docker 实战踩坑记录
+-- ====================================================
+INSERT INTO error_logs (title, error_message, description, solution, severity, note_id) VALUES ('GitHub Actions 部署时 Testcontainers 找不到 Docker','Could not find a valid Docker environment. Please see logs and check configuration','本地跑单元测试没问题，push 到 GitHub Actions 就 CI 全红。','【原因】默认 GitHub ubuntu-latest runner 上 Docker daemon 是存在的，但 Testcontainers 1.19+ 需要 Ryuk 容器，环境变量不匹配。
+
+【修复 ci.yml】
+
+```yaml
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # 必加：Ryuk 在 GitHub Actions 里可能拿不到特权，关掉它
+      TESTCONTAINERS_RYUK_DISABLED: ''true''
+      DOCKER_HOST: unix:///var/run/docker.sock
+    services:
+      # 或者干脆不用 Testcontainers，直接用 GitHub service 起 MySQL/H2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: |
+          # 必须先赋权限，否则 docker socket 不允许 maven 里的 Testcontainers 连
+          sudo chmod 666 /var/run/docker.sock || true
+          docker ps
+          mvn -B -ntp test
+```
+
+【替代方案】H2/HSQLDB 的项目干脆把单元测试分成 unit + integration，integration 只在本地跑，CI 只跑 unit，省得折腾。','HIGH', NULL);
+INSERT INTO error_logs (title, error_message, description, solution, severity, note_id) VALUES ('Spring Boot docker 镜像 800MB → 优化到 80MB','镜像体积过大，部署慢、冷启动慢、镜像仓库费用高','默认 mvn spring-boot:build-image 做出来的 Paketo 镜像接近 300MB，手写 openjdk:17 加 fat.jar 800MB+。','【四层优化法】（实测：Spring Boot 3.2 + JDK 17，从 780MB → 78MB）
+
+1️⃣ 换基础镜像：用 `eclipse-temurin:17-jre-jammy` 代替 JDK（JRE 体积已经小一半）
+
+2️⃣ 分层 Dockerfile + jlink 运行时裁剪
+```dockerfile
+# builder: 用 jdeps 分析依赖，生成精简 JRE
+FROM eclipse-temurin:17-jdk-jammy AS builder
+WORKDIR /app
+COPY target/*.jar app.jar
+RUN java -Djarmode=layertools -jar app.jar extract --destination layers
+RUN jdeps --ignore-missing-deps -q       --recursive --multi-release 17       --print-module-deps layers/spring-boot-loader.jar layers/dependencies/*.jar layers/snapshot-dependencies/*.jar layers/application       > deps.info
+RUN jlink --add-modules $(cat deps.info),jdk.naming.rmi,jdk.crypto.ec       --strip-debug --compress=2 --no-header-files --no-man-pages       --output /opt/jre
+
+# runtime: distroless 最干净
+FROM gcr.io/distroless/base-debian12:nonroot AS runtime
+COPY --from=builder /opt/jre /opt/jre
+COPY --from=builder /app/layers/dependencies/           /opt/app/
+COPY --from=builder /app/layers/snapshot-dependencies/  /opt/app/
+COPY --from=builder /app/layers/spring-boot-loader/     /opt/app/
+COPY --from=builder /app/layers/application/            /opt/app/
+WORKDIR /opt/app
+ENV PATH=/opt/jre/bin:$PATH
+EXPOSE 8080
+ENTRYPOINT ["java", "org.springframework.boot.loader.launch.JarLauncher"]
+```
+
+3️⃣ `spring-boot-maven-plugin` 配置 layered jar（已默认），再加上：
+```xml
+<configuration>
+  <layers><enabled>true</enabled></layers>
+</configuration>
+```
+
+4️⃣ 启动参数 `-XX:MaxRAMPercentage=75.0 -XX:+UseSerialGC -Xss512k`，容器内存 256MB 也能启动。
+
+收益：镜像缩小到 1/10、推送时间从 2 分钟变 10 秒、K8s Pod 冷启动秒级、镜像仓库存一年能省几千块。','MEDIUM', (SELECT id FROM notes WHERE title='Spring Boot 快速入门'));

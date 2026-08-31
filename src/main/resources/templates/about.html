@@ -6,38 +6,167 @@
 
     <div class="container-fluid main-content py-4">
         <div class="row justify-content-center">
-            <div class="col-lg-8">
-                <div class="card mb-4">
-                    <div class="card-body text-center py-5">
-                        <div class="mb-4" style="font-size:4rem;">🚀</div>
-                        <h1 class="mb-2">Mentor</h1>
-                        <p class="lead text-muted">记录即成长，代码即笔记</p>
-                        <p class="text-muted">这不是一个"教学平台"，而是我的学习驾驶舱。</p>
+            <div class="col-lg-10">
+                <!-- 顶部 Hero -->
+                <div class="card mb-4 border-0 bg-gradient text-white rounded-4 shadow"
+                     style="background: linear-gradient(135deg,#4f46e5 0%, #0ea5e9 100%);">
+                    <div class="card-body text-center py-5 px-4">
+                        <div class="mb-4" style="font-size:5rem;">🚀</div>
+                        <h1 class="mb-2 fw-bold display-5">Mentor · 学习驾驶舱</h1>
+                        <p class="lead mb-2">记录即成长，代码即笔记</p>
+                        <p class="mb-0 opacity-90">这不是别人的教学平台，而是 <strong>我自己的学习操作系统</strong>。</p>
+
+                        <!-- 核心数据大盘 -->
+                        <div class="row g-3 mt-4 px-2">
+                            <div class="col-6 col-md-3">
+                                <div class="bg-white/15 backdrop-blur rounded-3 py-3">
+                                    <div class="h1 fw-bold mb-0" th:text="${noteCount}">0</div>
+                                    <div class="small opacity-80">篇学习笔记</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="bg-white/15 backdrop-blur rounded-3 py-3">
+                                    <div class="h1 fw-bold mb-0" th:text="${categoryCount}">0</div>
+                                    <div class="small opacity-80">个知识分类</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="bg-white/15 backdrop-blur rounded-3 py-3">
+                                    <div class="h1 fw-bold mb-0" th:text="${tagCount}">0</div>
+                                    <div class="small opacity-80">枚标签索引</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="bg-white/15 backdrop-blur rounded-3 py-3">
+                                    <div class="h1 fw-bold mb-0" th:text="${errorLogCount}">0</div>
+                                    <div class="small opacity-80">条踩坑记录</div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
                 <div class="card mb-4">
                     <div class="card-header"><h5 class="mb-0">✨ 核心理念</h5></div>
                     <div class="card-body">
+                        <blockquote class="blockquote">
+                            <p>「你以为你懂了，直到你要把它讲给别人听 —— 或者写下来给明天的自己看。」</p>
+                        </blockquote>
                         <p>所有代码、配置、甚至报错信息，都是我学习路径的一部分。<strong>不追求完美，只追求真实。</strong></p>
+                        <ul class="list-group list-group-flush mt-3">
+                            <li class="list-group-item d-flex align-items-center">
+                                <i class="bi bi-journal-text text-primary me-3 fs-4"></i>
+                                <div>
+                                    <strong>以笔记驱动学习：</strong>
+                                    学完一个知识点立刻输出成 Markdown 笔记 —— 输出倒逼输入，理解深度立刻翻倍。
+                                </div>
+                            </li>
+                            <li class="list-group-item d-flex align-items-center">
+                                <i class="bi bi-bug text-danger me-3 fs-4"></i>
+                                <div>
+                                    <strong>同样的坑只踩一次：</strong>
+                                    每个崩溃必须写进「踩坑记录」：标题 → 错误堆栈 → 复现 → 根因 → 修复 → 如何防。
+                                </div>
+                            </li>
+                            <li class="list-group-item d-flex align-items-center">
+                                <i class="bi bi-bar-chart text-success me-3 fs-4"></i>
+                                <div>
+                                    <strong>看得见的进步：</strong>
+                                    仪表盘展示分类分布、严重级别分布、最近文章/踩坑 —— 「我学了这么多」的正反馈。
+                                </div>
+                            </li>
+                            <li class="list-group-item d-flex align-items-center">
+                                <i class="bi bi-tags text-info me-3 fs-4"></i>
+                                <div>
+                                    <strong>标签即索引：</strong>
+                                    133+ 枚预定义标签覆盖：计算机等级考试 / WPS / Java / 前端 / 安全 / 大数据 / AI / 移动开发…
+                                </div>
+                            </li>
+                        </ul>
                     </div>
                 </div>
 
                 <div class="card mb-4">
                     <div class="card-header"><h5 class="mb-0">🛠️ 技术原则</h5></div>
                     <div class="card-body">
-                        <ul>
-                            <li><strong>极简启动：</strong>H2 嵌入式数据库，<code>git clone</code> 后 <code>mvn spring-boot:run</code> 即可运行</li>
-                            <li><strong>单一产物：</strong>打包成可执行 Jar，部署即拷贝</li>
-                            <li><strong>关注分离：</strong>前后端分离架构，面向接口编程</li>
-                        </ul>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="p-3 bg-light rounded">
+                                    <div class="text-primary mb-2"><i class="bi bi-lightning-charge fs-3"></i></div>
+                                    <strong>极简启动</strong>
+                                    <div class="text-muted small">H2 嵌入式数据库。<code>git clone → mvn spring-boot:run</code>，30 秒内访问 <code>http://localhost:8080</code>。</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-3 bg-light rounded">
+                                    <div class="text-success mb-2"><i class="bi bi-box-seam fs-3"></i></div>
+                                    <strong>单一产物</strong>
+                                    <div class="text-muted small">打包成可执行 Jar (<code>mvn package</code>)，部署 = 拷贝文件 + <code>java -jar</code>。</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-3 bg-light rounded">
+                                    <div class="text-warning mb-2"><i class="bi bi-diagram-3 fs-3"></i></div>
+                                    <strong>关注分离</strong>
+                                    <div class="text-muted small">Thymeleaf 服务端渲染页面 + <code>/api/**</code> 纯 JSON REST API，可搭配 GitHub Pages 静态前端独立部署。</div>
+                                </div>
+                            </div>
+                        </div>
+                        <hr>
+                        <h6 class="mt-3 mb-2"><i class="bi bi-braces"></i> 完整技术栈</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge bg-danger">Spring Boot 3.2</span>
+                            <span class="badge bg-success">Spring Data JPA + Hibernate</span>
+                            <span class="badge bg-warning text-dark">H2 数据库</span>
+                            <span class="badge bg-info text-dark">Caffeine 本地缓存</span>
+                            <span class="badge bg-primary">Bean Validation (JSR 380)</span>
+                            <span class="badge bg-secondary">Thymeleaf 3</span>
+                            <span class="badge bg-dark">Bootstrap 5 + Bootstrap Icons</span>
+                            <span class="badge bg-indigo" style="background:#6366f1;">Spring Boot Actuator</span>
+                            <span class="badge bg-pink" style="background:#db2777;">marked.js + highlight.js + DOMPurify</span>
+                            <span class="badge bg-black">Lombok</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header"><h5 class="mb-0">📦 初始知识覆盖（持续增长中）</h5></div>
+                    <div class="card-body">
+                        <table class="table table-hover table-bordered align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>📁 分类</th>
+                                    <th>🌰 示例笔记主题</th>
+                                    <th>🎯 适合阶段</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>编程开发 · Java</td><td>Spring Bean 生命周期 12 步 / 并发三剑客 sync-Lock-volatile</td><td>中级 → 高级 → 面试</td></tr>
+                                <tr><td>大数据与 AI</td><td>NumPy 广播 / Pandas 清洗三板斧 / 线性回归 & 梯度下降</td><td>入门 → 进阶</td></tr>
+                                <tr><td>网络安全</td><td>SQL 注入：发现 → UNION 注入 → 修复 → CVSS 报告</td><td>入门 → CTF</td></tr>
+                                <tr><td>Web 前端</td><td>120 行 TS 手写 Promise / Vue 3 Composition 迁移清单 15 条</td><td>中级 → 面试</td></tr>
+                                <tr><td>移动应用开发</td><td>微信小程序：打卡 App + 云开发三件套（云函数 / 云数据库 / 云存储）</td><td>实战</td></tr>
+                                <tr><td>开发工具</td><td>Git 命令速查 / 容器镜像 800MB → 80MB 的 4 层优化法</td><td>入门 → 进阶</td></tr>
+                                <tr><td>办公效率（WPS）</td><td>界面、长文档、邮件合并、数据透视表、VBA 宏、数组公式</td><td>计算机一级 → 二级</td></tr>
+                                <tr><td>数字媒体</td><td>剪映 CapCut、DaVinci Resolve 调色、Photoshop 基础</td><td>入门</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="small text-muted mb-0">
+                            💡 所有笔记正文均使用 Markdown 撰写，支持代码高亮、表格、块引用、任务列表。
+                            可以直接导出 PDF 或发布到任何博客系统。
+                        </p>
                     </div>
                 </div>
 
                 <div class="card mb-4">
                     <div class="card-header"><h5 class="mb-0">📁 数据管理</h5></div>
                     <div class="card-body">
-                        <p>建表语句（<code>schema.sql</code>）和数据初始化（<code>data.sql</code>）版本化管理。任何时候拉取项目，都能拥有一致的初始数据。</p>
+                        <p>建表语句（<code>schema.sql</code>）和数据初始化（<code>data.sql</code>）使用 H2 的 <code>sql.init.mode=always</code> 做版本化管理。</p>
+                        <ul>
+                            <li>任何时候拉取项目，启动即拥有一致的示例笔记、标签、分类、踩坑记录</li>
+                            <li>数据库默认以「文件模式」保存在 <code>./data/mentor.*.db</code>，重启不丢失</li>
+                            <li>需要重置数据：关闭应用 → 删掉 <code>./data/</code> → 重启即可重建</li>
+                        </ul>
                     </div>
                 </div>
 
@@ -45,7 +174,7 @@
                     <div class="card-header"><h5 class="mb-0">📄 开源协议</h5></div>
                     <div class="card-body">
                         <p>采用 <strong>GPL v3</strong> 许可证。代码公开供参考学习，但任何基于本项目的修改版本如果对外分发，也必须开源。</p>
-                        <p>这既是对自己劳动成果的尊重，也是对开源社区"互惠互利"原则的坚持。</p>
+                        <p>这既是对自己劳动成果的尊重，也是对开源社区「互惠互利」原则的坚持。</p>
                     </div>
                 </div>
 
@@ -53,14 +182,21 @@
                     <div class="card-header"><h5 class="mb-0">🔗 相关链接</h5></div>
                     <div class="card-body">
                         <div class="d-flex gap-3 flex-wrap">
-                            <a href="https://github.com/lingxiao-x/mentor" class="btn btn-outline-dark" target="_blank">
+                            <a href="https://github.com/lingxiao-x/mentor" class="btn btn-outline-dark" target="_blank"
+                               rel="noopener noreferrer">
                                 <i class="bi bi-github"></i> GitHub 仓库
                             </a>
                             <a th:href="@{/h2-console}" class="btn btn-outline-info">
                                 <i class="bi bi-database"></i> H2 控制台
                             </a>
                             <a th:href="@{/api/dashboard}" class="btn btn-outline-success">
-                                <i class="bi bi-code"></i> API 文档
+                                <i class="bi bi-code-slash"></i> API: 仪表盘
+                            </a>
+                            <a th:href="@{/actuator/health}" class="btn btn-outline-secondary">
+                                <i class="bi bi-heart-pulse"></i> Actuator: 健康检查
+                            </a>
+                            <a th:href="@{/actuator/metrics/jvm.memory.used}" class="btn btn-outline-secondary">
+                                <i class="bi bi-graph-up"></i> Actuator: JVM 内存
                             </a>
                         </div>
                     </div>

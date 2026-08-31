@@ -97,6 +97,28 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- 标签使用热力：TOP 20 -->
+                <div class="card mt-4" th:if="${tagStats != null and !#lists.isEmpty(tagStats)}">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-tags-fill"></i> 标签 TOP 20（使用次数）</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex flex-wrap gap-2">
+                            <span th:each="t : ${tagStats}" class="d-inline-flex align-items-center"
+                                  th:with="sz=${t.count gt 50 ? 'fs-5 fw-bold' : (t.count gt 20 ? 'fs-6 fw-bold' : 'fs-6')},
+                                           bgi=${t.count gt 50 ? '#fde68a;color:#78350f' : (t.count gt 20 ? '#bfdbfe;color:#1e3a8a' : '#e9ecef;color:#495057')}"
+                                  th:styleappend="'background-color:' + ${bgi.split(';')[0]} + ';color:' + ${bgi.split(';')[1]} + ';padding:0.25rem 0.75rem;border-radius:9999px;min-width:56px;'">
+                                <span class="me-1" th:classappend="${sz}">
+                                    #<span th:text="${t.name}"></span>
+                                </span>
+                                <span class="badge bg-white/50 text-dark rounded-pill px-2 py-0">
+                                    <small th:text="${t.count}"></small>
+                                </span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div class="col-lg-4">

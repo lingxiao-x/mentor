@@ -30,3 +30,4 @@ data/
 
 # === Trae 临时文件 ===
 .trae-html-share-packages/
+scripts/generate_data.py

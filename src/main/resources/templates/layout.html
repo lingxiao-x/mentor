@@ -9,6 +9,9 @@
     <title th:text="${pageTitle} ?: 'Mentor - 学习驾驶舱'">Mentor</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- highlight.js：代码块语法高亮（深色主题） -->
+    <link id="hljs-theme" rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/github-dark.min.css">
     <link th:href="@{/css/app.css}" rel="stylesheet">
 </head>
 
@@ -85,9 +88,116 @@
 <!-- 脚本片段 -->
 <div th:fragment="scripts">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Markdown 渲染：marked 负责 MD → HTML；DOMPurify 做 XSS 清理；highlight.js 代码高亮 -->
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.8/dist/purify.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@11.1.1/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/index.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/common.min.js"></script>
+    <script th:inline="javascript">
+        /* 全局：配置 marked + highlight.js 联动 */
+        (function() {
+            if (typeof marked !== 'undefined' && marked.parse) {
+                marked.setOptions({
+                    breaks: true,
+                    gfm: true,
+                    mangle: false,
+                    headerIds: true,
+                });
+                var customRenderer = new marked.Renderer();
+                if (typeof hljs !== 'undefined') {
+                    marked.setOptions({
+                        highlight: function(code, lang) {
+                            try {
+                                if (lang && hljs.getLanguage(lang)) {
+                                    return hljs.highlight(code, { language: lang }).value;
+                                }
+                                return hljs.highlightAuto(code).value;
+                            } catch(e) { return code; }
+                        }
+                    });
+                }
+            }
+        })();
+
+        /**
+         * 全局工具：把任意 Markdown 字符串渲染为安全的 HTML 并填入节点。
+         * 用法：<div data-md-source="..."></div> 再调用 MentorMD.fillAll();
+         */
+        window.MentorMD = {
+            /**
+             * 渲染单段 Markdown → 安全 HTML 字符串
+             * @param {string} md 原始 Markdown 文本
+             * @returns {string} 已被 DOMPurify 清过的 HTML
+             */
+            render: function(md) {
+                if (!md) return '';
+                var html;
+                if (typeof marked !== 'undefined' && marked.parse) {
+                    html = marked.parse(String(md));
+                } else {
+                    html = '<pre>' + String(md).replace(/[&<>]/g, function(c) {
+                        return { '&':'&amp;','<':'&lt;','>':'&gt;' }[c];
+                    }) + '</pre>';
+                }
+                if (typeof DOMPurify !== 'undefined') {
+                    html = DOMPurify.sanitize(html, {
+                        ADD_ATTR: ['target', 'rel'],
+                    });
+                }
+                return html;
+            },
+            /**
+             * 把页面上所有带 data-md 属性的元素，把元素 textContent 当作 Markdown 渲染并替换内容。
+             * 或者把 data-md 的值作为选择器匹配另一个元素的 textContent。
+             * 默认推荐：class="md-render" 且把原始 MD 放在 data-md-content 或 textContent 里。
+             */
+            fillAll: function() {
+                // 模式 A：<div class="md-render" data-md-content="# 标题 ...">
+                document.querySelectorAll('.md-render').forEach(function(el) {
+                    var src = el.getAttribute('data-md-content');
+                    if (src == null) src = el.textContent;
+                    el.innerHTML = window.MentorMD.render(src);
+                });
+                // 模式 B：<div class="code-block"> 直接 highlight 代码
+                if (typeof hljs !== 'undefined') {
+                    document.querySelectorAll('pre code').forEach(function(block) {
+                        if (!block.dataset.highlighted) {
+                            hljs.highlightElement(block);
+                        }
+                    });
+                }
+                // 给所有渲染出来的 <a> 加 target="_blank" 和 rel
+                document.querySelectorAll('.md-render a').forEach(function(a) {
+                    try {
+                        var u = new URL(a.href, window.location.origin);
+                        if (u.origin !== window.location.origin) {
+                            a.target = '_blank';
+                            a.rel = 'noopener noreferrer';
+                        }
+                    } catch(e) {}
+                });
+                // 给 <table> 套 Bootstrap .table.table-striped 类
+                document.querySelectorAll('.md-render table').forEach(function(t) {
+                    t.classList.add('table','table-sm','table-striped','table-bordered','table-hover');
+                    var wrap = document.createElement('div');
+                    wrap.className = 'table-responsive';
+                    t.parentNode.insertBefore(wrap, t);
+                    wrap.appendChild(t);
+                });
+                // 给 <blockquote> 加 bootstrap 风格
+                document.querySelectorAll('.md-render blockquote').forEach(function(b) {
+                    b.className = 'blockquote p-3 border-start border-4 border-primary bg-light rounded';
+                });
+            }
+        };
+    </script>
     <script th:src="@{/js/app.js}"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            // Markdown 自动渲染
+            try { window.MentorMD.fillAll(); } catch(e) { console.warn('MD render failed', e); }
+
+            // 底部导航高亮
             var path = window.location.pathname;
             document.querySelectorAll('.bottom-nav-item').forEach(function(item) {
                 var nav = item.dataset.nav;
