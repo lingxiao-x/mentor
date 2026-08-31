@@ -53,7 +53,19 @@ CREATE TABLE error_logs (
     FOREIGN KEY (note_id) REFERENCES notes(id) ON DELETE SET NULL
 );
 
-CREATE INDEX idx_notes_category ON notes(category_id);
-CREATE INDEX idx_notes_status ON notes(status);
+-- 索引：加速常用查询路径
+CREATE INDEX idx_notes_category   ON notes(category_id);
+CREATE INDEX idx_notes_status     ON notes(status);
+CREATE INDEX idx_notes_created    ON notes(created_at DESC);
+CREATE INDEX idx_notes_updated    ON notes(updated_at DESC);
+CREATE INDEX idx_notes_title      ON notes(title);
+
+CREATE INDEX idx_tags_name        ON tags(name);
+
 CREATE INDEX idx_error_logs_severity ON error_logs(severity);
-CREATE INDEX idx_error_logs_note ON error_logs(note_id);
+CREATE INDEX idx_error_logs_note     ON error_logs(note_id);
+CREATE INDEX idx_error_logs_created  ON error_logs(created_at DESC);
+CREATE INDEX idx_error_logs_title    ON error_logs(title);
+
+CREATE INDEX idx_categories_sort   ON categories(sort_order ASC);
+CREATE INDEX idx_note_tags_tag     ON note_tags(tag_id);

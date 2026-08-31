@@ -5,6 +5,7 @@ import com.lingxiao.mentor.repository.ErrorLogRepository;
 import com.lingxiao.mentor.repository.NoteRepository;
 import com.lingxiao.mentor.service.DashboardService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -60,6 +61,7 @@ public class DashboardServiceImpl implements DashboardService {
      * 使用 DashboardRepository 的 JPQL 聚合查询，避免遍历 category.notes 的 N+1 懒加载问题
      */
     @Override
+    @Cacheable(value = "dashboardStats")
     public List<Map<String, Object>> getCategoryStats() {
         List<Object[]> results = dashboardRepository.countNotesByCategory();
         List<Map<String, Object>> stats = new ArrayList<>(results.size());
@@ -73,9 +75,10 @@ public class DashboardServiceImpl implements DashboardService {
     }
 
     /**
-     * 填补此前的空实现：使用 DashboardRepository 聚合查询
+     * 使用 DashboardRepository 聚合查询，填补此前空实现
      */
     @Override
+    @Cacheable(value = "dashboardStats")
     public List<Map<String, Object>> getTagStats() {
         List<Object[]> results = dashboardRepository.countNotesByTag();
         List<Map<String, Object>> stats = new ArrayList<>(results.size());
@@ -89,6 +92,7 @@ public class DashboardServiceImpl implements DashboardService {
     }
 
     @Override
+    @Cacheable(value = "dashboardStats")
     public List<Map<String, Object>> getSeverityStats() {
         List<Object[]> results = errorLogRepository.countBySeverity();
         List<Map<String, Object>> stats = new ArrayList<>(results.size());

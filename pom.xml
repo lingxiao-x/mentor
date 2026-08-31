@@ -85,8 +85,13 @@
             <artifactId>spring-boot-starter-cache</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.github.ben-manes.caffeine</groupId>
+            <groupId>com.github.benmanes.caffeine</groupId>
             <artifactId>caffeine</artifactId>
+        </dependency>
+        <!-- 生产级健康与监控端点 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
         <dependency>
             <groupId>com.h2database</groupId>

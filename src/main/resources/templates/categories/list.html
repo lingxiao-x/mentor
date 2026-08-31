@@ -5,13 +5,24 @@
     <nav th:replace="layout :: nav"></nav>
 
     <div class="container-fluid main-content py-4">
+        <!-- 消息提示 -->
         <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
             <i class="bi bi-check-circle"></i> <span th:text="${success}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="关闭"></button>
+        </div>
+        <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle"></i> <span th:text="${error}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="关闭"></button>
         </div>
 
-        <h1 class="mb-4"><i class="bi bi-tags"></i> 分类管理</h1>
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+            <h1 class="mb-0"><i class="bi bi-tags"></i> 分类管理</h1>
+            <span class="badge bg-secondary fs-6"
+                  th:text="'共 ' + ${categoryCount} + ' 个分类'"></span>
+        </div>
 
         <div class="row g-4">
+            <!-- 新增分类 -->
             <div class="col-lg-4">
                 <div class="card">
                     <div class="card-header"><h5 class="mb-0">新增分类</h5></div>
@@ -19,46 +30,127 @@
                         <form th:action="@{/categories}" method="post">
                             <div class="mb-3">
                                 <label class="form-label">名称 *</label>
-                                <input type="text" name="name" class="form-control" required placeholder="如：Java">
+                                <input type="text" name="name" class="form-control" required
+                                       maxlength="50"
+                                       th:value="${category?.name}"
+                                       placeholder="如：Java 开发">
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">描述</label>
-                                <input type="text" name="description" class="form-control" placeholder="分类说明">
+                                <input type="text" name="description" class="form-control"
+                                       maxlength="255"
+                                       th:value="${category?.description}"
+                                       placeholder="一句话说明该分类">
                             </div>
                             <div class="mb-3">
-                                <label class="form-label">颜色</label>
-                                <input type="color" name="color" class="form-control form-control-color" value="#6366f1">
+                                <label class="form-label">颜色标记</label>
+                                <div class="d-flex align-items-center gap-2">
+                                    <input type="color" name="color" class="form-control form-control-color"
+                                           th:value="${category?.color} ?: '#6366f1'">
+                                    <span class="text-muted small">建议选择高对比色</span>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">排序（数字越小越靠前）</label>
+                                <input type="number" name="sortOrder" class="form-control"
+                                       th:value="${category?.sortOrder} ?: 0" value="0">
                             </div>
                             <button type="submit" class="btn btn-primary w-100">
-                                <i class="bi bi-plus-circle"></i> 添加
+                                <i class="bi bi-plus-circle"></i> 新增分类
                             </button>
                         </form>
                     </div>
                 </div>
             </div>
 
+            <!-- 分类列表 -->
             <div class="col-lg-8">
                 <div class="card">
-                    <div class="card-header"><h5 class="mb-0">分类列表</h5></div>
+                    <div class="card-header">
+                        <h5 class="mb-0">分类列表</h5>
+                    </div>
                     <div class="card-body">
                         <div th:if="${#lists.isEmpty(categories)}" class="text-center text-muted py-4">
-                            暂无分类，添加一个吧！
+                            暂无分类，先在左侧添加一个吧！
                         </div>
                         <div class="row g-3" th:unless="${#lists.isEmpty(categories)}">
                             <div th:each="cat : ${categories}" class="col-md-6">
                                 <div class="category-item p-3 border rounded">
-                                    <div class="d-flex justify-content-between align-items-start">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
                                         <div>
-                                            <span class="color-indicator" th:style="'background:' + ${cat.color}"></span>
+                                            <span class="color-indicator"
+                                                  th:style="'background:' + ${cat.color}"></span>
                                             <strong th:text="${cat.name}"></strong>
-                                            <div th:if="${cat.description}" class="text-muted small" th:text="${cat.description}"></div>
-                                            <div class="text-muted small">📝 <span th:text="${cat.notes.size()}"></span> 篇笔记</div>
+                                            <small class="text-muted ms-1"
+                                                   th:if="${cat.sortOrder != null and cat.sortOrder != 0}"
+                                                   th:text="'[#' + ${cat.sortOrder} + ']'"></small>
                                         </div>
-                                        <form th:action="@{/categories/{id}/delete(id=${cat.id})}" method="post">
-                                            <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('确定删除吗？该分类下的笔记将变为无分类。')">
-                                                <i class="bi bi-trash"></i>
+                                        <div class="d-flex gap-1">
+                                            <button type="button" class="btn btn-sm btn-outline-secondary"
+                                                    data-bs-toggle="modal"
+                                                    th:data-bs-target="'#editModal-' + ${cat.id}"
+                                                    title="编辑">
+                                                <i class="bi bi-pencil"></i>
                                             </button>
-                                        </form>
+                                            <form th:action="@{/categories/{id}/delete(id=${cat.id})}" method="post">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                        onclick="return confirm('确定删除吗？该分类下的笔记将变为无分类。')"
+                                                        title="删除">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                    <p th:if="${cat.description}" class="text-muted small mb-1"
+                                       th:text="${cat.description}"></p>
+                                    <div class="text-muted small">📝 共 <span th:text="${cat.notes.size()}"></span> 篇笔记</div>
+
+                                    <!-- 编辑 Modal -->
+                                    <div class="modal fade" th:id="'editModal-' + ${cat.id}" tabindex="-1"
+                                         aria-hidden="true">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <form th:action="@{'/categories/' + ${cat.id}}" method="post">
+                                                    <div class="modal-header">
+                                                        <h5 class="modal-title">编辑分类</h5>
+                                                        <button type="button" class="btn-close"
+                                                                data-bs-dismiss="modal" aria-label="关闭"></button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">名称 *</label>
+                                                            <input type="text" name="name" class="form-control"
+                                                                   required maxlength="50"
+                                                                   th:value="${cat.name}">
+                                                        </div>
+                                                        <div class="mb-3">
+                                                            <label class="form-label">描述</label>
+                                                            <input type="text" name="description"
+                                                                   class="form-control" maxlength="255"
+                                                                   th:value="${cat.description}">
+                                                        </div>
+                                                        <div class="mb-3">
+                                                            <label class="form-label">颜色</label>
+                                                            <input type="color" name="color"
+                                                                   class="form-control form-control-color"
+                                                                   th:value="${cat.color}">
+                                                        </div>
+                                                        <div class="mb-3">
+                                                            <label class="form-label">排序</label>
+                                                            <input type="number" name="sortOrder"
+                                                                   class="form-control"
+                                                                   th:value="${cat.sortOrder}">
+                                                        </div>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-secondary"
+                                                                data-bs-dismiss="modal">取消
+                                                        </button>
+                                                        <button type="submit" class="btn btn-primary">保存</button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

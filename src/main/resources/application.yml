@@ -57,15 +57,48 @@ spring:
     suffix: .html
     mode: HTML
     encoding: UTF-8
-  # Spring Cache（默认使用 Caffeine 需要自行引入依赖，这里先使用 ConcurrentHashMap 兜底）
+  # Spring Cache：统一使用 WebConfig 中声明的 Caffeine CacheManager
   cache:
-    type: simple
+    type: caffeine
   jackson:
     date-format: yyyy-MM-dd HH:mm:ss
     time-zone: Asia/Shanghai
     default-property-inclusion: non_null
     deserialization:
       fail-on-unknown-properties: false
+
+# ========== Spring Boot Actuator：生产级健康监控 ==========
+management:
+  endpoints:
+    web:
+      exposure:
+        # 公开端点：health / info / metrics（其它敏感端点按需手动开启）
+        include: health,info,metrics,caches
+      base-path: /actuator
+  endpoint:
+    health:
+      # 健康检查显示细节（数据库、磁盘、缓存状态）
+      show-details: when-authorized
+      show-components: always
+    metrics:
+      tags:
+        application: ${spring.application.name}
+  info:
+    build:
+      enabled: true
+    env:
+      enabled: true
+    java:
+      enabled: true
+    os:
+      enabled: true
+
+info:
+  app:
+    name: ${spring.application.name}
+    version: 0.1.0
+    description: 学习驾驶舱 —— 记录即成长，代码即笔记
+    author: lingxiao-x
 
 logging:
   charset:
@@ -76,5 +109,5 @@ logging:
     root: INFO
     com.lingxiao.mentor: INFO
     org.hibernate.SQL: WARN
-    org.springframework.cache: TRACE
+    org.springframework.cache: INFO
 
